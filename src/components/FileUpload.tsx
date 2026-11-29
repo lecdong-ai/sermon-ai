@@ -1,8 +1,22 @@
 'use client'
 
-import { useState, useRef, memo, useEffect, type DragEvent } from 'react'
+import { useState, useRef, memo, useEffect, type DragEvent, type KeyboardEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { Upload, FileText, AlertCircle, CheckCircle, X, Loader2, Sparkles, ArrowRight, BookOpen, Users, Image, Film, Presentation } from 'lucide-react'
+import {
+  Upload,
+  FileText,
+  AlertCircle,
+  CheckCircle,
+  X,
+  Loader2,
+  Sparkles,
+  ArrowRight,
+  BookOpen,
+  Users,
+  Image,
+  Film,
+  Presentation,
+} from 'lucide-react'
 
 interface Props {
   onSuccess?: (sermonId: string) => void
@@ -10,11 +24,11 @@ interface Props {
 }
 
 const VALUE_PROPS = [
-  { icon: BookOpen, label: '요약' },
-  { icon: Users, label: '소그룹 자료' },
+  { icon: BookOpen, label: '성도용 요약' },
+  { icon: Users, label: '소그룹 질문' },
   { icon: Image, label: '카드뉴스' },
-  { icon: Film, label: '설교 대본' },
-  { icon: Presentation, label: 'PPT' },
+  { icon: Film, label: '설교·쇼츠 대본' },
+  { icon: Presentation, label: '16:9 PPT' },
 ]
 
 export default memo(function FileUpload({ onSuccess, dark }: Props) {
@@ -62,8 +76,13 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
       return
     }
 
+    if (ext === 'hwp' || ext === 'hwpx') {
+      setWarningMsg("한글(.hwp) 파일은 '다른 이름으로 저장 → PDF 또는 DOCX'로 저장한 뒤 올려주세요.")
+      return
+    }
+
     if (!['txt', 'pdf', 'docx'].includes(ext || '')) {
-      setErrorMsg('txt, pdf, docx 파일만 업로드 가능합니다.')
+      setErrorMsg('PDF, DOCX, TXT 파일만 업로드할 수 있습니다.')
       return
     }
 
@@ -97,7 +116,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
         setPhase('error')
       }
     } catch (e) {
-      setErrorMsg(e instanceof Error && e.message || '네트워크 오류가 발생했습니다. 다시 시도해주세요.')
+      setErrorMsg((e instanceof Error && e.message) || '네트워크 오류가 발생했습니다. 다시 시도해주세요.')
       setPhase('error')
     }
   }
@@ -107,6 +126,13 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
     setIsDragging(false)
     const file = e.dataTransfer.files[0]
     if (file) handleFile(file)
+  }
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      inputRef.current?.click()
+    }
   }
 
   const reset = () => {
@@ -121,6 +147,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
     fileRef.current = null
     progressRef.current = 0
     setProgress(0)
+    if (inputRef.current) inputRef.current.value = ''
   }
 
   const formatSize = (bytes: number) => {
@@ -129,62 +156,97 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
     return `${(bytes / 1024 / 1024).toFixed(1)}MB`
   }
 
-  const accent = dark ? 'indigo' : 'primary'
   const theme = dark ? 'dark' : 'light'
 
   return (
-    <div>
+    <div className="break-keep">
       {phase === 'idle' || phase === 'error' ? (
         <div>
           <div
-            onDragOver={(e) => { e.preventDefault(); setIsDragging(true) }}
+            role="button"
+            tabIndex={0}
+            aria-label="설교 원고 파일 업로드 (PDF, DOCX, TXT)"
+            onKeyDown={onKeyDown}
+            onDragOver={(e) => {
+              e.preventDefault()
+              setIsDragging(true)
+            }}
             onDragLeave={() => setIsDragging(false)}
             onDrop={onDrop}
             onClick={() => inputRef.current?.click()}
-            className={`relative rounded-2xl p-10 sm:p-14 text-center cursor-pointer transition-all duration-500 overflow-hidden ${
+            className={`relative rounded-2xl p-8 sm:p-11 text-center cursor-pointer transition-all duration-300 overflow-hidden focus:outline-none focus-visible:ring-2 ${
               theme === 'dark'
                 ? isDragging
-                  ? 'border-2 border-indigo-400 bg-indigo-500/10 scale-[1.02]'
+                  ? 'border-2 border-[#F5B942] bg-[#F5B942]/10 scale-[1.01] focus-visible:ring-[#F5B942]'
                   : phase === 'error'
-                    ? 'border border-red-400/30 bg-red-500/5'
-                    : 'border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 hover:shadow-2xl hover:shadow-indigo-500/5'
+                    ? 'border border-rose-400/40 bg-rose-500/[0.06] focus-visible:ring-rose-400'
+                    : 'border-2 border-dashed border-white/15 bg-[#0F1629]/80 hover:bg-[#151D33] hover:border-[#F5B942]/50 focus-visible:ring-[#F5B942]'
                 : isDragging
-                  ? 'border-2 border-primary-500 bg-primary-50/80 scale-[1.02]'
+                  ? 'border-2 border-[#3B5BDB] bg-[#EEF2FF]/80 scale-[1.01] focus-visible:ring-[#3B5BDB]'
                   : phase === 'error'
-                    ? 'border-2 border-red-300 bg-red-50/50'
-                    : 'border-2 border-dashed border-[#d1d6db] bg-white hover:border-primary-400 hover:bg-primary-50/30 hover:shadow-lg hover:-translate-y-0.5'
+                    ? 'border-2 border-rose-300 bg-rose-50/50 focus-visible:ring-rose-400'
+                    : 'border-2 border-dashed border-[#D6CEC2] bg-[#FAF8F4]/70 hover:border-[#3B5BDB] hover:bg-white hover:shadow-md focus-visible:ring-[#3B5BDB]'
             }`}
           >
-            {theme === 'dark' && !isDragging && phase !== 'error' && (
-              <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-[-50%] left-[-50%] w-full h-full rounded-full bg-indigo-500/3 blur-[100px]" />
-                <div className="absolute bottom-[-50%] right-[-50%] w-full h-full rounded-full bg-purple-500/3 blur-[100px]" />
-              </div>
-            )}
-
-            <div className="relative">
-              <div className={`w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center transition-all duration-500 ${
-                isDragging
-                  ? theme === 'dark' ? 'bg-indigo-500/20 scale-110' : 'bg-primary-500 scale-110 shadow-lg'
-                  : theme === 'dark' ? 'bg-white/[0.06]' : 'bg-[#f0f4ff]'
-              }`}>
-                <Upload className={`w-7 h-7 transition-all duration-300 ${
+            <div className="relative space-y-4">
+              <div
+                className={`w-14 h-14 rounded-2xl mx-auto flex items-center justify-center transition-all duration-300 ${
                   isDragging
-                    ? theme === 'dark' ? 'text-indigo-300' : 'text-white'
-                    : theme === 'dark' ? 'text-white/50' : 'text-primary-500'
-                }`} />
+                    ? theme === 'dark'
+                      ? 'bg-[#F5B942]/20 scale-105'
+                      : 'bg-[#3B5BDB] scale-105 shadow-md'
+                    : theme === 'dark'
+                      ? 'bg-[#F5B942]/15 border border-[#F5B942]/25'
+                      : 'bg-[#EEF2FF] border border-[#DCE4FF]'
+                }`}
+              >
+                <Upload
+                  className={`w-6 h-6 transition-colors ${
+                    isDragging
+                      ? theme === 'dark'
+                        ? 'text-[#F5B942]'
+                        : 'text-white'
+                      : theme === 'dark'
+                        ? 'text-[#F5B942]'
+                        : 'text-[#3B5BDB]'
+                  }`}
+                />
               </div>
 
-              <p className={`font-bold text-[18px] sm:text-[20px] mb-1.5 transition-colors ${
-                isDragging
-                  ? theme === 'dark' ? 'text-indigo-300' : 'text-primary-600'
-                  : theme === 'dark' ? 'text-white/90' : 'text-[#191f28]'
-              }`}>
-                {isDragging ? '파일을 놓으세요' : '설교 원고를 업로드하세요'}
-              </p>
-              <p className={`text-[14px] sm:text-[15px] ${theme === 'dark' ? 'text-white/40' : 'text-[#8b95a1]'}`}>
-                PDF · TXT · DOCX 지원 (최대 100MB)
-              </p>
+              <div className="space-y-1.5">
+                <p
+                  className={`font-bold text-base sm:text-lg transition-colors ${
+                    isDragging
+                      ? theme === 'dark'
+                        ? 'text-[#F5B942]'
+                        : 'text-[#3B5BDB]'
+                      : theme === 'dark'
+                        ? 'text-[#F8F6F1]'
+                        : 'text-[#1A1D24]'
+                  }`}
+                >
+                  {isDragging ? '여기에 원고 파일을 놓아주세요' : '설교 원고를 드래그하거나 눌러서 선택하세요'}
+                </p>
+                <p className={`text-sm ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#525866]'}`}>
+                  PDF · DOCX · TXT 지원 (최대 100MB)
+                </p>
+                <p className={`text-xs ${theme === 'dark' ? 'text-[#9CA7BC]/80' : 'text-[#6B7280]'}`}>
+                  한글(.hwp) 원고는 PDF로 저장한 뒤 올려주시면 가장 정확하게 인식됩니다
+                </p>
+              </div>
+
+              <div className="pt-1">
+                <span
+                  className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-bold transition-colors ${
+                    theme === 'dark'
+                      ? 'bg-[#F5B942] text-[#0B1020]'
+                      : 'bg-[#1A1D24] text-white'
+                  }`}
+                >
+                  <Upload className="w-4 h-4" />
+                  <span>파일 선택하기</span>
+                </span>
+              </div>
             </div>
 
             <input
@@ -192,22 +254,25 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
               type="file"
               accept=".txt,.pdf,.docx"
               className="hidden"
-              onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f) }}
+              onChange={(e) => {
+                const f = e.target.files?.[0]
+                if (f) handleFile(f)
+              }}
             />
           </div>
 
           {theme === 'dark' && phase === 'idle' && (
-            <div className="mt-6 text-center">
-              <p className="text-[13px] text-white/30 mb-3">업로드하면 AI가 6종 콘텐츠를 자동 생성합니다</p>
+            <div className="mt-5 text-center">
+              <p className="text-xs text-[#9CA7BC] mb-2.5">원고 1편으로 자동 완성되는 6종 목회 자료</p>
               <div className="flex items-center justify-center gap-2 flex-wrap">
                 {VALUE_PROPS.map((v, i) => {
                   const Icon = v.icon
                   return (
                     <div
                       key={i}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.06] text-white/50 text-[12px] font-medium"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-[#E2E8F0] text-xs font-medium"
                     >
-                      <Icon className="w-3.5 h-3.5" />
+                      <Icon className="w-3.5 h-3.5 text-[#F5B942]" />
                       {v.label}
                     </div>
                   )
@@ -217,115 +282,164 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
           )}
 
           {errorMsg && (
-            <div className={`mt-3 flex items-start gap-3 p-4 rounded-xl ${
-              theme === 'dark' ? 'bg-red-500/10 border border-red-400/20' : 'bg-red-50 border border-red-200'
-            }`}>
-              <AlertCircle className={`w-4 h-4 mt-0.5 shrink-0 ${theme === 'dark' ? 'text-red-400' : 'text-red-500'}`} />
+            <div
+              className={`mt-3 flex items-start gap-3 p-4 rounded-xl text-left ${
+                theme === 'dark' ? 'bg-rose-500/10 border border-rose-400/25' : 'bg-rose-50 border border-rose-200'
+              }`}
+            >
+              <AlertCircle
+                className={`w-4 h-4 mt-0.5 shrink-0 ${theme === 'dark' ? 'text-rose-300' : 'text-rose-500'}`}
+              />
               <div>
-                <p className={`text-[14px] font-medium ${theme === 'dark' ? 'text-red-300' : 'text-red-700'} mb-0.5`}>업로드 오류</p>
-                <p className={`text-[14px] ${theme === 'dark' ? 'text-red-400/80' : 'text-red-600/80'}`}>{errorMsg}</p>
+                <p className={`text-sm font-semibold ${theme === 'dark' ? 'text-rose-200' : 'text-rose-700'} mb-0.5`}>
+                  업로드 오류
+                </p>
+                <p className={`text-sm ${theme === 'dark' ? 'text-rose-200/85' : 'text-rose-600'}`}>{errorMsg}</p>
               </div>
             </div>
           )}
 
           {warningMsg && (
-            <div className={`mt-3 flex items-start gap-3 p-4 rounded-xl ${
-              theme === 'dark' ? 'bg-amber-500/10 border border-amber-400/20' : 'bg-amber-50 border border-amber-200'
-            }`}>
-              <AlertCircle className={`w-4 h-4 mt-0.5 shrink-0 ${theme === 'dark' ? 'text-amber-400' : 'text-amber-500'}`} />
-              <p className={`text-[14px] ${theme === 'dark' ? 'text-amber-300' : 'text-amber-700'}`}>{warningMsg}</p>
+            <div
+              className={`mt-3 flex items-start gap-3 p-4 rounded-xl text-left ${
+                theme === 'dark'
+                  ? 'bg-[#F5B942]/10 border border-[#F5B942]/30'
+                  : 'bg-[#FFFBEB] border border-[#FDE68A]'
+              }`}
+            >
+              <AlertCircle
+                className={`w-4 h-4 mt-0.5 shrink-0 ${theme === 'dark' ? 'text-[#F5B942]' : 'text-[#D97706]'}`}
+              />
+              <p className={`text-sm ${theme === 'dark' ? 'text-[#FDE68A]' : 'text-[#92400E]'}`}>{warningMsg}</p>
             </div>
           )}
         </div>
       ) : phase === 'uploading' || phase === 'parsing' ? (
-        <div className={`rounded-2xl p-8 text-center ${
-          theme === 'dark'
-            ? 'bg-white/[0.03] border border-white/10'
-            : 'border border-[#e5e8eb] bg-white'
-        }`}>
-          <div className={`w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center ${
-            theme === 'dark' ? 'bg-white/[0.06]' : 'bg-primary-50'
-          }`}>
+        <div
+          className={`rounded-2xl p-8 text-center ${
+            theme === 'dark'
+              ? 'bg-[#0F1629] border border-white/10'
+              : 'border border-[#E6E0D6] bg-white'
+          }`}
+        >
+          <div
+            className={`w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center ${
+              theme === 'dark' ? 'bg-[#F5B942]/15' : 'bg-[#EEF2FF]'
+            }`}
+          >
             {phase === 'parsing' ? (
-              <Sparkles className={`w-6 h-6 ${theme === 'dark' ? 'text-indigo-400' : 'text-primary-500'} animate-pulse`} />
+              <Sparkles
+                className={`w-6 h-6 ${theme === 'dark' ? 'text-[#F5B942]' : 'text-[#3B5BDB]'} animate-pulse`}
+              />
             ) : (
-              <Loader2 className={`w-6 h-6 ${theme === 'dark' ? 'text-white/60' : 'text-primary-500'} animate-spin`} />
+              <Loader2
+                className={`w-6 h-6 ${theme === 'dark' ? 'text-[#F5B942]' : 'text-[#3B5BDB]'} animate-spin`}
+              />
             )}
           </div>
-          <p className={`font-bold text-[17px] mb-1 ${theme === 'dark' ? 'text-white/90' : 'text-[#191f28]'}`}>{fileName}</p>
-          <p className={`text-[14px] mb-4 ${theme === 'dark' ? 'text-white/50' : 'text-[#4e5968]'}`}>
-            {phase === 'uploading' ? '업로드 중...' : 'AI가 설교를 분석하고 있습니다'}
+          <p className={`font-bold text-base mb-1 ${theme === 'dark' ? 'text-[#F8F6F1]' : 'text-[#1A1D24]'}`}>
+            {fileName}
           </p>
-          <div className={`h-1.5 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-white/[0.06]' : 'bg-slate-100'}`}>
+          <p className={`text-sm mb-4 ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#525866]'}`}>
+            {phase === 'uploading'
+              ? '설교 원고를 읽고 6종 목회 자료를 준비하고 있습니다...'
+              : 'AI가 설교 본문과 맥락을 정리하고 있습니다'}
+          </p>
+          <div className={`h-2 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-white/10' : 'bg-[#F3EFE8]'}`}>
             <div
               className={`h-full rounded-full transition-all duration-500 ease-out ${
-                theme === 'dark'
-                  ? 'bg-gradient-to-r from-indigo-500 to-purple-500'
-                  : 'bg-gradient-to-r from-primary-400 to-primary-600'
+                theme === 'dark' ? 'bg-[#F5B942]' : 'bg-[#3B5BDB]'
               }`}
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className={`text-[11px] mt-2 ${theme === 'dark' ? 'text-white/20' : 'text-slate-400'}`}>{progress}%</p>
+          <p className={`text-xs mt-2 font-medium ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#6B7280]'}`}>
+            {progress}%
+          </p>
         </div>
       ) : phase === 'done' ? (
-        <div className="space-y-4">
-          <div className={`rounded-2xl p-5 ${
-            theme === 'dark'
-              ? 'bg-emerald-500/10 border border-emerald-400/20'
-              : 'border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50/50'
-          }`}>
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                  theme === 'dark' ? 'bg-emerald-500/20' : 'bg-green-100'
-                }`}>
-                  <CheckCircle className={`w-5 h-5 ${theme === 'dark' ? 'text-emerald-400' : 'text-green-600'}`} />
+        <div className="space-y-4 text-left">
+          <div
+            className={`rounded-2xl p-5 ${
+              theme === 'dark'
+                ? 'bg-emerald-500/10 border border-emerald-400/25'
+                : 'border border-emerald-200 bg-emerald-50/70'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                    theme === 'dark' ? 'bg-emerald-500/20' : 'bg-emerald-100'
+                  }`}
+                >
+                  <CheckCircle className={`w-5 h-5 ${theme === 'dark' ? 'text-emerald-300' : 'text-emerald-600'}`} />
                 </div>
-                <div>
-                  <p className={`font-bold text-[16px] ${theme === 'dark' ? 'text-white/90' : 'text-[#191f28]'}`}>{fileName}</p>
-                  <p className={`text-[13px] ${theme === 'dark' ? 'text-white/40' : 'text-[#4e5968]'}`}>{formatSize(fileSize)} · 텍스트 추출 완료</p>
+                <div className="min-w-0">
+                  <p className={`font-bold text-base truncate ${theme === 'dark' ? 'text-[#F8F6F1]' : 'text-[#1A1D24]'}`}>
+                    {fileName}
+                  </p>
+                  <p className={`text-xs ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#525866]'}`}>
+                    {formatSize(fileSize)} · 텍스트 추출 및 6종 가공 완료
+                  </p>
                 </div>
               </div>
-              <button onClick={reset} className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
-                theme === 'dark' ? 'hover:bg-white/[0.06]' : 'hover:bg-green-100/50'
-              }`}>
-                <X className={`w-4 h-4 ${theme === 'dark' ? 'text-white/30' : 'text-[#8b95a1]'}`} />
+              <button
+                type="button"
+                onClick={reset}
+                aria-label="다른 파일 선택"
+                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                  theme === 'dark' ? 'hover:bg-white/10 text-[#9CA7BC]' : 'hover:bg-emerald-100 text-[#525866]'
+                }`}
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
           {preview && (
-            <div className={`rounded-2xl p-5 ${
-              theme === 'dark' ? 'bg-white/[0.03] border border-white/10' : 'border border-[#e5e8eb] bg-white'
-            }`}>
+            <div
+              className={`rounded-2xl p-5 ${
+                theme === 'dark' ? 'bg-[#0F1629] border border-white/10' : 'border border-[#E6E0D6] bg-white'
+              }`}
+            >
               <div className="flex items-center gap-2 mb-3">
-                <FileText className={`w-4 h-4 ${theme === 'dark' ? 'text-white/30' : 'text-[#8b95a1]'}`} />
-                <span className={`font-medium text-[15px] ${theme === 'dark' ? 'text-white/70' : 'text-[#191f28]'}`}>추출된 텍스트 미리보기</span>
-                <span className={`text-[12px] ${theme === 'dark' ? 'text-white/20' : 'text-[#8b95a1]'}`}>({fullText.length.toLocaleString()}자)</span>
+                <FileText className={`w-4 h-4 ${theme === 'dark' ? 'text-[#F5B942]' : 'text-[#525866]'}`} />
+                <span className={`font-semibold text-sm ${theme === 'dark' ? 'text-[#F8F6F1]' : 'text-[#1A1D24]'}`}>
+                  추출된 원고 미리보기
+                </span>
+                <span className={`text-xs ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#6B7280]'}`}>
+                  ({fullText.length.toLocaleString()}자)
+                </span>
               </div>
-              <div className={`max-h-48 overflow-y-auto rounded-xl p-4 text-[13px] leading-relaxed ${
-                theme === 'dark' ? 'bg-black/20 text-white/50' : 'bg-slate-50 text-[#4e5968]'
-              }`}>
+              <div
+                className={`max-h-48 overflow-y-auto rounded-xl p-4 text-sm leading-relaxed ${
+                  theme === 'dark' ? 'bg-[#0B1020] text-[#CBD5E1]' : 'bg-[#FAF8F4] text-[#525866]'
+                }`}
+              >
                 {preview}
               </div>
             </div>
           )}
 
           <button
+            type="button"
             onClick={() => {
               if (sermonId) {
-                if (onSuccess) { onSuccess(sermonId); return }
+                if (onSuccess) {
+                  onSuccess(sermonId)
+                  return
+                }
                 router.push(`/dashboard/sermons/uploaded/${sermonId}`)
               }
             }}
-            className={`w-full py-3.5 rounded-xl font-bold text-[15px] transition-all flex items-center justify-center gap-2 ${
+            className={`w-full min-h-[48px] py-3.5 rounded-xl font-bold text-base transition-all flex items-center justify-center gap-2 ${
               theme === 'dark'
-                ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:shadow-lg hover:shadow-indigo-500/20 hover:-translate-y-0.5 active:translate-y-0'
-                : 'bg-primary-500 text-white hover:bg-primary-600'
+                ? 'bg-[#F5B942] hover:bg-[#F7C65E] text-[#0B1020] shadow-lg shadow-[#F5B942]/15'
+                : 'bg-[#3B5BDB] hover:bg-[#364FC7] text-white shadow-sm'
             }`}
           >
-            분석 결과 보러가기
+            <span>완성된 6종 자료 보러가기</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
