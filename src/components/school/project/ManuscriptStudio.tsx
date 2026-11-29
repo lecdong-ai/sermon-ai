@@ -211,7 +211,7 @@ export default function ManuscriptStudio({
   }, [referenceNotes, illustrationNotes]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#04060f] flex flex-col">
+    <div className="fixed inset-0 z-50 bg-white flex flex-col">
       {/* Header */}
       <StudioHeader
         manuscript={localManuscript}
@@ -240,15 +240,15 @@ export default function ManuscriptStudio({
               <input
                 value={localManuscript.title}
                 onChange={e => setLocalManuscript(prev => ({ ...prev, title: e.target.value }))}
-                className="w-full text-center text-3xl font-serif font-bold text-white bg-transparent border-none outline-none placeholder:text-slate-600 print:text-black print:placeholder:text-transparent"
+                className="w-full text-center text-3xl font-serif font-bold text-[#161614] bg-transparent border-none outline-none placeholder:text-[#8C877E] print:text-black print:placeholder:text-transparent"
                 placeholder="설교 제목"
               />
-              <p className="text-lg text-slate-400 font-serif italic print:text-gray-600">
+              <p className="text-lg text-[#57534E] font-serif italic print:text-gray-600">
                 {localManuscript.passage}
               </p>
               {localManuscript.coreMessage && (
-                <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4 mt-4 print:bg-gray-100 print:border-gray-300 print:text-gray-800">
-                  <p className="text-sm text-indigo-200 font-serif print:text-gray-800">
+                <div className="bg-[#F4F1EA] border border-[#E6E2D9] rounded-xl p-4 mt-4 print:bg-gray-100 print:border-gray-300 print:text-gray-800">
+                  <p className="text-sm text-[#2F483B] font-serif print:text-gray-800">
                     &ldquo;{localManuscript.coreMessage}&rdquo;
                   </p>
                 </div>
@@ -259,12 +259,12 @@ export default function ManuscriptStudio({
             {localManuscript.sections.map((section) => (
               <div key={section.id} className="group mb-12">
                 {/* Document Heading Style */}
-                <div className="flex items-baseline gap-3 mb-6 border-b border-white/10 pb-3 print:border-gray-200">
-                  <h2 className="text-2xl font-serif font-bold text-white print:text-black">
+                <div className="flex items-baseline gap-3 mb-6 border-b border-[#E6E2D9] pb-3 print:border-gray-200">
+                  <h2 className="text-2xl font-serif font-bold text-[#161614] print:text-black">
                     {section.label}
                   </h2>
                   {section.passage && (
-                    <span className="text-sm text-slate-500 font-serif italic print:text-gray-600">
+                    <span className="text-sm text-[#8C877E] font-serif italic print:text-gray-600">
                       ({section.passage})
                     </span>
                   )}
@@ -272,14 +272,14 @@ export default function ManuscriptStudio({
 
                 {/* Content: Preview vs Edit */}
                 {viewMode === 'preview' ? (
-                  <div className="text-lg text-slate-200 leading-relaxed font-serif whitespace-pre-wrap print:text-black print:text-justify">
-                    {section.content || <span className="text-slate-600 italic">내용을 입력하세요...</span>}
+                  <div className="text-lg text-[#161614] leading-relaxed font-serif whitespace-pre-wrap print:text-black print:text-justify">
+                    {section.content || <span className="text-[#8C877E] italic">내용을 입력하세요...</span>}
                   </div>
                 ) : (
                   <textarea
                     value={section.content}
                     onChange={e => handleSectionChange(section.id, e.target.value)}
-                    className="w-full min-h-[200px] text-lg text-slate-200 bg-transparent border-none outline-none resize-none leading-relaxed font-serif placeholder:text-slate-600 print:text-black print:placeholder:text-transparent"
+                    className="w-full min-h-[200px] text-lg text-[#161614] bg-transparent border-none outline-none resize-none leading-relaxed font-serif placeholder:text-[#8C877E] print:text-black print:placeholder:text-transparent"
                     placeholder={`${section.label} 내용을 작성하세요...`}
                   />
                 )}
@@ -293,7 +293,7 @@ export default function ManuscriptStudio({
                     </div>
                     <div className="space-y-3">
                       {referenceNotes.filter(n => n.linkedSectionId === section.id).map(note => (
-                        <div key={note.id} className="text-sm text-slate-400 leading-relaxed border-l-2 border-teal-500/30 pl-4 print:text-gray-700 print:border-gray-400">
+                        <div key={note.id} className="text-sm text-[#57534E] leading-relaxed border-l-2 border-teal-500/30 pl-4 print:text-gray-700 print:border-gray-400">
                           <span className="text-teal-200 font-medium print:text-gray-900">{note.title}:</span> {note.content}
                         </div>
                       ))}
@@ -303,14 +303,14 @@ export default function ManuscriptStudio({
 
                 {illustrationNotes.filter(n => n.linkedSectionId === section.id).length > 0 && (
                   <div className="mt-6 pt-6 border-t border-amber-500/20 print:border-gray-300">
-                    <div className="flex items-center gap-2 text-[10px] text-amber-300 uppercase tracking-widest print:text-gray-500 mb-3">
+                    <div className="flex items-center gap-2 text-[10px] text-[#854D0E] uppercase tracking-widest print:text-gray-500 mb-3">
                       <Sparkles className="w-3 h-3" />
                       예화 메모
                     </div>
                     <div className="space-y-3">
                       {illustrationNotes.filter(n => n.linkedSectionId === section.id).map(note => (
-                        <div key={note.id} className="text-sm text-slate-400 leading-relaxed border-l-2 border-amber-500/30 pl-4 print:text-gray-700 print:border-gray-400">
-                          <span className="text-amber-200 font-medium print:text-gray-900">{note.title}:</span> {note.content}
+                        <div key={note.id} className="text-sm text-[#57534E] leading-relaxed border-l-2 border-amber-500/30 pl-4 print:text-gray-700 print:border-gray-400">
+                          <span className="text-[#854D0E] font-medium print:text-gray-900">{note.title}:</span> {note.content}
                         </div>
                       ))}
                     </div>
@@ -325,14 +325,14 @@ export default function ManuscriptStudio({
 
         {/* Sidebar */}
         {sidebarTab && (
-          <div className="w-80 border-l border-white/5 bg-[#04060f] overflow-y-auto scrollbar-thin print:hidden no-print">
+          <div className="w-80 border-l border-[#E6E2D9] bg-white overflow-y-auto scrollbar-thin print:hidden no-print">
             <div className="p-4 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setSidebarTab('versions')}
                     className={`px-2 py-1 rounded text-xs font-bold ${
-                      sidebarTab === 'versions' ? 'text-indigo-300 bg-indigo-500/10' : 'text-slate-400 hover:text-white'
+                      sidebarTab === 'versions' ? 'text-[#2F483B] bg-[#F4F1EA]' : 'text-[#57534E] hover:text-[#161614]'
                     }`}
                   >
                     버전
@@ -340,13 +340,13 @@ export default function ManuscriptStudio({
                   <button
                     onClick={() => setSidebarTab('diagnosis')}
                     className={`px-2 py-1 rounded text-xs font-bold ${
-                      sidebarTab === 'diagnosis' ? 'text-purple-300 bg-purple-500/10' : 'text-slate-400 hover:text-white'
+                      sidebarTab === 'diagnosis' ? 'text-[#57534E] bg-[#F4F1EA]' : 'text-[#57534E] hover:text-[#161614]'
                     }`}
                   >
                     AI 진단
                   </button>
                 </div>
-                <button onClick={() => setSidebarTab(null)} className="p-1 rounded hover:bg-white/10 text-slate-400">
+                <button onClick={() => setSidebarTab(null)} className="p-1 rounded hover:bg-[#FAF9F6] text-[#57534E]">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -358,13 +358,13 @@ export default function ManuscriptStudio({
                     <textarea
                       value={versionNote}
                       onChange={e => setVersionNote(e.target.value)}
-                      className="w-full text-xs text-slate-200 bg-[#0a0e1a] border border-white/5 rounded-lg p-2 outline-none resize-none focus:border-indigo-500/30"
+                      className="w-full text-xs text-[#161614] bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg p-2 outline-none resize-none focus:border-[#E6E2D9]"
                       rows={2}
                       placeholder="버전 메모 (선택)"
                     />
                     <button
                       onClick={() => handleSave()}
-                      className="w-full flex items-center justify-center gap-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
+                      className="w-full flex items-center justify-center gap-2 py-2 rounded-xl bg-[#161614] hover:bg-[#2C2C28] text-white text-xs font-bold"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       새 버전 저장
@@ -374,37 +374,37 @@ export default function ManuscriptStudio({
                   {/* Version List */}
                   <div className="space-y-2">
                     {versions.length === 0 ? (
-                      <p className="text-xs text-slate-500 text-center py-4">아직 저장된 버전이 없습니다.</p>
+                      <p className="text-xs text-[#8C877E] text-center py-4">아직 저장된 버전이 없습니다.</p>
                     ) : (
                       versions.map(v => (
                         <div
                           key={v.id}
                           className={`p-3 rounded-xl border cursor-pointer ${
                             selectedVersion?.id === v.id
-                              ? 'bg-indigo-500/10 border-indigo-500/30'
-                              : 'bg-[#0a0e1a] border-white/5 hover:border-white/20'
+                              ? 'bg-[#F4F1EA] border-[#E6E2D9]'
+                              : 'bg-[#FAF9F6] border-[#E6E2D9] hover:border-[#E6E2D9]'
                           }`}
                           onClick={() => { setSelectedVersion(v); setShowDiff(false) }}
                         >
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-xs font-bold text-white">{v.label}</span>
-                            <span className="text-[9px] text-slate-500">
+                            <span className="text-xs font-bold text-[#161614]">{v.label}</span>
+                            <span className="text-[9px] text-[#8C877E]">
                               {new Date(v.timestamp).toLocaleString('ko-KR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                             </span>
                           </div>
-                          {v.note && <p className="text-[10px] text-slate-400 truncate">{v.note}</p>}
+                          {v.note && <p className="text-[10px] text-[#57534E] truncate">{v.note}</p>}
                           {selectedVersion?.id === v.id && (
-                            <div className="flex items-center gap-2 mt-2 pt-2 border-t border-white/5">
+                            <div className="flex items-center gap-2 mt-2 pt-2 border-t border-[#E6E2D9]">
                               <button
                                 onClick={() => setShowDiff(!showDiff)}
-                                className="flex-1 flex items-center justify-center gap-1 py-1 rounded bg-white/5 hover:bg-white/10 text-[10px] text-slate-300"
+                                className="flex-1 flex items-center justify-center gap-1 py-1 rounded bg-[#FAF9F6] hover:bg-[#FAF9F6] text-[10px] text-[#57534E]"
                               >
                                 <GitCompare className="w-3 h-3" />
                                 비교
                               </button>
                               <button
                                 onClick={() => handleRestore(v)}
-                                className="flex-1 flex items-center justify-center gap-1 py-1 rounded bg-indigo-500/20 hover:bg-indigo-500/30 text-[10px] text-indigo-300"
+                                className="flex-1 flex items-center justify-center gap-1 py-1 rounded bg-[#F4F1EA] hover:bg-[#2C2C28]/30 text-[10px] text-[#2F483B]"
                               >
                                 <RotateCcw className="w-3 h-3" />
                                 복원
@@ -418,20 +418,20 @@ export default function ManuscriptStudio({
 
                   {/* Diff View */}
                   {selectedVersion && showDiff && (
-                    <div className="p-3 rounded-xl bg-[#0a0e1a] border border-white/5 space-y-2">
+                    <div className="p-3 rounded-xl bg-[#FAF9F6] border border-[#E6E2D9] space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-white">변경 사항</span>
-                        <button onClick={() => setShowDiff(false)} className="text-slate-500 hover:text-white">
+                        <span className="text-[10px] font-bold text-[#161614]">변경 사항</span>
+                        <button onClick={() => setShowDiff(false)} className="text-[#8C877E] hover:text-[#161614]">
                           <X className="w-3 h-3" />
                         </button>
                       </div>
-                      <div className="text-xs text-slate-300 leading-relaxed max-h-60 overflow-y-auto space-y-1">
+                      <div className="text-xs text-[#57534E] leading-relaxed max-h-60 overflow-y-auto space-y-1">
                         {localManuscript.sections.map((section, idx) => {
                           const oldSection = selectedVersion.data.sections[idx]
                           if (!oldSection || oldSection.content === section.content) return null
                           return (
                             <div key={section.id} className="space-y-1">
-                              <p className="text-[10px] font-bold text-slate-400">{section.label}</p>
+                              <p className="text-[10px] font-bold text-[#57534E]">{section.label}</p>
                               <DiffText oldText={oldSection.content} newText={section.content} />
                             </div>
                           )
@@ -510,8 +510,8 @@ function DiffText({ oldText, newText }: { oldText: string; newText: string }) {
           key={idx}
           className={
             r.type === 'added' ? 'bg-green-500/20 text-green-300' :
-            r.type === 'removed' ? 'bg-red-500/20 text-red-300 line-through' :
-            'text-slate-300'
+            r.type === 'removed' ? 'bg-red-500/20 text-[#991B1B] line-through' :
+            'text-[#57534E]'
           }
         >
           {r.text}

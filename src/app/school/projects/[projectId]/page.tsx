@@ -3,7 +3,14 @@
 import { useParams, useSearchParams, useRouter } from 'next/navigation'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import {
-  Eye, BookOpen, AlignLeft, Pen, Network, History, AlertTriangle, Loader2
+  Eye,
+  BookOpen,
+  AlignLeft,
+  Pen,
+  Network,
+  History,
+  AlertTriangle,
+  Loader2,
 } from 'lucide-react'
 import { useProjectDetail } from '@/lib/school/project/useProjectDetail'
 import { detectCurrentStage } from '@/lib/school/project/stageChecker'
@@ -38,9 +45,10 @@ function ProjectContent() {
   const [syncing, setSyncing] = useState(false)
   const autoSyncAttempted = useRef(false)
 
-  const { project, loading, error, refetch, updateStatus } = useProjectDetail(params.projectId as string)
+  const { project, loading, error, refetch, updateStatus } = useProjectDetail(
+    params.projectId as string
+  )
 
-  // 탐지된 단계가 현재 상태보다 앞서면 자동 동기화 (최초 1회만)
   useEffect(() => {
     if (!project || !detectedStage || syncing || autoSyncAttempted.current) return
     if (detectedStage === project.status) return
@@ -57,21 +65,21 @@ function ProjectContent() {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: detectedStage }),
-      }).then(async res => {
-        if (!res.ok) {
-          const json = await res.json().catch(() => ({}))
-          if (!json?.error?.includes('찾을 수 없습니다')) {
-            updateStatus(project.status)
+      })
+        .then(async (res) => {
+          if (!res.ok) {
+            const json = await res.json().catch(() => ({}))
+            if (!json?.error?.includes('찾을 수 없습니다')) {
+              updateStatus(project.status)
+            }
           }
-        }
-        setTimeout(() => refetch(), 500)
-      }).catch(() => {
-        // 네트워크 오류
-      }).finally(() => setSyncing(false))
+          setTimeout(() => refetch(), 500)
+        })
+        .catch(() => {})
+        .finally(() => setSyncing(false))
     }
   }, [project?.status, detectedStage])
 
-  // 클라이언트 사이드에서만 단계 감지 (localStorage 접근)
   useEffect(() => {
     if (project && typeof window !== 'undefined') {
       try {
@@ -82,15 +90,15 @@ function ProjectContent() {
   }, [project, params.projectId])
 
   const handleTabChange = (tab: string) => {
-    router.push(`/projects/${params.projectId}?tab=${tab}`)
+    router.push(`/school/projects/${params.projectId}?tab=${tab}`)
   }
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-full min-h-[calc(100vh-4rem)]" style={{ background: 'linear-gradient(180deg, #050816 0%, #0a0e1a 50%, #0d1220 100%)' }}>
+      <div className="flex items-center justify-center min-h-[calc(100vh-4.5rem)] bg-[#FAF9F6]">
         <div className="text-center space-y-3">
-          <Loader2 className="w-8 h-8 text-indigo-400 animate-spin mx-auto" />
-          <p className="text-sm text-slate-400 font-bold">프로젝트 불러오는 중...</p>
+          <Loader2 className="w-7 h-7 text-[#161614] animate-spin mx-auto" />
+          <p className="text-[13.5px] text-[#57534E] font-medium">프로젝트 불러오는 중...</p>
         </div>
       </div>
     )
@@ -98,15 +106,19 @@ function ProjectContent() {
 
   if (error || !project) {
     return (
-      <div className="flex items-center justify-center h-full min-h-[calc(100vh-4rem)]" style={{ background: 'linear-gradient(180deg, #050816 0%, #0a0e1a 50%, #0d1220 100%)' }}>
-        <div className="text-center max-w-sm space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto">
-            <AlertTriangle className="w-8 h-8 text-red-300" strokeWidth={2} />
+      <div className="flex items-center justify-center min-h-[calc(100vh-4.5rem)] bg-[#FAF9F6] px-5">
+        <div className="bg-white border border-[#E6E2D9] rounded-md p-8 text-center max-w-sm w-full space-y-4">
+          <div className="w-12 h-12 rounded-md bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-center mx-auto">
+            <AlertTriangle className="w-6 h-6 text-[#991B1B]" />
           </div>
-          <p className="text-base font-bold text-white">{error || '프로젝트를 찾을 수 없습니다'}</p>
+          <p className="font-editorial text-[1.15rem] font-semibold text-[#161614]">
+            {error || '프로젝트를 찾을 수 없습니다'}
+          </p>
           <button
+            type="button"
             onClick={() => router.push('/school/projects')}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[13px] font-bold transition-all">
+            className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13.5px] font-medium transition-colors"
+          >
             프로젝트 목록으로 돌아가기
           </button>
         </div>
@@ -115,33 +127,35 @@ function ProjectContent() {
   }
 
   return (
-    <div className="flex flex-col min-h-[calc(100vh-4rem)] relative" style={{ background: 'linear-gradient(180deg, #050816 0%, #0a0e1a 50%, #0d1220 100%)' }}>
+    <div className="flex flex-col min-h-[calc(100vh-4.5rem)] bg-[#FAF9F6] text-[#161614] break-keep">
       <ProjectHeader project={project} />
 
-      <div className="flex flex-1 min-h-0 relative">
+      <div className="flex flex-col lg:flex-row flex-1 min-h-0">
         {/* Main Content */}
-        <div className="flex-1 overflow-y-auto scrollbar-thin">
+        <div className="flex-1 min-w-0">
           {/* Tab Bar */}
-          <div className="sticky top-0 z-10 backdrop-blur-md border-b border-white/5" style={{ background: 'rgba(5, 8, 22, 0.85)' }}>
-            <div className="max-w-[1440px] mx-auto px-6 py-3">
-              <div className="flex items-center gap-1 p-1 rounded-2xl bg-white/[0.03] border border-white/5 w-fit overflow-x-auto max-w-full">
-                {TABS.map(tab => {
+          <div className="sticky top-[72px] z-10 bg-white/95 backdrop-blur-sm border-b border-[#E6E2D9]">
+            <div className="max-w-6xl mx-auto px-5 sm:px-6">
+              <div className="flex items-center gap-5 sm:gap-7 overflow-x-auto">
+                {TABS.map((tab) => {
                   const Icon = tab.icon
                   const isActive = currentTab === tab.key
                   return (
                     <button
                       key={tab.key}
+                      type="button"
                       onClick={() => handleTabChange(tab.key)}
-                      className={`
-                        flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-bold transition-all duration-200 whitespace-nowrap
-                        ${isActive
-                          ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/25'
-                          : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
-                        }
-                      `}
+                      className={`flex items-center gap-2 min-h-[48px] py-3 text-[13.5px] whitespace-nowrap shrink-0 border-b-2 transition-colors ${
+                        isActive
+                          ? 'border-[#161614] text-[#161614] font-medium'
+                          : 'border-transparent text-[#57534E] hover:text-[#161614]'
+                      }`}
                     >
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-500'}`} strokeWidth={2.5} />
-                      {tab.label}
+                      <Icon
+                        className={`w-4 h-4 ${isActive ? 'text-[#161614]' : 'text-[#8C877E]'}`}
+                        strokeWidth={1.75}
+                      />
+                      <span>{tab.label}</span>
                     </button>
                   )
                 })}
@@ -150,7 +164,7 @@ function ProjectContent() {
           </div>
 
           {/* Tab Content */}
-          <div className="max-w-[1440px] mx-auto p-6 animate-fade-in">
+          <div className="max-w-6xl mx-auto p-5 sm:p-6">
             {currentTab === 'manuscript' && showInsightBanner && (
               <LinkedInsightBanner
                 insightId={insightParam}
@@ -158,21 +172,36 @@ function ProjectContent() {
                   setShowInsightBanner(false)
                   const next = new URLSearchParams(searchParams.toString())
                   next.delete('insight')
-                  router.replace(`/projects/${params.projectId}?${next.toString()}`)
+                  router.replace(`/school/projects/${params.projectId}?${next.toString()}`)
                 }}
               />
             )}
-            {currentTab === 'overview' && <OverviewTab project={project} onProjectUpdated={refetch} updateStatus={updateStatus} />}
-            {currentTab === 'study' && <BibleStudyTab project={project} passages={project.passages} />}
+            {currentTab === 'overview' && (
+              <OverviewTab
+                project={project}
+                onProjectUpdated={refetch}
+                updateStatus={updateStatus}
+              />
+            )}
+            {currentTab === 'study' && (
+              <BibleStudyTab project={project} passages={project.passages} />
+            )}
             {currentTab === 'prep' && <PrepTab project={project} />}
-            {currentTab === 'manuscript' && <ManuscriptTab project={project} onStatusUpdate={updateStatus} />}
+            {currentTab === 'manuscript' && (
+              <ManuscriptTab project={project} onStatusUpdate={updateStatus} />
+            )}
             {currentTab === 'connections' && <ConnectionsTab project={project} />}
             {currentTab === 'versions' && <VersionsTab project={project} />}
           </div>
         </div>
 
         {/* Right Panel */}
-        <RightPanel project={project} activeTab={currentTab} onProjectUpdated={refetch} updateStatus={updateStatus} />
+        <RightPanel
+          project={project}
+          activeTab={currentTab}
+          onProjectUpdated={refetch}
+          updateStatus={updateStatus}
+        />
       </div>
     </div>
   )
@@ -180,17 +209,16 @@ function ProjectContent() {
 
 export default function ProjectDetailPage() {
   return (
-    <Suspense fallback={
-      <div
-        className="flex items-center justify-center h-full min-h-[calc(100vh-4rem)]"
-        style={{ background: 'linear-gradient(180deg, #050816 0%, #0a0e1a 50%, #0d1220 100%)' }}
-      >
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 text-indigo-400 animate-spin" />
-          <p className="text-[12px] text-slate-500 font-bold">로딩 중...</p>
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center min-h-[calc(100vh-4.5rem)] bg-[#FAF9F6]">
+          <div className="flex flex-col items-center gap-3">
+            <Loader2 className="w-7 h-7 text-[#161614] animate-spin" />
+            <p className="text-[13px] text-[#57534E] font-medium">로딩 중...</p>
+          </div>
         </div>
-      </div>
-    }>
+      }
+    >
       <ProjectContent />
     </Suspense>
   )

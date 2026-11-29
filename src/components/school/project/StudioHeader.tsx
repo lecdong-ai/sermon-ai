@@ -8,7 +8,7 @@ import type { JohnManuscriptData } from '@/lib/school/project/johnManuscriptData
 const SaveIndicator = memo(function SaveIndicator({ isSaving, lastSaved }: { isSaving: boolean; lastSaved: string | null }) {
   if (isSaving) {
     return (
-      <div className="flex items-center gap-1.5 text-[11px] text-amber-400">
+      <div className="flex items-center gap-1.5 text-[11px] text-[#854D0E]">
         <Loader2 className="w-3.5 h-3.5 animate-spin" />
         저장 중...
       </div>
@@ -16,14 +16,14 @@ const SaveIndicator = memo(function SaveIndicator({ isSaving, lastSaved }: { isS
   }
   if (lastSaved) {
     return (
-      <div className="flex items-center gap-1.5 text-[11px] text-green-400">
+      <div className="flex items-center gap-1.5 text-[11px] text-[#2F483B]">
         <Clock className="w-3.5 h-3.5" />
         {lastSaved} 저장됨
       </div>
     )
   }
   return (
-    <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+    <div className="flex items-center gap-1.5 text-[11px] text-[#8C877E]">
       <FileText className="w-3.5 h-3.5" />
       자동 저장
     </div>
@@ -66,20 +66,20 @@ export default memo(function StudioHeader({
   lastSaved,
 }: Props) {
   return (
-    <div className="flex items-center justify-between px-6 py-3 border-b border-white/5 bg-[#04060f] print:hidden no-print">
+    <div className="flex items-center justify-between px-6 py-3 border-b border-[#E6E2D9] bg-white print:hidden no-print">
       <div className="flex items-center gap-4">
         <button
           onClick={onClose}
-          className="p-2 rounded-lg hover:bg-white/10 text-slate-400"
+          className="p-2 rounded-lg hover:bg-[#FAF9F6] text-[#57534E]"
         >
           <X className="w-5 h-5" />
         </button>
         <div>
-          <h2 className="text-sm font-bold text-white flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-indigo-400" />
+          <h2 className="text-sm font-bold text-[#161614] flex items-center gap-2">
+            <BookOpen className="w-4 h-4 text-[#2F483B]" />
             {manuscript.title || '제목 없는 설교'}
           </h2>
-          <p className="text-[10px] text-slate-500">
+          <p className="text-[10px] text-[#8C877E]">
             {manuscript.passage} · {totalWords.toLocaleString()}자
           </p>
         </div>
@@ -89,7 +89,7 @@ export default memo(function StudioHeader({
         <button
           onClick={onToggleVersions}
           className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold ${
-            sidebarTab === 'versions' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-white/5 text-slate-300 hover:bg-white/10'
+            sidebarTab === 'versions' ? 'bg-[#F4F1EA] text-[#2F483B]' : 'bg-[#FAF9F6] text-[#57534E] hover:bg-[#FAF9F6]'
           }`}
         >
           <History className="w-4 h-4" />
@@ -98,25 +98,25 @@ export default memo(function StudioHeader({
         <button
           onClick={onToggleDiagnosis}
           className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold ${
-            sidebarTab === 'diagnosis' ? 'bg-purple-500/20 text-purple-300' : 'bg-white/5 text-slate-300 hover:bg-white/10'
+            sidebarTab === 'diagnosis' ? 'bg-[#F4F1EA] text-[#57534E]' : 'bg-[#FAF9F6] text-[#57534E] hover:bg-[#FAF9F6]'
           }`}
         >
           <BarChart2 className="w-4 h-4" />
           AI 진단
         </button>
 
-        <div className="w-px h-4 bg-white/10" />
+        <div className="w-px h-4 bg-[#FAF9F6]" />
 
         <button
           onClick={onPractice}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-[#FAF9F6] text-[#57534E] hover:bg-[#FAF9F6]"
         >
           <Play className="w-4 h-4" />
           발표 연습
         </button>
         <button
           onClick={onExport}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-white/5 text-slate-300 hover:bg-white/10"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-[#FAF9F6] text-[#57534E] hover:bg-[#FAF9F6]"
         >
           <Download className="w-4 h-4" />
           내보내기
@@ -124,7 +124,7 @@ export default memo(function StudioHeader({
         <button
           onClick={onToggleViewMode}
           className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
-            viewMode === 'preview' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-white/5 text-slate-300 hover:bg-white/10'
+            viewMode === 'preview' ? 'bg-[#F4F1EA] text-[#2F483B]' : 'bg-[#FAF9F6] text-[#57534E] hover:bg-[#FAF9F6]'
           }`}
         >
           {viewMode === 'preview' ? <Edit3 className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -132,7 +132,7 @@ export default memo(function StudioHeader({
         </button>
         <button
           onClick={onPrint}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/30 border border-indigo-500/30"
+          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-[#F4F1EA] text-[#2F483B] hover:bg-[#E6E2D9] border border-[#E6E2D9]"
         >
           <Printer className="w-4 h-4" />
           PDF 저장
@@ -143,7 +143,7 @@ export default memo(function StudioHeader({
         <button
           onClick={onSave}
           disabled={isSaving}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-600 text-white text-xs font-bold"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#161614] hover:bg-[#2C2C28] disabled:bg-slate-600 text-white text-xs font-bold"
         >
           <Save className="w-4 h-4" />
           저장

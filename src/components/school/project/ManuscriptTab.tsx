@@ -39,17 +39,17 @@ const STATUS_LABELS: Record<WritingStatus, string> = {
 }
 
 const STATUS_COLORS: Record<WritingStatus, string> = {
-  empty: 'bg-white/5 text-slate-500',
-  draft: 'bg-blue-500/10 text-blue-300',
-  revised: 'bg-amber-500/10 text-amber-300',
-  complete: 'bg-indigo-500/10 text-indigo-300',
+  empty: 'bg-[#FAF9F6] text-[#8C877E]',
+  draft: 'bg-blue-500/10 text-[#1E40AF]',
+  revised: 'bg-amber-500/10 text-[#854D0E]',
+  complete: 'bg-[#F4F1EA] text-[#2F483B]',
 }
 
 const STATUS_DOTS: Record<WritingStatus, string> = {
-  empty: 'bg-white/10',
+  empty: 'bg-[#FAF9F6]',
   draft: 'bg-blue-400',
   revised: 'bg-amber-400',
-  complete: 'bg-indigo-600',
+  complete: 'bg-[#161614]',
 }
 
 const OVERALL_STATUS_LABELS: Record<string, string> = {
@@ -59,9 +59,9 @@ const OVERALL_STATUS_LABELS: Record<string, string> = {
 }
 
 const OVERALL_STATUS_COLORS: Record<string, string> = {
-  empty: 'bg-white/5 text-slate-400',
-  draft: 'bg-blue-500/10 text-blue-300',
-  complete: 'bg-indigo-500/10 text-indigo-300',
+  empty: 'bg-[#FAF9F6] text-[#57534E]',
+  draft: 'bg-blue-500/10 text-[#1E40AF]',
+  complete: 'bg-[#F4F1EA] text-[#2F483B]',
 }
 
 const EMPTY_GUIDANCE: Record<string, { message: string; hint: string }> = {
@@ -1305,9 +1305,9 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
     if (rehearsalPhase === 'setup') {
       return (
         <div className="fixed inset-0 z-50 bg-navy-900/95 flex items-center justify-center">
-          <div className="bg-[#0a0e1a] border border-white/10 rounded-2xl p-8 w-full max-w-sm">
-            <h2 className="text-lg font-bold text-white mb-2">리허설 시작</h2>
-            <p className="text-sm text-slate-400 mb-6">목표 설교 시간을 선택하세요</p>
+          <div className="bg-[#FAF9F6] border border-[#E6E2D9] rounded-2xl p-8 w-full max-w-sm">
+            <h2 className="text-lg font-bold text-[#161614] mb-2">리허설 시작</h2>
+            <p className="text-sm text-[#57534E] mb-6">목표 설교 시간을 선택하세요</p>
             <div className="grid grid-cols-2 gap-3 mb-6">
               {[10, 15, 20, 25, 30, 40].map(m => (
                 <button
@@ -1315,8 +1315,8 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
                   onClick={() => startRehearsal(m)}
                   className={`py-3 rounded-xl text-sm font-medium border transition-colors ${
                     rehearsalDuration === m
-                      ? 'bg-indigo-500/20 border-indigo-500/40 text-indigo-300'
-                      : 'bg-white/5 border-white/10 text-slate-300 hover:border-white/20'
+                      ? 'bg-[#F4F1EA] border-[#E6E2D9] text-[#2F483B]'
+                      : 'bg-[#FAF9F6] border-[#E6E2D9] text-[#57534E] hover:border-[#E6E2D9]'
                   }`}
                 >
                   {m}분
@@ -1325,7 +1325,7 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
             </div>
             <button
               onClick={() => setRehearsalPhase('idle')}
-              className="w-full text-[11px] py-2 rounded-xl text-slate-400 hover:text-slate-200 border border-white/5 hover:border-white/20 transition-colors"
+              className="w-full text-[11px] py-2 rounded-xl text-[#57534E] hover:text-[#161614] border border-[#E6E2D9] hover:border-[#E6E2D9] transition-colors"
             >
               취소
             </button>
@@ -1339,55 +1339,55 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
       const perSectionAvg = sectionCount > 0 ? Math.round(rehearsalElapsed / sectionCount) : 0
       return (
         <div className="fixed inset-0 z-50 bg-navy-900/95 flex items-center justify-center overflow-y-auto">
-          <div className="bg-[#0a0e1a] border border-white/10 rounded-2xl p-8 w-full max-w-md my-8">
+          <div className="bg-[#FAF9F6] border border-[#E6E2D9] rounded-2xl p-8 w-full max-w-md my-8">
             <div className="flex items-center gap-2 mb-1">
-              <svg className="w-5 h-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-5 h-5 text-[#2F483B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <h2 className="text-lg font-bold text-white">리허설 완료</h2>
+              <h2 className="text-lg font-bold text-[#161614]">리허설 완료</h2>
             </div>
-            <p className="text-xs text-slate-500 mb-6">설교 전달 연습이 종료되었습니다</p>
+            <p className="text-xs text-[#8C877E] mb-6">설교 전달 연습이 종료되었습니다</p>
 
             <div className="space-y-4 mb-6">
-              <div className="bg-[#04060f]/60 rounded-xl p-4 border border-white/5">
+              <div className="bg-white rounded-xl p-4 border border-[#E6E2D9]">
                 <div className="grid grid-cols-3 gap-4 text-center">
                   <div>
-                    <div className="text-2xl font-bold text-white">{Math.floor(rehearsalElapsed / 60)}:{String(rehearsalElapsed % 60).padStart(2, '0')}</div>
-                    <div className="text-[9px] text-slate-500 mt-0.5">실제 시간</div>
+                    <div className="text-2xl font-bold text-[#161614]">{Math.floor(rehearsalElapsed / 60)}:{String(rehearsalElapsed % 60).padStart(2, '0')}</div>
+                    <div className="text-[9px] text-[#8C877E] mt-0.5">실제 시간</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-indigo-400">{rehearsalDuration}:00</div>
-                    <div className="text-[9px] text-slate-500 mt-0.5">목표 시간</div>
+                    <div className="text-2xl font-bold text-[#2F483B]">{rehearsalDuration}:00</div>
+                    <div className="text-[9px] text-[#8C877E] mt-0.5">목표 시간</div>
                   </div>
                   <div>
-                    <div className={'text-2xl font-bold ' + (Math.abs(rehearsalElapsed - targetSeconds) <= 60 ? 'text-green-400' : 'text-amber-400')}>
+                    <div className={'text-2xl font-bold ' + (Math.abs(rehearsalElapsed - targetSeconds) <= 60 ? 'text-[#2F483B]' : 'text-[#854D0E]')}>
                       {Math.abs(rehearsalElapsed - targetSeconds) <= 60 ? '✓' : Math.round(Math.abs(rehearsalElapsed - targetSeconds) / 60) + '분'}
                     </div>
-                    <div className="text-[9px] text-slate-500 mt-0.5">차이</div>
+                    <div className="text-[9px] text-[#8C877E] mt-0.5">차이</div>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-[#04060f]/60 rounded-xl p-4 border border-white/5">
-                <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-2">전달 통계</div>
+              <div className="bg-white rounded-xl p-4 border border-[#E6E2D9]">
+                <div className="text-[10px] font-semibold text-[#57534E] uppercase tracking-widest mb-2">전달 통계</div>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">분당 글자 수</span>
-                    <span className="text-white font-medium">{avgWpm}자/분</span>
+                    <span className="text-[#57534E]">분당 글자 수</span>
+                    <span className="text-[#161614] font-medium">{avgWpm}자/분</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">전체 분량</span>
-                    <span className="text-white font-medium">{totalWordCount.toLocaleString()}자</span>
+                    <span className="text-[#57534E]">전체 분량</span>
+                    <span className="text-[#161614] font-medium">{totalWordCount.toLocaleString()}자</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">평균 섹션당</span>
-                    <span className="text-white font-medium">{perSectionAvg}초 ({Math.round(perSectionAvg / 60 * 10) / 10}분)</span>
+                    <span className="text-[#57534E]">평균 섹션당</span>
+                    <span className="text-[#161614] font-medium">{perSectionAvg}초 ({Math.round(perSectionAvg / 60 * 10) / 10}분)</span>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-[#04060f]/60 rounded-xl p-4 border border-white/5">
-                <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-2">섹션별 분석</div>
+              <div className="bg-white rounded-xl p-4 border border-[#E6E2D9]">
+                <div className="text-[10px] font-semibold text-[#57534E] uppercase tracking-widest mb-2">섹션별 분석</div>
                 <div className="space-y-1.5">
                   {sectionTimings.map((st, i) => {
                     const prevTime = i === 0 ? 0 : (sectionTimings[i - 1].reachedAt || 0)
@@ -1401,18 +1401,18 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
                           st.id.includes('concl') ? 'bg-amber-400' :
                           st.id.includes('app') ? 'bg-green-400' : 'bg-indigo-400'
                         )} />
-                        <span className="text-slate-400 w-16 truncate">{st.label}</span>
-                        <span className="text-white font-medium w-14 text-right">{Math.floor(sectionTime / 60)}:{String(sectionTime % 60).padStart(2, '0')}</span>
-                        <span className="text-slate-500 text-[9px]">{charCount}자</span>
+                        <span className="text-[#57534E] w-16 truncate">{st.label}</span>
+                        <span className="text-[#161614] font-medium w-14 text-right">{Math.floor(sectionTime / 60)}:{String(sectionTime % 60).padStart(2, '0')}</span>
+                        <span className="text-[#8C877E] text-[9px]">{charCount}자</span>
                       </div>
                     )
                   })}
                 </div>
               </div>
 
-              <div className="bg-[#04060f]/60 rounded-xl p-4 border border-white/5">
-                <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-2">시간 분배 피드백</div>
-                <div className="space-y-1.5 text-xs text-slate-300">
+              <div className="bg-white rounded-xl p-4 border border-[#E6E2D9]">
+                <div className="text-[10px] font-semibold text-[#57534E] uppercase tracking-widest mb-2">시간 분배 피드백</div>
+                <div className="space-y-1.5 text-xs text-[#57534E]">
                   {timeRatio < 0.8 && <p>• 목표 시간보다 일찍 끝났습니다 ({Math.round((1 - timeRatio) * 100)}% 단축). 더 천천히, 여유 있게 전달해보세요.</p>}
                   {timeRatio > 1.2 && <p>• 목표 시간을 초과했습니다 ({Math.round((timeRatio - 1) * 100)}% 초과). 각 대지를 더 간결하게 정리해보세요.</p>}
                   {timeRatio >= 0.8 && timeRatio <= 1.2 && <p>• 목표 시간에 알맞게 전달했습니다. 시간 감각이 좋습니다.</p>}
@@ -1424,7 +1424,7 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
 
             <button
               onClick={resetRehearsal}
-              className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors"
+              className="w-full py-2.5 rounded-xl bg-[#161614] hover:bg-[#2C2C28] text-white text-sm font-medium transition-colors"
             >
               편집으로 돌아가기
             </button>
@@ -1435,21 +1435,21 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
 
     // Running state
     return (
-      <div className="fixed inset-0 z-50 bg-navy-900 text-white flex flex-col">
+      <div className="fixed inset-0 z-50 bg-navy-900 text-[#161614] flex flex-col">
         {/* Top bar */}
-        <div className="flex items-center justify-between px-6 py-3 border-b border-white/5 shrink-0">
+        <div className="flex items-center justify-between px-6 py-3 border-b border-[#E6E2D9] shrink-0">
           <div className="flex items-center gap-3">
-            <span className="text-xs text-slate-500">리허설</span>
-            <span className="text-xs text-slate-400 font-medium">{manuscript.title}</span>
+            <span className="text-xs text-[#8C877E]">리허설</span>
+            <span className="text-xs text-[#57534E] font-medium">{manuscript.title}</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-sm font-mono text-indigo-300 font-bold">
+            <span className="text-sm font-mono text-[#2F483B] font-bold">
               {Math.floor(rehearsalElapsed / 60)}:{String(rehearsalElapsed % 60).padStart(2, '0')}
-              <span className="text-slate-500"> / {rehearsalDuration}:00</span>
+              <span className="text-[#8C877E]"> / {rehearsalDuration}:00</span>
             </span>
             <button
               onClick={pauseRehearsal}
-              className="flex items-center gap-1 text-[11px] px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition-colors border border-white/10"
+              className="flex items-center gap-1 text-[11px] px-3 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-[#FAF9F6] text-[#57534E] transition-colors border border-[#E6E2D9]"
             >
               {rehearsalPaused ? (
                 <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -1460,7 +1460,7 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
             </button>
             <button
               onClick={finishRehearsal}
-              className="text-[11px] px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors font-medium"
+              className="text-[11px] px-3 py-1.5 rounded-lg bg-[#161614] hover:bg-[#2C2C28] text-white transition-colors font-medium"
             >
               리허설 종료
             </button>
@@ -1473,18 +1473,18 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
           className="flex-1 overflow-y-auto scrollbar-thin px-6 py-8"
         >
           <div className="max-w-[720px] mx-auto">
-            <h1 className="text-xl font-serif font-bold text-white mb-1">{manuscript.title}</h1>
-            <p className="text-xs text-slate-500 mb-8">{manuscript.passage} · {manuscript.oneSentenceSummary}</p>
+            <h1 className="text-xl font-serif font-bold text-[#161614] mb-1">{manuscript.title}</h1>
+            <p className="text-xs text-[#8C877E] mb-8">{manuscript.passage} · {manuscript.oneSentenceSummary}</p>
 
             {contentSections.map((section, i) => (
               <div key={section.id} className="mb-8" data-section-id={section.id}>
-                <h2 className="text-base font-serif font-bold text-white mb-2 pb-1 border-b border-white/5">{section.label}</h2>
+                <h2 className="text-base font-serif font-bold text-[#161614] mb-2 pb-1 border-b border-[#E6E2D9]">{section.label}</h2>
                 {section.passage && (
-                  <p className="text-xs text-slate-500 italic mb-3">{section.passage}</p>
+                  <p className="text-xs text-[#8C877E] italic mb-3">{section.passage}</p>
                 )}
                 <div className={'text-sm leading-loose whitespace-pre-wrap font-serif ' + (
-                  section.type === 'introduction' ? 'text-slate-100 italic' :
-                  section.type === 'application' ? 'text-slate-100' : 'text-slate-200'
+                  section.type === 'introduction' ? 'text-[#161614] italic' :
+                  section.type === 'application' ? 'text-[#161614]' : 'text-[#161614]'
                 )}>
                   {section.content}
                 </div>
@@ -1494,9 +1494,9 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
         </div>
 
         {/* Progress bar at bottom */}
-        <div className="h-1 bg-white/5 shrink-0">
+        <div className="h-1 bg-[#FAF9F6] shrink-0">
           <div
-            className="h-full bg-indigo-600 transition-all duration-1000 ease-linear"
+            className="h-full bg-[#161614] transition-all duration-1000 ease-linear"
             style={{ width: Math.min(100, progressPct) + '%' }}
           />
         </div>
@@ -1509,30 +1509,30 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
   if (viewMode === 'preview') {
     return (
       <div className="flex flex-col h-full">
-        <div className="bg-[#04060f]/60 border-b border-white/5 px-5 py-2.5 flex items-center justify-between shrink-0">
+        <div className="bg-white border-b border-[#E6E2D9] px-5 py-2.5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setViewMode('edit')}
-              className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+              className="flex items-center gap-1 text-[11px] px-2.5 py-1 rounded bg-[#FAF9F6] hover:bg-[#FAF9F6] text-[#57534E] hover:text-[#161614] transition-colors"
             >
               <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
               </svg>
               편집으로 돌아가기
             </button>
-            <span className="text-xs text-slate-500">·</span>
-            <span className="text-xs text-slate-400 font-medium">{manuscript.title}</span>
+            <span className="text-xs text-[#8C877E]">·</span>
+            <span className="text-xs text-[#57534E] font-medium">{manuscript.title}</span>
           </div>
-          <div className="flex items-center gap-3 text-[11px] text-slate-500">
+          <div className="flex items-center gap-3 text-[11px] text-[#8C877E]">
             <span>{totalWordCount.toLocaleString()}자</span>
             <span>· 약 {readingTimeMin}분</span>
           </div>
         </div>
         <div className="flex-1 overflow-y-auto scrollbar-thin">
           <div className="max-w-[720px] mx-auto p-10">
-            <h1 className="text-2xl font-serif font-bold text-white mb-2">{manuscript.title}</h1>
-            <p className="text-sm text-slate-400 mb-1">{manuscript.passage} · {manuscript.sermonDate}</p>
-            <p className="text-sm text-slate-400 italic mb-10">{manuscript.oneSentenceSummary}</p>
+            <h1 className="text-2xl font-serif font-bold text-[#161614] mb-2">{manuscript.title}</h1>
+            <p className="text-sm text-[#57534E] mb-1">{manuscript.passage} · {manuscript.sermonDate}</p>
+            <p className="text-sm text-[#57534E] italic mb-10">{manuscript.oneSentenceSummary}</p>
 
             {manuscript.sections.filter(s => s.content.trim().length > 0).map((section, i) => {
               const sectionStyles: Record<string, { label: string; dot: string }> = {
@@ -1544,20 +1544,20 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
               const style = sectionStyles[section.type] || { label: '', dot: 'bg-slate-400' }
               return (
                 <div key={section.id} className="mb-10">
-                  <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/5">
+                  <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[#E6E2D9]">
                     <span className={'w-2 h-2 rounded-full ' + style.dot} />
-                    <h2 className="text-lg font-serif font-bold text-white">{section.label}</h2>
-                    <span className="text-[9px] text-slate-500 bg-white/5 px-1.5 py-0.5 rounded">{style.label}</span>
-                    <span className="text-[10px] text-slate-600 ml-auto">{section.content.replace(/\s/g, '').length}자</span>
+                    <h2 className="text-lg font-serif font-bold text-[#161614]">{section.label}</h2>
+                    <span className="text-[9px] text-[#8C877E] bg-[#FAF9F6] px-1.5 py-0.5 rounded">{style.label}</span>
+                    <span className="text-[10px] text-[#8C877E] ml-auto">{section.content.replace(/\s/g, '').length}자</span>
                   </div>
                   {section.passage && (
-                    <p className="text-xs text-slate-500 italic mb-3">{section.passage}</p>
+                    <p className="text-xs text-[#8C877E] italic mb-3">{section.passage}</p>
                   )}
                   <div className={'text-sm leading-loose whitespace-pre-wrap font-serif ' + (
-                    section.type === 'introduction' ? 'text-slate-100 italic' :
-                    section.type === 'conclusion' ? 'text-slate-100' :
-                    section.type === 'application' ? 'text-slate-100' :
-                    'text-slate-200'
+                    section.type === 'introduction' ? 'text-[#161614] italic' :
+                    section.type === 'conclusion' ? 'text-[#161614]' :
+                    section.type === 'application' ? 'text-[#161614]' :
+                    'text-[#161614]'
                   )}>
                     {section.content}
                   </div>
@@ -1567,8 +1567,8 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
 
             {manuscript.sections.every(s => s.content.trim().length === 0) && (
               <div className="text-center py-16">
-                <p className="text-sm text-slate-500">작성된 원고가 없습니다</p>
-                <p className="text-xs text-slate-600 mt-1">편집 모드로 돌아가 원고를 작성해보세요</p>
+                <p className="text-sm text-[#8C877E]">작성된 원고가 없습니다</p>
+                <p className="text-xs text-[#8C877E] mt-1">편집 모드로 돌아가 원고를 작성해보세요</p>
               </div>
             )}
           </div>
@@ -1582,12 +1582,12 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
   if (viewMode === 'presentation') {
     const section = manuscript.sections[presentationSectionIdx]
     return (
-      <div className="fixed inset-0 z-50 bg-navy-900 text-white flex flex-col">
-        <div className="flex items-center justify-between px-6 py-3 border-b border-white/5">
+      <div className="fixed inset-0 z-50 bg-navy-900 text-[#161614] flex flex-col">
+        <div className="flex items-center justify-between px-6 py-3 border-b border-[#E6E2D9]">
           <span className="text-xs text-paper-500">{manuscript.title} — {section.label}</span>
           <div className="flex items-center gap-3">
             <span className="text-xs text-paper-400">{presentationSectionIdx + 1} / {manuscript.sections.length}</span>
-            <button onClick={() => setViewMode('edit')} className="text-xs text-paper-400 hover:text-white border border-paper-600 px-3 py-1 rounded">
+            <button onClick={() => setViewMode('edit')} className="text-xs text-paper-400 hover:text-[#161614] border border-paper-600 px-3 py-1 rounded">
               편집으로 돌아가기
             </button>
           </div>
@@ -1603,18 +1603,18 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-center gap-4 px-6 py-4 border-t border-white/5">
+        <div className="flex items-center justify-center gap-4 px-6 py-4 border-t border-[#E6E2D9]">
           <button
             onClick={() => setPresentationSectionIdx(i => Math.max(i - 1, 0))}
             disabled={presentationSectionIdx === 0}
-            className="text-xs text-paper-400 hover:text-white disabled:opacity-30 px-4 py-2 border border-paper-700 rounded"
+            className="text-xs text-paper-400 hover:text-[#161614] disabled:opacity-30 px-4 py-2 border border-paper-700 rounded"
           >
             ← 이전
           </button>
           <button
             onClick={() => setPresentationSectionIdx(i => Math.min(i + 1, manuscript.sections.length - 1))}
             disabled={presentationSectionIdx === manuscript.sections.length - 1}
-            className="text-xs text-paper-400 hover:text-white disabled:opacity-30 px-4 py-2 border border-paper-700 rounded"
+            className="text-xs text-paper-400 hover:text-[#161614] disabled:opacity-30 px-4 py-2 border border-paper-700 rounded"
           >
             다음 →
           </button>
@@ -1627,22 +1627,22 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
 
   if (viewMode === 'print') {
     return (
-      <div className="fixed inset-0 z-50 bg-[#04060f]/60 overflow-y-auto">
-        <div className="sticky top-0 z-10 bg-[#04060f]/60 border-b border-white/5 px-6 py-3 flex items-center justify-between">
-          <span className="text-xs text-slate-400">인쇄 미리보기 — {manuscript.title}</span>
-          <button onClick={() => setViewMode('edit')} className="text-xs text-slate-400 hover:text-slate-100 border border-white/5 px-3 py-1 rounded">
+      <div className="fixed inset-0 z-50 bg-white overflow-y-auto">
+        <div className="sticky top-0 z-10 bg-white border-b border-[#E6E2D9] px-6 py-3 flex items-center justify-between">
+          <span className="text-xs text-[#57534E]">인쇄 미리보기 — {manuscript.title}</span>
+          <button onClick={() => setViewMode('edit')} className="text-xs text-[#57534E] hover:text-[#161614] border border-[#E6E2D9] px-3 py-1 rounded">
             편집으로 돌아가기
           </button>
         </div>
         <div className="max-w-[800px] mx-auto p-12 print:p-0">
-          <h1 className="text-2xl font-serif font-bold text-white mb-2">{manuscript.title}</h1>
-          <p className="text-sm text-slate-400 mb-1">{manuscript.passage} · {manuscript.sermonDate} · {manuscript.audience}</p>
-          <p className="text-sm text-slate-400 italic mb-8">{manuscript.oneSentenceSummary}</p>
+          <h1 className="text-2xl font-serif font-bold text-[#161614] mb-2">{manuscript.title}</h1>
+          <p className="text-sm text-[#57534E] mb-1">{manuscript.passage} · {manuscript.sermonDate} · {manuscript.audience}</p>
+          <p className="text-sm text-[#57534E] italic mb-8">{manuscript.oneSentenceSummary}</p>
           {manuscript.sections.map(section => (
             <div key={section.id} className="mb-8">
-              <h2 className="text-lg font-serif font-bold text-white mb-2 pb-2 border-b border-white/5">{section.label}</h2>
-              {section.passage && <p className="text-xs text-slate-500 italic mb-2">{section.passage}</p>}
-              <div className="text-sm leading-relaxed whitespace-pre-wrap text-slate-100">{section.content}</div>
+              <h2 className="text-lg font-serif font-bold text-[#161614] mb-2 pb-2 border-b border-[#E6E2D9]">{section.label}</h2>
+              {section.passage && <p className="text-xs text-[#8C877E] italic mb-2">{section.passage}</p>}
+              <div className="text-sm leading-relaxed whitespace-pre-wrap text-[#161614]">{section.content}</div>
             </div>
           ))}
         </div>
@@ -1683,30 +1683,30 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
     />
 
       {/* ─── Tab Action Bar (sticky below header) ─── */}
-      <div className="sticky top-0 z-20 bg-[#04060f]/90 backdrop-blur-md border-b border-white/5 px-5 py-2 flex items-center gap-2 shrink-0">
+      <div className="sticky top-0 z-20 bg-white backdrop-blur-md border-b border-[#E6E2D9] px-5 py-2 flex items-center gap-2 shrink-0">
         <button
           onClick={manualSave}
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/20 transition-colors font-medium"
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-[#F4F1EA] hover:bg-[#2C2C28]/20 text-[#2F483B] border border-[#E6E2D9] transition-colors font-medium"
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
           </svg>
           저장
-          <span className="text-[9px] text-indigo-400/60">⌘S</span>
+          <span className="text-[9px] text-[#2F483B]/60">⌘S</span>
         </button>
-        <div className="w-px h-4 bg-white/10" />
+        <div className="w-px h-4 bg-[#FAF9F6]" />
         <button
           onClick={() => setShowStudio(true)}
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/20 transition-colors"
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-[#F4F1EA] hover:bg-[#F4F1EA] text-[#57534E] border border-[#E6E2D9] transition-colors"
         >
           <BookOpen className="w-3.5 h-3.5" />
           원고 스튜디오
         </button>
-        <div className="w-px h-4 bg-white/10" />
+        <div className="w-px h-4 bg-[#FAF9F6]" />
         <button
           onClick={handleSendToWorkspace}
           disabled={sendingToWorkspace}
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/20 transition-colors disabled:opacity-50"
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-[#854D0E] border border-amber-500/20 transition-colors disabled:opacity-50"
         >
           {sendingToWorkspace ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1715,10 +1715,10 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
           )}
           워크스페이스로
         </button>
-        <div className="w-px h-4 bg-white/10" />
+        <div className="w-px h-4 bg-[#FAF9F6]" />
         <button
           onClick={() => setViewMode('preview')}
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/5 hover:border-white/20 transition-colors"
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#FAF9F6] text-[#57534E] border border-[#E6E2D9] hover:border-[#E6E2D9] transition-colors"
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -1728,14 +1728,14 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
         </button>
         <button
           onClick={() => setViewMode('presentation')}
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/5 hover:border-white/20 transition-colors"
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#FAF9F6] text-[#57534E] border border-[#E6E2D9] hover:border-[#E6E2D9] transition-colors"
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
           발표
         </button>
-        <div className="w-px h-4 bg-white/10" />
+        <div className="w-px h-4 bg-[#FAF9F6]" />
         <button
           onClick={() => setRehearsalPhase('setup')}
           className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-green-500/10 hover:bg-green-500/20 text-green-300 border border-green-500/20 transition-colors"
@@ -1781,26 +1781,26 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
         />
 
         {/* Center: Sermon Editor */}
-        <div className="flex-1 overflow-y-auto scrollbar-thin bg-[#04060f]/60">
+        <div className="flex-1 overflow-y-auto scrollbar-thin bg-white">
           <div className="max-w-[720px] mx-auto p-8 space-y-10">
             {/* Empty State: first visit with no prep data */}
             {isCompletelyEmpty && (
               <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-6">
-                  <svg className="w-8 h-8 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-16 h-16 rounded-2xl bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center mb-6">
+                  <svg className="w-8 h-8 text-[#2F483B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                   </svg>
                 </div>
-                <h3 className="text-lg font-serif font-bold text-white mb-2">아직 작성된 원고가 없습니다</h3>
-                <p className="text-sm text-slate-400 mb-1">먼저 설교 준비 탭에서 다음을 정리하세요:</p>
-                <ul className="text-xs text-slate-500 space-y-1 mb-6">
+                <h3 className="text-lg font-serif font-bold text-[#161614] mb-2">아직 작성된 원고가 없습니다</h3>
+                <p className="text-sm text-[#57534E] mb-1">먼저 설교 준비 탭에서 다음을 정리하세요:</p>
+                <ul className="text-xs text-[#8C877E] space-y-1 mb-6">
                   <li>1. 핵심 메시지</li>
                   <li>2. 대지 구조 (2-4개)</li>
                   <li>3. 적용 포인트</li>
                 </ul>
                 <button
-                  onClick={() => router.push(`/projects/${project.id}?tab=prep`)}
-                  className="flex items-center gap-2 text-sm px-5 py-2.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/20 transition-colors"
+                  onClick={() => router.push(`/school/projects/${project.id}?tab=prep`)}
+                  className="flex items-center gap-2 text-sm px-5 py-2.5 rounded-xl bg-[#F4F1EA] hover:bg-[#2C2C28]/20 text-[#2F483B] border border-[#E6E2D9] transition-colors"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -1860,7 +1860,7 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
         {showPrepPanel && (
           <PrepSummaryPanel
             manuscript={manuscript}
-            onGoToPrep={() => router.push(`/projects/${project.id}?tab=prep`)}
+            onGoToPrep={() => router.push(`/school/projects/${project.id}?tab=prep`)}
             prepNeedsSync={prepNeedsSync}
             onSyncPrep={handleSyncPrep}
             healthScore={healthScore}
@@ -1880,8 +1880,8 @@ export default function ManuscriptTab({ project, onStatusUpdate }: Props) {
         sections={manuscript.sections}
         sectionStatuses={sectionStatuses}
         warningPoints={manuscript.warningPoints}
-        onGoToVersions={() => router.push(`/projects/${project.id}?tab=versions`)}
-        onGoToPrep={() => router.push(`/projects/${project.id}?tab=prep`)}
+        onGoToVersions={() => router.push(`/school/projects/${project.id}?tab=versions`)}
+        onGoToPrep={() => router.push(`/school/projects/${project.id}?tab=prep`)}
       />
 
       {/* ─── Manuscript Studio ─── */}
@@ -1932,16 +1932,16 @@ function WritingContextHeader({
                       'modified'
 
   return (
-    <div className="bg-[#04060f]/60 border-b border-white/5 px-5 py-2.5 flex items-center justify-between shrink-0">
+    <div className="bg-white border-b border-[#E6E2D9] px-5 py-2.5 flex items-center justify-between shrink-0">
       <div className="flex items-center gap-4 min-w-0">
-        <span className="text-sm font-medium text-white truncate max-w-[200px]">{manuscript.title}</span>
-        <span className={`text-[10px] px-2 py-0.5 rounded font-medium ${OVERALL_STATUS_COLORS[overallStatus] || 'bg-white/5 text-slate-200'}`}>
+        <span className="text-sm font-medium text-[#161614] truncate max-w-[200px]">{manuscript.title}</span>
+        <span className={`text-[10px] px-2 py-0.5 rounded font-medium ${OVERALL_STATUS_COLORS[overallStatus] || 'bg-[#FAF9F6] text-[#161614]'}`}>
           {OVERALL_STATUS_LABELS[overallStatus] || overallStatus}
         </span>
         <SaveStatusIndicator status={saveStatus} lastSavedAt={lastSaved} />
-        <span className="text-[11px] text-slate-500">{manuscript.passage} · {totalWordCount.toLocaleString()}자 · 약 {readingTimeMin}분</span>
+        <span className="text-[11px] text-[#8C877E]">{manuscript.passage} · {totalWordCount.toLocaleString()}자 · 약 {readingTimeMin}분</span>
         {currentVersion && (
-          <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 font-bold whitespace-nowrap">
+          <span className="text-[10px] px-2 py-0.5 rounded bg-[#F4F1EA] text-[#2F483B] font-bold whitespace-nowrap">
             기준본: {currentVersion.label} ({JOHN_MANUSCRIPT_VERSIONS.indexOf(currentVersion as any) + 1}개 중)
           </span>
         )}
@@ -1951,14 +1951,14 @@ function WritingContextHeader({
         <button
           onClick={onShowPrepToggle}
           className={`text-[11px] px-2.5 py-1 rounded transition-colors ${
-            showPrepPanel ? 'bg-indigo-500/10 text-indigo-300' : 'bg-white/5 text-slate-400'
+            showPrepPanel ? 'bg-[#F4F1EA] text-[#2F483B]' : 'bg-[#FAF9F6] text-[#57534E]'
           }`}
         >
           준비 요약
         </button>
         <button
           onClick={onGoToVersions}
-          className="text-[11px] text-slate-400 hover:text-slate-100 border border-white/5 hover:border-white/20 rounded px-2.5 py-1 transition-colors"
+          className="text-[11px] text-[#57534E] hover:text-[#161614] border border-[#E6E2D9] hover:border-[#E6E2D9] rounded px-2.5 py-1 transition-colors"
         >
           버전 기록
         </button>
@@ -1982,17 +1982,17 @@ function SermonMetaBar({
   tone: string
 }) {
   return (
-    <div className="bg-[#04060f]/60 border-b border-white/5 px-6 py-3 shrink-0">
+    <div className="bg-white border-b border-[#E6E2D9] px-6 py-3 shrink-0">
       <div className="max-w-[720px] mx-auto space-y-2">
         <div className="flex items-center gap-4">
           <input
             value={title}
             onChange={e => onTitleChange(e.target.value)}
-            className="flex-1 text-lg font-serif font-bold text-white bg-transparent border-none outline-none placeholder:text-slate-600"
+            className="flex-1 text-lg font-serif font-bold text-[#161614] bg-transparent border-none outline-none placeholder:text-[#8C877E]"
             placeholder="설교 제목"
           />
-          <div className="flex items-center gap-2 text-xs text-slate-400 shrink-0">
-            <span className="bg-white/5 px-2 py-0.5 rounded">{passage}</span>
+          <div className="flex items-center gap-2 text-xs text-[#57534E] shrink-0">
+            <span className="bg-[#FAF9F6] px-2 py-0.5 rounded">{passage}</span>
             <span>{sermonDate}</span>
             <span>·</span>
             <span>{audience}</span>
@@ -2001,7 +2001,7 @@ function SermonMetaBar({
         <textarea
           value={summary}
           onChange={e => onSummaryChange(e.target.value)}
-          className="w-full text-sm text-slate-400 bg-transparent border-none outline-none resize-none placeholder:text-slate-600 leading-relaxed italic"
+          className="w-full text-sm text-[#57534E] bg-transparent border-none outline-none resize-none placeholder:text-[#8C877E] leading-relaxed italic"
           placeholder="이 설교의 핵심을 한 문장으로 요약하세요..."
           rows={1}
         />
@@ -2031,16 +2031,16 @@ function ManuscriptNavigator({
   }
 
   return (
-    <aside className="w-56 border-r border-white/5 bg-[#04060f]/60 flex flex-col shrink-0 overflow-y-auto scrollbar-thin sticky top-0 self-start h-fit max-h-screen">
-      <div className="p-4 border-b border-white/5">
+    <aside className="w-56 border-r border-[#E6E2D9] bg-white flex flex-col shrink-0 overflow-y-auto scrollbar-thin sticky top-0 self-start h-fit max-h-screen">
+      <div className="p-4 border-b border-[#E6E2D9]">
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest">원고 구조</span>
-          <span className="text-xs font-semibold text-indigo-400">{writingProgress}%</span>
+          <span className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest">원고 구조</span>
+          <span className="text-xs font-semibold text-[#2F483B]">{writingProgress}%</span>
         </div>
         <div className="adv-progress-bar h-1 mb-2">
-          <div className="adv-progress-fill bg-indigo-600 h-full rounded-full" style={{ width: `${writingProgress}%` }} />
+          <div className="adv-progress-fill bg-[#161614] h-full rounded-full" style={{ width: `${writingProgress}%` }} />
         </div>
-        <div className="flex items-center gap-2 text-[10px] text-slate-500">
+        <div className="flex items-center gap-2 text-[10px] text-[#8C877E]">
           {emptyCount > 0 && <span>미작성 {emptyCount}</span>}
           {draftCount > 0 && <span>초안 {draftCount}</span>}
           {emptyCount === 0 && <span>모든 섹션 작성됨</span>}
@@ -2057,13 +2057,13 @@ function ManuscriptNavigator({
               onClick={() => onNavigate(section.id)}
               className={`w-full text-left px-3 py-2 rounded-xl text-xs transition-colors flex items-center gap-2 ${
                 activeSectionId === section.id
-                  ? 'bg-indigo-500/10 text-indigo-300 border border-indigo-500/20'
-                  : 'text-slate-200 hover:bg-white/5'
+                  ? 'bg-[#F4F1EA] text-[#2F483B] border border-[#E6E2D9]'
+                  : 'text-[#161614] hover:bg-[#FAF9F6]'
               }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOTS[status]}`} />
               <span className="flex-1 truncate">{section.label}</span>
-              {wordCount > 0 && <span className="text-[9px] text-slate-500">{wordCount}자</span>}
+              {wordCount > 0 && <span className="text-[9px] text-[#8C877E]">{wordCount}자</span>}
               <span className={`text-[8px] px-1 py-0.5 rounded ${STATUS_COLORS[status]}`}>
                 {STATUS_LABELS[status]}
               </span>
@@ -2072,8 +2072,8 @@ function ManuscriptNavigator({
         })}
       </div>
 
-      <div className="mt-auto p-4 border-t border-white/5">
-        <p className="text-[10px] text-slate-500 leading-relaxed">
+      <div className="mt-auto p-4 border-t border-[#E6E2D9]">
+        <p className="text-[10px] text-[#8C877E] leading-relaxed">
           각 섹션을 선택하여 원고를 작성하세요.<br />
           준비된 구조가 문장을 기다리고 있습니다.
         </p>
@@ -2121,28 +2121,28 @@ function SermonSectionBlock({
   const coachingTip = useMemo(() => {
     const len = section.content.replace(/\s/g, '').length
     if (len === 0) {
-      return { label: '시작 전', message: 'AI 추천으로 초안을 생성하거나 직접 작성해보세요', color: 'text-slate-500' }
+      return { label: '시작 전', message: 'AI 추천으로 초안을 생성하거나 직접 작성해보세요', color: 'text-[#8C877E]' }
     }
     if (section.type === 'body') {
       if (!section.researchPoints?.length && !section.applicationDirection) {
-        return { label: '연구 연결 권장', message: '설교 준비 탭의 연구 데이터가 이 섹션에 아직 연결되지 않았습니다. 준비 탭에서 내용을 추가하면 자동 연동됩니다.', color: 'text-amber-400' }
+        return { label: '연구 연결 권장', message: '설교 준비 탭의 연구 데이터가 이 섹션에 아직 연결되지 않았습니다. 준비 탭에서 내용을 추가하면 자동 연동됩니다.', color: 'text-[#854D0E]' }
       }
       if (len < 150) {
         return { label: '확장 권장', message: '150자 이상으로 본문을 풀면 더 풍부한 설교가 됩니다', color: 'text-blue-400' }
       }
-      return { label: '좋음', message: '연구 데이터가 연결되어 있습니다', color: 'text-green-400' }
+      return { label: '좋음', message: '연구 데이터가 연결되어 있습니다', color: 'text-[#2F483B]' }
     }
     if (section.type === 'introduction') {
       if (len < 100) return { label: '도입 확장', message: '100자 이상으로 청중의 관심을 더 끌어보세요', color: 'text-blue-400' }
-      return { label: '좋음', message: '충분한 도입 분량입니다', color: 'text-green-400' }
+      return { label: '좋음', message: '충분한 도입 분량입니다', color: 'text-[#2F483B]' }
     }
     if (section.type === 'conclusion') {
       if (len < 80) return { label: '결론 강화', message: '80자 이상으로 명확한 초청을 추가해보세요', color: 'text-blue-400' }
-      return { label: '좋음', message: '명확한 결론입니다', color: 'text-green-400' }
+      return { label: '좋음', message: '명확한 결론입니다', color: 'text-[#2F483B]' }
     }
     if (section.type === 'application') {
       if (len < 80) return { label: '적용 구체화', message: '80자 이상으로 구체적인 실천 방안을 적어보세요', color: 'text-blue-400' }
-      return { label: '좋음', message: '구체적인 적용입니다', color: 'text-green-400' }
+      return { label: '좋음', message: '구체적인 적용입니다', color: 'text-[#2F483B]' }
     }
     return null
   }, [section.content, section.type, section.researchPoints, section.applicationDirection])
@@ -2161,20 +2161,20 @@ function SermonSectionBlock({
   return (
     <div
       ref={sectionRef}
-      className={`border-l-4 ${sectionColor[section.type] || 'border-l-white/10'} pl-5 ${isActive ? 'bg-indigo-500/10 -mx-5 px-5 py-4 rounded-xl' : ''}`}
+      className={`border-l-4 ${sectionColor[section.type] || 'border-l-white/10'} pl-5 ${isActive ? 'bg-[#F4F1EA] -mx-5 px-5 py-4 rounded-xl' : ''}`}
       onClick={onActivate}
     >
       <div className="flex items-center gap-2 mb-3">
-        <h3 className="text-base font-serif font-bold text-white">{section.label}</h3>
+        <h3 className="text-base font-serif font-bold text-[#161614]">{section.label}</h3>
         {section.passage && (
-          <span className="text-[11px] text-slate-500 bg-white/5 px-2 py-0.5 rounded">{section.passage}</span>
+          <span className="text-[11px] text-[#8C877E] bg-[#FAF9F6] px-2 py-0.5 rounded">{section.passage}</span>
         )}
         <div className="flex items-center gap-2 ml-auto">
           {canAiGenerate && onAiGenerate && (
             <button
               onClick={handleAiGenerate}
               disabled={aiLoading}
-              className="flex items-center gap-1 text-[10px] px-2 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 hover:text-indigo-200 transition-colors border border-indigo-500/20 disabled:opacity-50"
+              className="flex items-center gap-1 text-[10px] px-2 py-1 rounded-lg bg-[#F4F1EA] hover:bg-[#2C2C28]/20 text-[#2F483B] hover:text-[#2F483B] transition-colors border border-[#E6E2D9] disabled:opacity-50"
             >
               {aiLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
               {aiLoading ? '재구성 중...' : aiButtonLabel}
@@ -2198,9 +2198,9 @@ function SermonSectionBlock({
 
       {/* Empty state guidance */}
       {isEmpty && (
-        <div className="mb-4 bg-[#04060f]/60 border border-dashed border-white/10 rounded-xl p-4 text-center">
-          <p className="text-xs text-slate-400 mb-1">{emptyGuide.message}</p>
-          <p className="text-[10px] text-slate-500 leading-relaxed">{emptyGuide.hint}</p>
+        <div className="mb-4 bg-white border border-dashed border-[#E6E2D9] rounded-xl p-4 text-center">
+          <p className="text-xs text-[#57534E] mb-1">{emptyGuide.message}</p>
+          <p className="text-[10px] text-[#8C877E] leading-relaxed">{emptyGuide.hint}</p>
         </div>
       )}
 
@@ -2217,8 +2217,8 @@ function SermonSectionBlock({
           )}
           {section.applicationDirection && (
             <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3">
-              <div className="text-[10px] font-semibold text-amber-300 uppercase tracking-wider mb-1">적용 방향</div>
-              <p className="text-xs text-amber-300 leading-relaxed">{section.applicationDirection}</p>
+              <div className="text-[10px] font-semibold text-[#854D0E] uppercase tracking-wider mb-1">적용 방향</div>
+              <p className="text-xs text-[#854D0E] leading-relaxed">{section.applicationDirection}</p>
             </div>
           )}
         </div>
@@ -2226,9 +2226,9 @@ function SermonSectionBlock({
 
       {/* Application section: show prep application hints */}
       {section.type === 'application' && isEmpty && prepHints && prepHints.length > 0 && (
-        <div className="mb-4 bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-3">
-          <div className="text-[10px] font-semibold text-indigo-400 uppercase tracking-wider mb-1">준비 단계의 적용 포인트</div>
-          <ul className="text-xs text-indigo-300 leading-relaxed space-y-1">
+        <div className="mb-4 bg-[#F4F1EA] border border-[#E6E2D9] rounded-xl p-3">
+          <div className="text-[10px] font-semibold text-[#2F483B] uppercase tracking-wider mb-1">준비 단계의 적용 포인트</div>
+          <ul className="text-xs text-[#2F483B] leading-relaxed space-y-1">
             {prepHints.map((hint, i) => (
               <li key={i}>• {hint}</li>
             ))}
@@ -2239,13 +2239,13 @@ function SermonSectionBlock({
       {/* Linked Illustrations */}
       {linkedIllustrations.length > 0 && (
         <div className="mb-4 bg-amber-500/5 border border-amber-500/20 rounded-xl p-3 space-y-2">
-          <div className="text-[10px] font-semibold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+          <div className="text-[10px] font-semibold text-[#854D0E] uppercase tracking-wider flex items-center gap-1.5">
             <Sparkles className="w-3 h-3" />
             연결된 예화
           </div>
           {linkedIllustrations.map(note => (
-            <div key={note.id} className="text-xs text-slate-300 leading-relaxed border-l-2 border-amber-500/30 pl-3">
-              <span className="text-amber-200 font-medium">{note.title}:</span> {note.content}
+            <div key={note.id} className="text-xs text-[#57534E] leading-relaxed border-l-2 border-amber-500/30 pl-3">
+              <span className="text-[#854D0E] font-medium">{note.title}:</span> {note.content}
             </div>
           ))}
         </div>
@@ -2259,7 +2259,7 @@ function SermonSectionBlock({
             연결된 참고
           </div>
           {linkedReferences.map(note => (
-            <div key={note.id} className="text-xs text-slate-300 leading-relaxed border-l-2 border-teal-500/30 pl-3 flex items-start justify-between gap-2">
+            <div key={note.id} className="text-xs text-[#57534E] leading-relaxed border-l-2 border-teal-500/30 pl-3 flex items-start justify-between gap-2">
               <div>
                 <span className="text-teal-200 font-medium">{note.title}:</span> {note.content}
               </div>
@@ -2282,7 +2282,7 @@ function SermonSectionBlock({
       <textarea
         value={section.content}
         onChange={e => onContentChange(e.target.value)}
-        className={`w-full min-h-[180px] text-sm text-slate-100 bg-transparent border-none outline-none resize-y leading-loose font-serif ${
+        className={`w-full min-h-[180px] text-sm text-[#161614] bg-transparent border-none outline-none resize-y leading-loose font-serif ${
           section.type === 'introduction' ? 'italic' : ''
         } ${isEmpty ? 'opacity-60' : ''}`}
         placeholder={
@@ -2293,15 +2293,15 @@ function SermonSectionBlock({
         }
       />
 
-      <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5">
+      <div className="flex items-center justify-between mt-2 pt-2 border-t border-[#E6E2D9]">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-slate-500">{section.content.replace(/\s/g, '').length}자</span>
+          <span className="text-[10px] text-[#8C877E]">{section.content.replace(/\s/g, '').length}자</span>
           {status === 'revised' && (
             <span className="text-[9px] text-amber-600">수정 검토 권장</span>
           )}
         </div>
         {section.applicationDirection && (
-          <span className="text-[9px] text-slate-500 italic">적용 방향: {section.applicationDirection.slice(0, 40)}…</span>
+          <span className="text-[9px] text-[#8C877E] italic">적용 방향: {section.applicationDirection.slice(0, 40)}…</span>
         )}
       </div>
     </div>
@@ -2335,8 +2335,8 @@ function IllustrationNotesSection({
   const [searchQuery, setSearchQuery] = useState('')
 
   const statusColors: Record<string, string> = {
-    '사용': 'bg-indigo-500/10 text-indigo-300',
-    '보류': 'bg-amber-500/10 text-amber-300',
+    '사용': 'bg-[#F4F1EA] text-[#2F483B]',
+    '보류': 'bg-amber-500/10 text-[#854D0E]',
   }
   const categoryIcons: Record<string, any> = {
     '일상': Home,
@@ -2414,21 +2414,21 @@ function IllustrationNotesSection({
   })
 
   return (
-    <div className="border-t border-white/5 pt-8">
+    <div className="border-t border-[#E6E2D9] pt-8">
       <div className="flex items-center justify-between mb-4">
         <AppSectionHeader title="예화 메모" count={`${notes.length}개`} />
         <div className="flex items-center gap-2">
           <button
             onClick={handleAiGenerate}
             disabled={aiLoading}
-            className="flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/20 transition-colors disabled:opacity-50"
+            className="flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-[#854D0E] border border-amber-500/20 transition-colors disabled:opacity-50"
           >
             {aiLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
             AI 예화 추천
           </button>
           <button
             onClick={() => setShowAddForm(!showAddForm)}
-            className="flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/5 transition-colors"
+            className="flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#FAF9F6] text-[#57534E] border border-[#E6E2D9] transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             직접 추가
@@ -2445,8 +2445,8 @@ function IllustrationNotesSection({
               onClick={() => setFilterCategory(cat)}
               className={`text-[10px] px-2.5 py-1 rounded-full border transition-colors whitespace-nowrap ${
                 filterCategory === cat
-                  ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300'
-                  : 'bg-[#04060f]/60 border-white/5 text-slate-400 hover:border-white/20'
+                  ? 'bg-[#F4F1EA] border-[#E6E2D9] text-[#2F483B]'
+                  : 'bg-white border-[#E6E2D9] text-[#57534E] hover:border-[#E6E2D9]'
               }`}
             >
               {cat === 'all' ? '전체' : `${categoryIcons[cat] || ''} ${cat}`}
@@ -2458,7 +2458,7 @@ function IllustrationNotesSection({
           placeholder="예화 검색..."
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
-          className="flex-1 min-w-[120px] text-[11px] bg-[#04060f]/60 border border-white/5 rounded-lg px-3 py-1.5 outline-none focus:border-indigo-500/30 text-slate-200"
+          className="flex-1 min-w-[120px] text-[11px] bg-white border border-[#E6E2D9] rounded-lg px-3 py-1.5 outline-none focus:border-[#E6E2D9] text-[#161614]"
         />
       </div>
 
@@ -2466,11 +2466,11 @@ function IllustrationNotesSection({
       {aiSuggestions.length > 0 && (
         <div className="mb-6 p-4 rounded-xl bg-gradient-to-r from-amber-500/5 to-indigo-500/5 border border-amber-500/20">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" />
+            <span className="text-[11px] font-bold text-[#161614] flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#854D0E]" />
               AI가 추천하는 예화 ({aiSuggestions.length}개)
             </span>
-            <button onClick={() => setAiSuggestions([])} className="p-1 rounded hover:bg-white/10 text-slate-500">
+            <button onClick={() => setAiSuggestions([])} className="p-1 rounded hover:bg-[#FAF9F6] text-[#8C877E]">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -2479,16 +2479,16 @@ function IllustrationNotesSection({
               <div
                 key={note.id}
                 onClick={() => { onAdd(note); setAiSuggestions(prev => prev.filter(n => n.id !== note.id)) }}
-                className="bg-[#04060f]/80 border border-white/10 rounded-xl p-4 cursor-pointer hover:border-indigo-500/30 hover:bg-[#04060f]/90 transition-all"
+                className="bg-white border border-[#E6E2D9] rounded-xl p-4 cursor-pointer hover:border-[#E6E2D9] hover:bg-white transition-all"
               >
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <div className="flex items-center gap-2">
                     {(() => {
                       const Icon = categoryIcons[note.category as string] || Lightbulb
-                      return <Icon className="w-4 h-4 text-slate-300" />
+                      return <Icon className="w-4 h-4 text-[#57534E]" />
                     })()}
-                    <h4 className="text-sm font-medium text-white">{note.title}</h4>
-                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300">{note.category}</span>
+                    <h4 className="text-sm font-medium text-[#161614]">{note.title}</h4>
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-[#854D0E]">{note.category}</span>
                   </div>
                   <div onClick={e => e.stopPropagation()}>
                     <select
@@ -2498,7 +2498,7 @@ function IllustrationNotesSection({
                         onInsertToSection(note, e.target.value)
                         setAiSuggestions(prev => prev.filter(n => n.id !== note.id))
                       }}
-                      className="text-[10px] bg-[#04060f] border border-white/10 rounded-lg px-2 py-1 text-slate-300 outline-none cursor-pointer"
+                      className="text-[10px] bg-white border border-[#E6E2D9] rounded-lg px-2 py-1 text-[#57534E] outline-none cursor-pointer"
                       defaultValue=""
                     >
                       <option value="" disabled>섹션에 삽입</option>
@@ -2508,27 +2508,27 @@ function IllustrationNotesSection({
                     </select>
                   </div>
                 </div>
-                <p className="text-xs text-slate-200 leading-relaxed mb-2">{note.content}</p>
+                <p className="text-xs text-[#161614] leading-relaxed mb-2">{note.content}</p>
                 {note.applicationTip && (
-                  <p className="text-[10px] text-green-400 mb-1.5 flex items-center gap-1">
+                  <p className="text-[10px] text-[#2F483B] mb-1.5 flex items-center gap-1">
                     <span className="inline-flex items-center gap-1"><Lightbulb className="w-3 h-3" />적용 팁:</span> {note.applicationTip}
                   </p>
                 )}
                 {note.relatedVerses && note.relatedVerses.length > 0 && (
                   <div className="flex flex-wrap gap-1 mb-1">
                     {note.relatedVerses.map((v, i) => (
-                      <span key={i} className="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-300">{v}</span>
+                      <span key={i} className="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/10 text-[#1E40AF]">{v}</span>
                     ))}
                   </div>
                 )}
                 {note.tags && note.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1">
                     {note.tags.map((t, i) => (
-                      <span key={i} className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">#{t}</span>
+                      <span key={i} className="text-[8px] px-1.5 py-0.5 rounded bg-[#FAF9F6] text-[#57534E]">#{t}</span>
                     ))}
                   </div>
                 )}
-                {note.source && <p className="text-[10px] text-slate-500 mt-1.5 italic">— {note.source}</p>}
+                {note.source && <p className="text-[10px] text-[#8C877E] mt-1.5 italic">— {note.source}</p>}
               </div>
             ))}
           </div>
@@ -2537,31 +2537,31 @@ function IllustrationNotesSection({
 
       {/* 직접 추가 폼 */}
       {showAddForm && (
-        <div className="mb-4 bg-[#04060f]/60 border border-white/10 rounded-xl p-4 space-y-3">
+        <div className="mb-4 bg-white border border-[#E6E2D9] rounded-xl p-4 space-y-3">
           <input
             value={newNote.title}
             onChange={e => setNewNote(prev => ({ ...prev, title: e.target.value }))}
-            className="w-full text-sm text-white bg-transparent border border-white/10 rounded-lg px-3 py-2 outline-none focus:border-indigo-500/30"
+            className="w-full text-sm text-[#161614] bg-transparent border border-[#E6E2D9] rounded-lg px-3 py-2 outline-none focus:border-[#E6E2D9]"
             placeholder="예화 제목"
           />
           <textarea
             value={newNote.content}
             onChange={e => setNewNote(prev => ({ ...prev, content: e.target.value }))}
-            className="w-full text-xs text-slate-200 bg-transparent border border-white/10 rounded-lg px-3 py-2 outline-none focus:border-indigo-500/30 resize-none"
+            className="w-full text-xs text-[#161614] bg-transparent border border-[#E6E2D9] rounded-lg px-3 py-2 outline-none focus:border-[#E6E2D9] resize-none"
             rows={3}
             placeholder="예화 내용"
           />
           <input
             value={newNote.source}
             onChange={e => setNewNote(prev => ({ ...prev, source: e.target.value }))}
-            className="w-full text-xs text-slate-400 bg-transparent border border-white/10 rounded-lg px-3 py-2 outline-none focus:border-indigo-500/30"
+            className="w-full text-xs text-[#57534E] bg-transparent border border-[#E6E2D9] rounded-lg px-3 py-2 outline-none focus:border-[#E6E2D9]"
             placeholder="출처 (선택)"
           />
           <div className="flex items-center justify-end gap-2">
-            <button onClick={() => setShowAddForm(false)} className="text-[11px] px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-colors">
+            <button onClick={() => setShowAddForm(false)} className="text-[11px] px-3 py-1.5 rounded-lg text-[#57534E] hover:text-[#161614] transition-colors">
               취소
             </button>
-            <button onClick={handleAddManual} className="text-[11px] px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+            <button onClick={handleAddManual} className="text-[11px] px-3 py-1.5 rounded-lg bg-[#161614] text-white hover:bg-[#2C2C28] transition-colors">
               추가
             </button>
           </div>
@@ -2570,22 +2570,22 @@ function IllustrationNotesSection({
 
       {/* 저장된 예화 목록 */}
       {filteredNotes.length === 0 && !aiSuggestions.length && (
-        <div className="text-center py-8 bg-[#04060f]/40 rounded-xl border border-dashed border-white/10">
-          <p className="text-sm text-slate-500">아직 예화 메모가 없습니다</p>
-          <p className="text-xs text-slate-600 mt-1">AI 추천으로 예화를 찾거나 직접 추가해보세요</p>
+        <div className="text-center py-8 bg-white rounded-xl border border-dashed border-[#E6E2D9]">
+          <p className="text-sm text-[#8C877E]">아직 예화 메모가 없습니다</p>
+          <p className="text-xs text-[#8C877E] mt-1">AI 추천으로 예화를 찾거나 직접 추가해보세요</p>
         </div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {filteredNotes.map(note => (
-          <div key={note.id} className="bg-[#04060f]/60 rounded-xl border border-white/5 p-4 group hover:border-white/10 transition-colors">
+          <div key={note.id} className="bg-white rounded-xl border border-[#E6E2D9] p-4 group hover:border-[#E6E2D9] transition-colors">
             <div className="flex items-start justify-between gap-2 mb-2">
               <div className="flex items-center gap-2 flex-1">
                 {(() => {
                   const Icon = categoryIcons[note.category as string] || Lightbulb
-                  return <Icon className="w-5 h-5 text-slate-300" />
+                  return <Icon className="w-5 h-5 text-[#57534E]" />
                 })()}
-                <h4 className="text-sm font-medium text-white truncate">{note.title}</h4>
+                <h4 className="text-sm font-medium text-[#161614] truncate">{note.title}</h4>
                 <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${statusColors[note.status]}`}>
                   {note.status}
                 </span>
@@ -2601,33 +2601,33 @@ function IllustrationNotesSection({
                 </select>
                 <button
                   onClick={() => onDelete(note.id)}
-                  className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-red-500/20 text-slate-600 hover:text-red-400 transition-all"
+                  className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-red-500/20 text-[#8C877E] hover:text-[#991B1B] transition-all"
                 >
                   <Trash2 className="w-3 h-3" />
                 </button>
               </div>
             </div>
-            <p className="text-xs text-slate-200 leading-relaxed mb-2 line-clamp-3">{note.content}</p>
+            <p className="text-xs text-[#161614] leading-relaxed mb-2 line-clamp-3">{note.content}</p>
             {note.applicationTip && (
-              <p className="text-[10px] text-green-400 mb-1.5 flex items-center gap-1">
+              <p className="text-[10px] text-[#2F483B] mb-1.5 flex items-center gap-1">
                 <span className="inline-flex items-center gap-1"><Lightbulb className="w-3 h-3" />적용:</span> {note.applicationTip}
               </p>
             )}
             {note.relatedVerses && note.relatedVerses.length > 0 && (
               <div className="flex flex-wrap gap-1 mb-1">
                 {note.relatedVerses.map((v, i) => (
-                  <span key={i} className="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-300">{v}</span>
+                  <span key={i} className="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/10 text-[#1E40AF]">{v}</span>
                 ))}
               </div>
             )}
             {note.tags && note.tags.length > 0 && (
               <div className="flex flex-wrap gap-1 mt-1">
                 {note.tags.map((t, i) => (
-                  <span key={i} className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">#{t}</span>
+                  <span key={i} className="text-[8px] px-1.5 py-0.5 rounded bg-[#FAF9F6] text-[#57534E]">#{t}</span>
                 ))}
               </div>
             )}
-            {note.source && <p className="text-[10px] text-slate-500 mt-1.5 italic">— {note.source}</p>}
+            {note.source && <p className="text-[10px] text-[#8C877E] mt-1.5 italic">— {note.source}</p>}
           </div>
         ))}
       </div>
@@ -2662,10 +2662,10 @@ function ReferenceNotesSection({
 
   const categoryColors: Record<string, string> = {
     commentary: 'bg-teal-500/10 text-teal-300',
-    theology: 'bg-amber-500/10 text-amber-300',
-    historical: 'bg-amber-500/10 text-amber-300',
-    pastoral: 'bg-indigo-500/10 text-indigo-300',
-    warning: 'bg-red-500/10 text-red-300',
+    theology: 'bg-amber-500/10 text-[#854D0E]',
+    historical: 'bg-amber-500/10 text-[#854D0E]',
+    pastoral: 'bg-[#F4F1EA] text-[#2F483B]',
+    warning: 'bg-red-500/10 text-[#991B1B]',
   }
   const categoryLabels: Record<string, string> = {
     commentary: '주석',
@@ -2742,7 +2742,7 @@ function ReferenceNotesSection({
   })
 
   return (
-    <div className="border-t border-white/5 pt-8">
+    <div className="border-t border-[#E6E2D9] pt-8">
       <div className="flex items-center justify-between mb-4">
         <AppSectionHeader title="참고 메모" count={`${notes.length}개`} />
         <div className="flex items-center gap-2">
@@ -2756,7 +2756,7 @@ function ReferenceNotesSection({
           </button>
           <button
             onClick={() => setShowAddForm(!showAddForm)}
-            className="flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/5 transition-colors"
+            className="flex items-center gap-1.5 text-[11px] px-3 py-1.5 rounded-xl bg-[#FAF9F6] hover:bg-[#FAF9F6] text-[#57534E] border border-[#E6E2D9] transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             직접 추가
@@ -2774,7 +2774,7 @@ function ReferenceNotesSection({
               className={`text-[10px] px-2.5 py-1 rounded-full border transition-colors whitespace-nowrap ${
                 filterCategory === cat
                   ? `${categoryColors[cat]} border-current`
-                  : 'bg-[#04060f]/60 border-white/5 text-slate-400 hover:border-white/20'
+                  : 'bg-white border-[#E6E2D9] text-[#57534E] hover:border-[#E6E2D9]'
               }`}
             >
               {cat === 'all' ? '전체' : categoryLabels[cat]}
@@ -2786,7 +2786,7 @@ function ReferenceNotesSection({
           placeholder="참고 메모 검색..."
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
-          className="flex-1 min-w-[120px] text-[11px] bg-[#04060f]/60 border border-white/5 rounded-lg px-3 py-1.5 outline-none focus:border-indigo-500/30 text-slate-200"
+          className="flex-1 min-w-[120px] text-[11px] bg-white border border-[#E6E2D9] rounded-lg px-3 py-1.5 outline-none focus:border-[#E6E2D9] text-[#161614]"
         />
       </div>
 
@@ -2794,41 +2794,41 @@ function ReferenceNotesSection({
       {aiSuggestions.length > 0 && (
         <div className="mb-6 p-4 rounded-xl bg-gradient-to-r from-teal-500/5 to-indigo-500/5 border border-teal-500/20">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold text-white flex items-center gap-2">
+            <span className="text-[11px] font-bold text-[#161614] flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-teal-400" />
               AI가 추천하는 참고 메모 ({aiSuggestions.length}개)
             </span>
-            <button onClick={() => setAiSuggestions([])} className="p-1 rounded hover:bg-white/10 text-slate-500">
+            <button onClick={() => setAiSuggestions([])} className="p-1 rounded hover:bg-[#FAF9F6] text-[#8C877E]">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
           <div className="space-y-3">
             {aiSuggestions.map((note) => (
-              <div key={note.id} className="bg-[#04060f]/80 border border-white/10 rounded-xl p-4">
+              <div key={note.id} className="bg-white border border-[#E6E2D9] rounded-xl p-4">
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <div className="flex items-center gap-2">
                     <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${categoryColors[note.category]}`}>
                       {categoryLabels[note.category]}
                     </span>
-                    <h4 className="text-sm font-medium text-white">{note.title}</h4>
+                    <h4 className="text-sm font-medium text-[#161614]">{note.title}</h4>
                   </div>
                   <button
                     onClick={() => { onAdd(note); setAiSuggestions(prev => prev.filter(n => n.id !== note.id)) }}
-                    className="text-[10px] px-2 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 transition-colors shrink-0"
+                    className="text-[10px] px-2 py-1 rounded-lg bg-[#F4F1EA] text-[#2F483B] hover:bg-[#2C2C28]/30 transition-colors shrink-0"
                   >
                     저장
                   </button>
                 </div>
-                <p className="text-xs text-slate-200 leading-relaxed mb-2">{note.content}</p>
+                <p className="text-xs text-[#161614] leading-relaxed mb-2">{note.content}</p>
                 {note.author && (
-                  <p className="text-[10px] text-slate-300 mb-1">
+                  <p className="text-[10px] text-[#57534E] mb-1">
                     👤 {note.author} {note.book ? `· 《${note.book}》` : ''}
                   </p>
                 )}
                 {note.tags && note.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1">
                     {note.tags.map((t, i) => (
-                      <span key={i} className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">#{t}</span>
+                      <span key={i} className="text-[8px] px-1.5 py-0.5 rounded bg-[#FAF9F6] text-[#57534E]">#{t}</span>
                     ))}
                   </div>
                 )}
@@ -2840,17 +2840,17 @@ function ReferenceNotesSection({
 
       {/* 직접 추가 폼 */}
       {showAddForm && (
-        <div className="mb-4 bg-[#04060f]/60 border border-white/10 rounded-xl p-4 space-y-3">
+        <div className="mb-4 bg-white border border-[#E6E2D9] rounded-xl p-4 space-y-3">
           <input
             value={newNote.title}
             onChange={e => setNewNote(prev => ({ ...prev, title: e.target.value }))}
-            className="w-full text-sm text-white bg-transparent border border-white/10 rounded-lg px-3 py-2 outline-none focus:border-indigo-500/30"
+            className="w-full text-sm text-[#161614] bg-transparent border border-[#E6E2D9] rounded-lg px-3 py-2 outline-none focus:border-[#E6E2D9]"
             placeholder="참고 메모 제목"
           />
           <textarea
             value={newNote.content}
             onChange={e => setNewNote(prev => ({ ...prev, content: e.target.value }))}
-            className="w-full text-xs text-slate-200 bg-transparent border border-white/10 rounded-lg px-3 py-2 outline-none focus:border-indigo-500/30 resize-none"
+            className="w-full text-xs text-[#161614] bg-transparent border border-[#E6E2D9] rounded-lg px-3 py-2 outline-none focus:border-[#E6E2D9] resize-none"
             rows={3}
             placeholder="참고 내용"
           />
@@ -2858,7 +2858,7 @@ function ReferenceNotesSection({
             <select
               value={newNote.category}
               onChange={e => setNewNote(prev => ({ ...prev, category: e.target.value as ReferenceNote['category'] }))}
-              className="text-[11px] bg-[#04060f] border border-white/10 rounded-lg px-2 py-1.5 text-slate-300 outline-none"
+              className="text-[11px] bg-white border border-[#E6E2D9] rounded-lg px-2 py-1.5 text-[#57534E] outline-none"
             >
               {Object.entries(categoryLabels).map(([key, label]) => (
                 <option key={key} value={key}>{label}</option>
@@ -2867,21 +2867,21 @@ function ReferenceNotesSection({
             <input
               value={newNote.author}
               onChange={e => setNewNote(prev => ({ ...prev, author: e.target.value }))}
-              className="flex-1 text-[11px] bg-[#04060f] border border-white/10 rounded-lg px-2 py-1.5 text-slate-300 outline-none"
+              className="flex-1 text-[11px] bg-white border border-[#E6E2D9] rounded-lg px-2 py-1.5 text-[#57534E] outline-none"
               placeholder="저자"
             />
             <input
               value={newNote.book}
               onChange={e => setNewNote(prev => ({ ...prev, book: e.target.value }))}
-              className="flex-1 text-[11px] bg-[#04060f] border border-white/10 rounded-lg px-2 py-1.5 text-slate-300 outline-none"
+              className="flex-1 text-[11px] bg-white border border-[#E6E2D9] rounded-lg px-2 py-1.5 text-[#57534E] outline-none"
               placeholder="책 이름"
             />
           </div>
           <div className="flex items-center justify-end gap-2">
-            <button onClick={() => setShowAddForm(false)} className="text-[11px] px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition-colors">
+            <button onClick={() => setShowAddForm(false)} className="text-[11px] px-3 py-1.5 rounded-lg text-[#57534E] hover:text-[#161614] transition-colors">
               취소
             </button>
-            <button onClick={handleAddManual} className="text-[11px] px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+            <button onClick={handleAddManual} className="text-[11px] px-3 py-1.5 rounded-lg bg-[#161614] text-white hover:bg-[#2C2C28] transition-colors">
               추가
             </button>
           </div>
@@ -2890,33 +2890,33 @@ function ReferenceNotesSection({
 
       {/* 저장된 참고 메모 목록 */}
       {filteredNotes.length === 0 && !aiSuggestions.length && (
-        <div className="text-center py-8 bg-[#04060f]/40 rounded-xl border border-dashed border-white/10">
-          <p className="text-sm text-slate-500">아직 참고 메모가 없습니다</p>
-          <p className="text-xs text-slate-600 mt-1">AI 추천으로 참고 자료를 찾거나 직접 추가해보세요</p>
+        <div className="text-center py-8 bg-white rounded-xl border border-dashed border-[#E6E2D9]">
+          <p className="text-sm text-[#8C877E]">아직 참고 메모가 없습니다</p>
+          <p className="text-xs text-[#8C877E] mt-1">AI 추천으로 참고 자료를 찾거나 직접 추가해보세요</p>
         </div>
       )}
 
       <div className="space-y-2">
         {filteredNotes.map(note => (
-          <div key={note.id} className="bg-[#04060f]/60 rounded-xl border border-white/5 p-4 group hover:border-white/10 transition-colors">
+          <div key={note.id} className="bg-white rounded-xl border border-[#E6E2D9] p-4 group hover:border-[#E6E2D9] transition-colors">
             <div className="flex items-start justify-between gap-2">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
                   <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${categoryColors[note.category]}`}>
                     {categoryLabels[note.category]}
                   </span>
-                  <h4 className="text-sm font-medium text-white">{note.title}</h4>
+                  <h4 className="text-sm font-medium text-[#161614]">{note.title}</h4>
                 </div>
-                <p className="text-xs text-slate-200 leading-relaxed mb-1">{note.content}</p>
+                <p className="text-xs text-[#161614] leading-relaxed mb-1">{note.content}</p>
                 {note.author && (
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-[10px] text-[#57534E]">
                     👤 {note.author} {note.book ? `· 《${note.book}》` : ''}
                   </p>
                 )}
                 {note.tags && note.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1">
                     {note.tags.map((t, i) => (
-                      <span key={i} className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">#{t}</span>
+                      <span key={i} className="text-[8px] px-1.5 py-0.5 rounded bg-[#FAF9F6] text-[#57534E]">#{t}</span>
                     ))}
                   </div>
                 )}
@@ -2933,7 +2933,7 @@ function ReferenceNotesSection({
                   className={`p-1.5 rounded transition-all ${
                     note.linkedSectionId
                       ? 'text-teal-400 bg-teal-500/10'
-                      : 'opacity-0 group-hover:opacity-100 text-slate-500 hover:text-teal-400'
+                      : 'opacity-0 group-hover:opacity-100 text-[#8C877E] hover:text-teal-400'
                   }`}
                   title="섹션에 연결"
                 >
@@ -2941,19 +2941,19 @@ function ReferenceNotesSection({
                 </button>
                 <button
                   onClick={() => onDelete(note.id)}
-                  className="opacity-0 group-hover:opacity-100 p-1.5 rounded hover:bg-red-500/20 text-slate-500 hover:text-red-400 transition-all shrink-0"
+                  className="opacity-0 group-hover:opacity-100 p-1.5 rounded hover:bg-red-500/20 text-[#8C877E] hover:text-[#991B1B] transition-all shrink-0"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
             {linkingNoteId === note.id && (
-              <div className="mt-3 pt-3 border-t border-white/5">
-                <div className="text-[9px] text-slate-500 uppercase tracking-widest mb-2">연결할 섹션 선택</div>
+              <div className="mt-3 pt-3 border-t border-[#E6E2D9]">
+                <div className="text-[9px] text-[#8C877E] uppercase tracking-widest mb-2">연결할 섹션 선택</div>
                 <div className="space-y-1 max-h-40 overflow-y-auto scrollbar-thin">
                   <button
                     onClick={() => { onLinkToSection(note.id, null); setLinkingNoteId(null) }}
-                    className="w-full text-left text-[11px] px-3 py-1.5 rounded-lg text-slate-400 hover:bg-white/5 transition-colors"
+                    className="w-full text-left text-[11px] px-3 py-1.5 rounded-lg text-[#57534E] hover:bg-[#FAF9F6] transition-colors"
                   >
                     연결 해제
                   </button>
@@ -2964,7 +2964,7 @@ function ReferenceNotesSection({
                       className={`w-full text-left text-[11px] px-3 py-1.5 rounded-lg transition-colors ${
                         note.linkedSectionId === s.id
                           ? 'bg-teal-500/10 text-teal-300'
-                          : 'text-slate-300 hover:bg-white/5'
+                          : 'text-[#57534E] hover:bg-[#FAF9F6]'
                       }`}
                     >
                       {s.label} {s.passage ? `(${s.passage})` : ''}
@@ -3000,15 +3000,15 @@ function PrepSummaryPanel({
   const canBoost = emptySections.length > 0 || healthScore.score < 80
 
   return (
-    <aside className="w-80 border-l border-white/5 bg-[#04060f]/60 flex flex-col shrink-0 overflow-y-auto scrollbar-thin">
+    <aside className="w-80 border-l border-[#E6E2D9] bg-white flex flex-col shrink-0 overflow-y-auto scrollbar-thin">
 
       {/* 건강도 높이기 버튼 */}
       {canBoost && (
-        <div className="px-4 py-3 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border-b border-indigo-500/20">
+        <div className="px-4 py-3 bg-[#F4F1EA] border-b border-[#E6E2D9]">
           <button
             onClick={onBoostHealth}
             disabled={boostingSections?.size === 0 && !canBoost}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-600 disabled:cursor-not-allowed text-white text-xs font-bold transition-all shadow-lg shadow-indigo-600/20"
+            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#161614] hover:bg-[#2C2C28] disabled:bg-slate-600 disabled:cursor-not-allowed text-white text-xs font-bold transition-all shadow-lg shadow-indigo-600/20"
           >
             {boostingSections && boostingSections.size > 0 ? (
               <>
@@ -3022,15 +3022,15 @@ function PrepSummaryPanel({
               </>
             )}
           </button>
-          <p className="text-[9px] text-indigo-400/70 mt-1.5 text-center">
+          <p className="text-[9px] text-[#2F483B]/70 mt-1.5 text-center">
             빈 섹션 AI 생성 + 연구 데이터 자동 연결
           </p>
         </div>
       )}
 
       {/* Stage Connection Badge */}
-      <div className="px-4 py-2.5 bg-indigo-500/10 border-b border-indigo-500/20">
-        <div className="flex items-center gap-1.5 text-[10px] text-indigo-300">
+      <div className="px-4 py-2.5 bg-[#F4F1EA] border-b border-[#E6E2D9]">
+        <div className="flex items-center gap-1.5 text-[10px] text-[#2F483B]">
           <span className="flex items-center gap-0.5">
             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
@@ -3050,18 +3050,18 @@ function PrepSummaryPanel({
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>
           <span className="flex items-center gap-0.5 font-medium">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#161614] animate-pulse" />
             작성 중
           </span>
         </div>
-        <p className="text-[10px] text-indigo-400 mt-0.5">준비 단계에서 정리한 구조가 원고 작성에 반영됩니다</p>
+        <p className="text-[10px] text-[#2F483B] mt-0.5">준비 단계에서 정리한 구조가 원고 작성에 반영됩니다</p>
       </div>
 
       {/* PrepSync Badge */}
       {prepNeedsSync && (
         <div className="px-4 py-2.5 bg-amber-500/10 border-b border-amber-500/20">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-[10px] text-amber-300">
+            <div className="flex items-center gap-1.5 text-[10px] text-[#854D0E]">
               <svg className="w-3 h-3 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
@@ -3069,7 +3069,7 @@ function PrepSummaryPanel({
             </div>
             <button
               onClick={onSyncPrep}
-              className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 transition-colors font-medium"
+              className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-[#854D0E] transition-colors font-medium"
             >
               동기화
             </button>
@@ -3078,16 +3078,16 @@ function PrepSummaryPanel({
       )}
 
       {/* Manuscript Health Score */}
-      <div className="p-4 border-b border-white/5">
+      <div className="p-4 border-b border-[#E6E2D9]">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest">원고 건강도</span>
+          <span className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest">원고 건강도</span>
           <span className={`text-xs font-bold ${
-            healthScore.score >= 80 ? 'text-green-400' :
-            healthScore.score >= 50 ? 'text-amber-400' :
-            'text-red-400'
+            healthScore.score >= 80 ? 'text-[#2F483B]' :
+            healthScore.score >= 50 ? 'text-[#854D0E]' :
+            'text-[#991B1B]'
           }`}>{healthScore.score}/100</span>
         </div>
-        <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden mb-3">
+        <div className="w-full h-1.5 bg-[#FAF9F6] rounded-full overflow-hidden mb-3">
           <div
             className={`h-full rounded-full transition-all duration-500 ${
               healthScore.score >= 80 ? 'bg-green-500' :
@@ -3101,46 +3101,46 @@ function PrepSummaryPanel({
           {healthScore.details.map((d, i) => (
             <div key={i} className="flex items-center justify-between text-[10px]">
               <div className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full ${d.ok ? 'bg-green-400' : 'bg-white/10'}`} />
-                <span className="text-slate-400">{d.label}</span>
+                <span className={`w-1.5 h-1.5 rounded-full ${d.ok ? 'bg-green-400' : 'bg-[#FAF9F6]'}`} />
+                <span className="text-[#57534E]">{d.label}</span>
               </div>
-              <span className={d.ok ? 'text-slate-500' : 'text-slate-600'}>{d.note}</span>
+              <span className={d.ok ? 'text-[#8C877E]' : 'text-[#8C877E]'}>{d.note}</span>
             </div>
           ))}
         </div>
       </div>
 
       {/* Core Message (from prep) */}
-      <div className="p-4 border-b border-white/5">
+      <div className="p-4 border-b border-[#E6E2D9]">
         <div className="flex items-center gap-1.5 mb-1">
-          <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest">중심명제</span>
-          <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 font-medium">준비에서 설정</span>
+          <span className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest">중심명제</span>
+          <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-[#854D0E] font-medium">준비에서 설정</span>
         </div>
-        <p className="text-sm text-slate-100 leading-relaxed font-serif italic">
+        <p className="text-sm text-[#161614] leading-relaxed font-serif italic">
           &ldquo;{manuscript.coreMessage}&rdquo;
         </p>
       </div>
 
       {/* Status Connection: Prep → Manuscript handoff */}
-      <div className="p-4 border-b border-white/5 bg-indigo-500/10">
+      <div className="p-4 border-b border-[#E6E2D9] bg-[#F4F1EA]">
         <div className="flex items-center gap-1.5 mb-1.5">
-          <svg className="w-3 h-3 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-3 h-3 text-[#2F483B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>
-          <span className="text-[10px] font-medium text-indigo-300">준비 단계에서 전달된 구조</span>
+          <span className="text-[10px] font-medium text-[#2F483B]">준비 단계에서 전달된 구조</span>
         </div>
-        <p className="text-[10px] text-indigo-400 leading-relaxed">
+        <p className="text-[10px] text-[#2F483B] leading-relaxed">
           작성 전달용 준비본(v3)을 기반으로 원고를 작성 중입니다. 중심명제, 대지 구조, 적용 포인트가 준비 단계에서 정리되어 이 원고에 반영되었습니다.
         </p>
       </div>
 
       {/* Prep → Manuscript connection */}
-      <div className="p-4 border-b border-white/5">
+      <div className="p-4 border-b border-[#E6E2D9]">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest">설교 준비 요약</span>
+          <span className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest">설교 준비 요약</span>
           <button
             onClick={onGoToPrep}
-            className="text-[10px] text-indigo-400 hover:text-indigo-400 transition-colors"
+            className="text-[10px] text-[#2F483B] hover:text-[#2F483B] transition-colors"
           >
             준비 다시 보기
           </button>
@@ -3148,32 +3148,32 @@ function PrepSummaryPanel({
 
         {/* Outline from prep */}
         <div className="space-y-2 mb-3">
-          <span className="text-[10px] text-slate-400 font-medium">대지 구조</span>
+          <span className="text-[10px] text-[#57534E] font-medium">대지 구조</span>
           {manuscript.outlinePoints.map((p, i) => (
             <div key={i} className="flex items-start gap-1.5 text-xs">
-              <span className="w-4 h-4 rounded-full bg-indigo-500/10 text-indigo-300 text-[9px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+              <span className="w-4 h-4 rounded-full bg-[#F4F1EA] text-[#2F483B] text-[9px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                 {i + 1}
               </span>
               <div>
-                <span className="font-medium text-slate-100 block">{p.title}</span>
-                <span className="text-[10px] text-slate-500">{p.passage}</span>
+                <span className="font-medium text-[#161614] block">{p.title}</span>
+                <span className="text-[10px] text-[#8C877E]">{p.passage}</span>
               </div>
             </div>
           ))}
         </div>
 
         {/* Purpose from prep */}
-        <div className="bg-[#04060f]/60 rounded-xl border border-white/5 p-3">
-          <span className="text-[10px] font-medium text-slate-400 block mb-0.5">설교 목적</span>
-          <p className="text-[11px] text-slate-200 leading-relaxed">
+        <div className="bg-white rounded-xl border border-[#E6E2D9] p-3">
+          <span className="text-[10px] font-medium text-[#57534E] block mb-0.5">설교 목적</span>
+          <p className="text-[11px] text-[#161614] leading-relaxed">
             회중이 예수 그리스도를 추상적 진리가 아닌 생명과 빛의 주로 다시 바라보게 한다
           </p>
         </div>
       </div>
 
       {/* Application Points from prep */}
-      <div className="p-4 border-b border-white/5">
-        <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest block mb-2">적용 포인트</span>
+      <div className="p-4 border-b border-[#E6E2D9]">
+        <span className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest block mb-2">적용 포인트</span>
         <div className="space-y-2">
           {[
             '익숙한 본문을 새롭게 듣는 훈련 — 말씀을 현재의 삶에 연결하기',
@@ -3183,35 +3183,35 @@ function PrepSummaryPanel({
           ].map((point, i) => (
             <div key={i} className="flex items-start gap-1.5 bg-blue-500/10 border border-blue-500/20 rounded-xl p-2.5">
               <span className="w-1 h-1 rounded-full bg-blue-400 mt-1.5 shrink-0" />
-              <span className="text-[11px] text-slate-200 leading-relaxed">{point}</span>
+              <span className="text-[11px] text-[#161614] leading-relaxed">{point}</span>
             </div>
           ))}
         </div>
       </div>
 
       {/* Greek Words */}
-      <div className="p-4 border-b border-white/5">
-        <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest block mb-2">핵심 원어</span>
+      <div className="p-4 border-b border-[#E6E2D9]">
+        <span className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest block mb-2">핵심 원어</span>
         {manuscript.greekWords.length > 0 ? (
           <div className="space-y-2">
             {manuscript.greekWords.map(w => (
-              <div key={w.word} className="bg-[#04060f]/60 rounded-xl border border-white/5 p-2.5">
+              <div key={w.word} className="bg-white rounded-xl border border-[#E6E2D9] p-2.5">
                 <div className="flex items-center gap-2 mb-0.5">
-                  <span className="text-sm font-greek text-white">{w.greek}</span>
-                  <span className="text-[10px] text-slate-400">{w.word}</span>
+                  <span className="text-sm font-greek text-[#161614]">{w.greek}</span>
+                  <span className="text-[10px] text-[#57534E]">{w.word}</span>
                 </div>
-                <p className="text-[10px] text-slate-200">{w.meaning}</p>
-                <p className="text-[10px] text-slate-500 mt-0.5 italic">{w.note}</p>
+                <p className="text-[10px] text-[#161614]">{w.meaning}</p>
+                <p className="text-[10px] text-[#8C877E] mt-0.5 italic">{w.note}</p>
               </div>
             ))}
           </div>
         ) : (
           <div className="space-y-2">
-            <p className="text-[10px] text-slate-600">아직 분석된 원어가 없습니다</p>
+            <p className="text-[10px] text-[#8C877E]">아직 분석된 원어가 없습니다</p>
             <button
               onClick={onAnalyzeGreekWords}
               disabled={analyzingGreek}
-              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 hover:bg-indigo-500/20 disabled:opacity-50 text-indigo-300 text-[10px] font-medium transition-all"
+              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#F4F1EA] border border-[#E6E2D9] hover:bg-[#2C2C28]/20 disabled:opacity-50 text-[#2F483B] text-[10px] font-medium transition-all"
             >
               {analyzingGreek ? (
                 <Loader2 className="w-3 h-3 animate-spin" />
@@ -3225,11 +3225,11 @@ function PrepSummaryPanel({
       </div>
 
       {/* Prep Insights & Warning Points */}
-      <div className="p-4 border-b border-white/5">
-        <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest block mb-2">통찰 요약</span>
+      <div className="p-4 border-b border-[#E6E2D9]">
+        <span className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest block mb-2">통찰 요약</span>
         <div className="space-y-1.5">
           {manuscript.prepInsights.map((insight, i) => (
-            <div key={i} className="flex items-start gap-1.5 text-xs text-slate-200">
+            <div key={i} className="flex items-start gap-1.5 text-xs text-[#161614]">
               <span className="w-1 h-1 rounded-full bg-indigo-400 mt-1.5 shrink-0" />
               <span>{insight}</span>
             </div>
@@ -3259,25 +3259,25 @@ function PrepSummaryPanel({
 
 function ManuscriptRecentActivity() {
   return (
-    <div className="border-t border-white/5 pt-8">
+    <div className="border-t border-[#E6E2D9] pt-8">
       <div className="flex items-center gap-2 mb-4">
-        <svg className="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg className="w-3.5 h-3.5 text-[#8C877E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest">최근 작업</span>
+        <span className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest">최근 작업</span>
       </div>
-      <div className="bg-[#04060f]/60 rounded-xl border border-white/5 divide-y divide-white/5">
+      <div className="bg-white rounded-xl border border-[#E6E2D9] divide-y divide-[#E6E2D9]">
         {JOHN_RECENT_ACTIVITY.map((entry, i) => (
           <div key={i} className="flex items-center gap-3 px-4 py-2.5">
             <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${
               entry.section === 'manuscript' ? 'bg-indigo-400' :
               entry.section === 'prep' ? 'bg-amber-400' : 'bg-teal-400'
             }`} />
-            <span className="text-[10px] text-slate-500 w-14 shrink-0 font-mono">{entry.time}</span>
-            <span className="text-xs text-slate-200 flex-1">{entry.description}</span>
+            <span className="text-[10px] text-[#8C877E] w-14 shrink-0 font-mono">{entry.time}</span>
+            <span className="text-xs text-[#161614] flex-1">{entry.description}</span>
             <span className={`text-[9px] px-1.5 py-0.5 rounded font-medium ${
-              entry.section === 'manuscript' ? 'bg-indigo-500/10 text-indigo-300' :
-              entry.section === 'prep' ? 'bg-amber-500/10 text-amber-300' :
+              entry.section === 'manuscript' ? 'bg-[#F4F1EA] text-[#2F483B]' :
+              entry.section === 'prep' ? 'bg-amber-500/10 text-[#854D0E]' :
               'bg-teal-500/10 text-teal-300'
             }`}>
               {entry.section === 'manuscript' ? '작성' : entry.section === 'prep' ? '준비' : '연구'}
@@ -3309,34 +3309,34 @@ function WritingStatusBar({
   const allDone = emptySections.length === 0
 
   return (
-    <div className="bg-[#04060f]/60 border-t border-white/5 px-5 py-2.5 flex items-center justify-between shrink-0">
-      <div className="flex items-center gap-4 text-[11px] text-slate-400">
+    <div className="bg-white border-t border-[#E6E2D9] px-5 py-2.5 flex items-center justify-between shrink-0">
+      <div className="flex items-center gap-4 text-[11px] text-[#57534E]">
         <span className="flex items-center gap-1.5">
           <span className={`w-1.5 h-1.5 rounded-full ${allDone ? 'bg-indigo-400' : 'bg-amber-400'}`} />
-          집필도 <span className={`font-semibold ${allDone ? 'text-indigo-400' : 'text-amber-300'}`}>{writingProgress}%</span>
+          집필도 <span className={`font-semibold ${allDone ? 'text-[#2F483B]' : 'text-[#854D0E]'}`}>{writingProgress}%</span>
         </span>
         <span>{totalWordCount.toLocaleString()}자</span>
         <span>약 {readingTimeMin}분 분량</span>
-        <span className="text-[10px] text-slate-500 bg-white/5 px-2 py-0.5 rounded">
+        <span className="text-[10px] text-[#8C877E] bg-[#FAF9F6] px-2 py-0.5 rounded">
           원고 이력 {JOHN_MANUSCRIPT_VERSIONS.length}개
         </span>
         {emptySections.length > 0 && (
-          <span className="text-amber-300">{emptySections.length}개 섹션 미작성</span>
+          <span className="text-[#854D0E]">{emptySections.length}개 섹션 미작성</span>
         )}
         {allDone && (
-          <span className="text-indigo-400 font-medium">원고 정리 완료</span>
+          <span className="text-[#2F483B] font-medium">원고 정리 완료</span>
         )}
       </div>
       <div className="flex items-center gap-2">
         <button
           onClick={onGoToPrep}
-          className="text-[11px] text-slate-400 hover:text-slate-100 border border-white/5 hover:border-teal-500/30 rounded-xl px-3 py-1.5 transition-colors"
+          className="text-[11px] text-[#57534E] hover:text-[#161614] border border-[#E6E2D9] hover:border-teal-500/30 rounded-xl px-3 py-1.5 transition-colors"
         >
           ← 설교 준비 다시 보기
         </button>
         <button
           onClick={onGoToVersions}
-          className="text-[11px] text-slate-400 hover:text-slate-100 border border-white/5 hover:border-white/20 rounded-xl px-3 py-1.5 transition-colors"
+          className="text-[11px] text-[#57534E] hover:text-[#161614] border border-[#E6E2D9] hover:border-[#E6E2D9] rounded-xl px-3 py-1.5 transition-colors"
         >
           버전 기록
         </button>

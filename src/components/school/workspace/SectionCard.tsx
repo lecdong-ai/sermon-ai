@@ -12,7 +12,14 @@ interface Props {
   className?: string
 }
 
-export default memo(function SectionCard({ title, emoji, children, copyText, action, className = '' }: Props) {
+export default memo(function SectionCard({
+  title,
+  emoji,
+  children,
+  copyText,
+  action,
+  className = '',
+}: Props) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
@@ -25,11 +32,9 @@ export default memo(function SectionCard({ title, emoji, children, copyText, act
   }
 
   return (
-    <section
-      className={`rounded-xl border border-[#e4e2dd] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.02)] animate-in ${className}`}
-    >
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#e4e2dd]/60 bg-[#fdfcf9]">
-        <h3 className="text-[15px] font-bold text-[#2c2a29]">
+    <section className={`rounded-md border border-[#E6E2D9] bg-white ${className}`}>
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E6E2D9] bg-[#FAF9F6]">
+        <h3 className="font-editorial text-[15.5px] font-semibold text-[#161614]">
           {emoji ? <span className="mr-1.5">{emoji}</span> : null}
           {title}
         </h3>
@@ -37,13 +42,14 @@ export default memo(function SectionCard({ title, emoji, children, copyText, act
           {action}
           {copyText && (
             <button
+              type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13px] text-[#8a8580] hover:text-[#8d7a5b] hover:bg-[#f5f4f0] transition-all duration-200"
+              className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1.5 rounded-md text-[12.5px] text-[#57534E] hover:text-[#161614] hover:bg-[#F4F1EA] transition-colors"
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-[#8d7a5b]" />
-                  <span className="text-[#8d7a5b] font-medium">복사됨</span>
+                  <Check className="w-3.5 h-3.5 text-[#2F483B]" />
+                  <span className="text-[#2F483B] font-medium">복사됨</span>
                 </>
               ) : (
                 <>
@@ -55,9 +61,7 @@ export default memo(function SectionCard({ title, emoji, children, copyText, act
           )}
         </div>
       </div>
-      <div className="p-5">
-        {children}
-      </div>
+      <div className="p-5">{children}</div>
     </section>
   )
 })

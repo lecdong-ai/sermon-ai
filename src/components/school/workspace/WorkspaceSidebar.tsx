@@ -6,15 +6,14 @@ import type { SermonRecord } from '@/types/school/workspace'
 interface NavItem {
   id: string
   label: string
-  icon: string
   description: string
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'summary', label: '설교 요약', icon: '📄', description: '설교 핵심 요약' },
-  { id: 'groupDiscussion', label: '나눔 자료', icon: '💬', description: '연령별 나눔 질문' },
-  { id: 'sermonScript', label: '유튜브 설교대본', icon: '🎙️', description: '유튜브 설교 대본' },
-  { id: 'shortsScript', label: '유튜브 쇼츠대본', icon: '📱', description: '유튜브 쇼츠 스크립트' },
+  { id: 'summary', label: '설교 요약', description: '설교 핵심 요약' },
+  { id: 'groupDiscussion', label: '나눔 자료', description: '연령별 나눔 질문' },
+  { id: 'sermonScript', label: '유튜브 설교대본', description: '유튜브 설교 대본' },
+  { id: 'shortsScript', label: '유튜브 쇼츠대본', description: '유튜브 쇼츠 스크립트' },
 ]
 
 interface Props {
@@ -45,43 +44,49 @@ export default function WorkspaceSidebar({
     <>
       {open && (
         <div
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-[#161614]/35 z-40 lg:hidden"
           onClick={onClose}
         />
       )}
 
       <aside
-        className={`fixed top-16 left-0 bottom-0 z-40 w-72 bg-[#f5f4f0] border-r border-[#e4e2dd] shadow-[1px_0_3px_rgba(0,0,0,0.01)] transform transition-all duration-300 ease-out lg:translate-x-0 lg:static lg:z-auto ${
+        className={`fixed top-[72px] left-0 bottom-0 z-40 w-72 bg-[#F4F1EA] border-r border-[#E6E2D9] transform transition-transform duration-200 ease-out lg:translate-x-0 lg:static lg:z-auto ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex flex-col h-full">
-          {/* 모바일 닫기 */}
-          <div className="flex items-center justify-between px-5 h-14 lg:hidden">
-            <span className="text-[14px] font-bold text-[#2c2a29] tracking-tight">메뉴</span>
-            <button onClick={onClose} className="w-7 h-7 rounded-lg bg-white/50 hover:bg-white/80 flex items-center justify-center transition-all duration-200 border border-[#e4e2dd]">
-              <X className="w-3.5 h-3.5 text-[#4a4744]" />
+          {/* Mobile close */}
+          <div className="flex items-center justify-between px-5 h-14 border-b border-[#E6E2D9] lg:hidden">
+            <span className="text-[14px] font-semibold text-[#161614]">항목 메뉴</span>
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-10 h-10 rounded-md bg-white hover:bg-[#FAF9F6] flex items-center justify-center border border-[#E6E2D9]"
+              aria-label="메뉴 닫기"
+            >
+              <X className="w-4 h-4 text-[#161614]" />
             </button>
           </div>
 
-          {/* 진행률 */}
-          <div className="px-5 pt-3 pb-2">
+          {/* Progress */}
+          <div className="px-5 pt-5 pb-3">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[13px] font-bold text-[#2c2a29]">생성 진행률</span>
-              <span className="text-[12px] font-medium text-[#8a8580]">{doneCount}/{totalCount}</span>
+              <span className="text-[12px] font-medium text-[#57534E]">생성 진행률</span>
+              <span className="text-[12px] font-medium text-[#161614]">
+                {doneCount}/{totalCount}
+              </span>
             </div>
-            <div className="h-1.5 rounded-full bg-[#e4e2dd] overflow-hidden">
+            <div className="h-1.5 rounded-full bg-[#E6E2D9] overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#8d7a5b] transition-all duration-500 ease-out"
+                className="h-full rounded-full bg-[#2F483B] transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
           </div>
 
-          {/* 구분선 */}
-          <div className="mx-5 h-px bg-[#e4e2dd] my-2" />
+          <div className="mx-5 h-px bg-[#E6E2D9] my-2" />
 
-          {/* 네비게이션 */}
+          {/* Navigation */}
           <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id
@@ -89,64 +94,49 @@ export default function WorkspaceSidebar({
               return (
                 <button
                   key={item.id}
-                  onClick={() => { onTabChange(item.id); onClose() }}
-                  className="group relative w-full"
+                  type="button"
+                  onClick={() => {
+                    onTabChange(item.id)
+                    onClose()
+                  }}
+                  className={`relative w-full flex items-center gap-3 px-4 py-3 min-h-[52px] rounded-md text-left transition-colors ${
+                    isActive
+                      ? 'bg-white text-[#161614] border border-[#E6E2D9]'
+                      : 'text-[#57534E] hover:text-[#161614] hover:bg-white/60 border border-transparent'
+                  }`}
                 >
-                  <div
-                    className={`relative w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all duration-200 ${
-                      isActive
-                        ? 'bg-[#eae7e0] text-[#2c2a29]'
-                        : 'text-[#6b6764] hover:text-[#2c2a29] hover:bg-[#eae8e3]/50'
-                    }`}
-                  >
-                    {isActive && (
-                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-[#8d7a5b]" />
-                    )}
+                  {isActive && (
+                    <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-r bg-[#161614]" />
+                  )}
 
-                    <span className={`text-[18px] transition-transform duration-200 ${
-                      isActive ? 'scale-110' : 'group-hover:scale-105'
-                    }`}>
-                      {item.icon}
+                  <div className="flex-1 text-left min-w-0">
+                    <span
+                      className={`block text-[14px] truncate ${
+                        isActive ? 'font-semibold text-[#161614]' : 'font-medium text-[#161614]'
+                      }`}
+                    >
+                      {item.label}
                     </span>
+                    <span className="block text-[11.5px] mt-0.5 text-[#8C877E]">
+                      {item.description}
+                    </span>
+                  </div>
 
-                    <div className="flex-1 text-left min-w-0">
-                      <span className={`block text-[14px] font-bold tracking-tight truncate transition-colors duration-200 ${
-                        isActive ? 'text-[#2c2a29]' : 'text-[#4a4744] group-hover:text-[#2c2a29]'
-                      }`}>
-                        {item.label}
-                      </span>
-                      <span className={`block text-[11px] mt-0.5 font-medium transition-colors duration-200 ${
-                        isActive ? 'text-[#8a8580]' : 'text-[#8a8580] group-hover:text-[#6b6764]'
-                      }`}>
-                        {item.description}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      {status === 'done' ? (
-                        <div className="relative">
-                          <CheckCircle className="w-[18px] h-[18px] text-[#8d7a5b] drop-shadow-sm" />
-                        </div>
-                      ) : status === 'generating' ? (
-                        <Loader2 className="w-[18px] h-[18px] text-[#8d7a5b] animate-spin" />
-                      ) : status === 'error' ? (
-                        <AlertCircle className="w-[18px] h-[18px] text-red-500" />
-                      ) : (
-                        <ChevronRight className={`w-4 h-4 transition-all duration-200 ${
-                          isActive ? 'text-[#8a8580]/50 translate-x-0' : 'text-[#8a8580]/30 group-hover:text-[#8a8580]/50 group-hover:translate-x-0.5'
-                        }`} />
-                      )}
-                    </div>
+                  <div className="shrink-0">
+                    {status === 'done' ? (
+                      <CheckCircle className="w-4 h-4 text-[#2F483B]" />
+                    ) : status === 'generating' ? (
+                      <Loader2 className="w-4 h-4 text-[#2F483B] animate-spin" />
+                    ) : status === 'error' ? (
+                      <AlertCircle className="w-4 h-4 text-[#991B1B]" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-[#8C877E]" />
+                    )}
                   </div>
                 </button>
               )
             })}
           </nav>
-
-          {/* 하단 버전 */}
-          <div className="px-5 py-3">
-            <p className="text-[10px] text-[#8a8580]/40 text-center font-medium tracking-[0.15em]">v0.1.0</p>
-          </div>
         </div>
       </aside>
     </>

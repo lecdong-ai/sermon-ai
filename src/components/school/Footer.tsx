@@ -1,130 +1,148 @@
 import Link from 'next/link'
-import { GraduationCap, Mail, Heart } from 'lucide-react'
+
+const SCHOOL_LINKS = [
+  { label: '공지문 작성기', href: '/school/notice-writer' },
+  { label: 'PPT 스튜디오', href: '/school/ppt-studio' },
+  { label: '행사 관리', href: '/school/events/manage' },
+  { label: '설교 워크스페이스', href: '/school/workspace' },
+  { label: '설교 프로젝트', href: '/school/projects' },
+]
+
+const BUNKER_LINKS = [
+  { label: 'Bunker 목양 홈', href: '/' },
+  { label: '설교 대시보드', href: '/dashboard' },
+  { label: '말씀 연구실', href: '/advanced/bible' },
+  { label: '예배 콘티', href: '/conti' },
+  { label: '매일 큐티', href: '/qt' },
+  { label: '세컨드 브레인', href: '/notion' },
+]
+
+const INFO_LINKS = [
+  { label: '마이페이지', href: '/mypage' },
+  { label: '스토어 · 무료 안내', href: '/school/pricing' },
+  { label: '사역 후원 안내', href: '/support' },
+  { label: '준비물 체크리스트', href: '/ready' },
+]
 
 export default function Footer() {
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="bg-[#0F1629] text-[#F8F6F1] border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
-          {/* Brand */}
-          <div className="sm:col-span-2 md:col-span-1">
-            <Link href="/school" className="inline-flex items-center gap-2.5 mb-4 group">
-              <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center">
-                <GraduationCap className="w-5 h-5 text-[#F5B942]" />
-              </div>
-              <div>
-                <span className="text-[15px] font-bold leading-tight block text-[#F8F6F1]">
-                  Bunker 목양 · 교회학교
-                </span>
-                <span className="text-[10.5px] text-slate-400 font-medium block mt-0.5">
-                  다음 세대 사역 워크스페이스
-                </span>
-              </div>
+    <footer
+      aria-label="교회학교 하단 안내"
+      className="bg-[#F4F1EA] border-t border-[#E6E2D9] text-[#57534E] break-keep"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
+          {/* Brand & Philosophy */}
+          <div className="md:col-span-5 space-y-4">
+            <Link
+              href="/school"
+              className="inline-block rounded-sm focus-visible:outline-none"
+            >
+              <span className="font-editorial text-[19px] font-semibold tracking-[-0.02em] text-[#161614]">
+                Bunker 교회학교
+              </span>
             </Link>
-            <p className="text-[13px] text-slate-400 leading-relaxed break-keep">
-              교회학교 교역자와 선생님이 아이들을 돌보는 일에 온전히 집중할 수 있도록 돕습니다.
+
+            <p className="text-[14px] leading-relaxed max-w-sm text-[#57534E]">
+              교회학교 교역자와 선생님이 아이들의 마음을 살피고 말씀을 전하는 본질에만
+              온전히 머무르실 수 있도록 돕는 비영리 다음 세대 사역 도구입니다.
             </p>
+
+            <div className="pt-1">
+              <Link
+                href="/school/pricing"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#161614] underline underline-offset-4 decoration-[#8C877E] hover:decoration-[#161614] transition-colors"
+              >
+                <span>사역 후원과 스토어 안내</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
 
           {/* 교회학교 도구 */}
-          <div>
-            <h4 className="text-[13px] font-bold text-[#F8F6F1] mb-3.5">교회학교 도구</h4>
-            <ul className="space-y-2.5 text-[13px]">
-              <li>
-                <Link href="/school/notice-writer" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  공지문 작성기
-                </Link>
-              </li>
-              <li>
-                <Link href="/school/ppt-studio" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  PPT 스튜디오
-                </Link>
-              </li>
-              <li>
-                <Link href="/school/events/manage" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  행사 관리
-                </Link>
-              </li>
-              <li>
-                <Link href="/school/workspace" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  워크스페이스
-                </Link>
-              </li>
+          <div className="md:col-span-2 space-y-3.5">
+            <h3 className="text-[11.5px] font-medium tracking-[0.12em] uppercase text-[#8C877E]">
+              CHURCH SCHOOL
+            </h3>
+            <ul className="space-y-2.5">
+              {SCHOOL_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-block py-0.5 text-[14px] text-[#57534E] hover:text-[#161614] transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Bunker 목양 */}
-          <div>
-            <h4 className="text-[13px] font-bold text-[#F8F6F1] mb-3.5">Bunker 목양</h4>
-            <ul className="space-y-2.5 text-[13px]">
-              <li>
-                <Link href="/" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  Bunker 목양 홈
-                </Link>
-              </li>
-              <li>
-                <Link href="/dashboard" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  설교 대시보드
-                </Link>
-              </li>
-              <li>
-                <Link href="/advanced/bible" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  말씀 연구실
-                </Link>
-              </li>
-              <li>
-                <Link href="/conti" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  예배 콘티
-                </Link>
-              </li>
-              <li>
-                <Link href="/qt" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  매일 큐티
-                </Link>
-              </li>
+          <div className="md:col-span-3 space-y-3.5">
+            <h3 className="text-[11.5px] font-medium tracking-[0.12em] uppercase text-[#8C877E]">
+              BUNKER MINISTRY
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+              {BUNKER_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-block py-0.5 text-[14px] text-[#57534E] hover:text-[#161614] transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* 지원 및 문의 */}
-          <div>
-            <h4 className="text-[13px] font-bold text-[#F8F6F1] mb-3.5">지원 및 안내</h4>
-            <ul className="space-y-2.5 text-[13px]">
-              <li>
-                <Link href="/mypage" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  마이페이지
-                </Link>
-              </li>
-              <li>
-                <Link href="/school/pricing" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  스토어 · 무료 안내
-                </Link>
-              </li>
-              <li>
-                <Link href="/support" className="text-slate-400 hover:text-[#F5B942] transition-colors">
-                  사역 후원 안내
-                </Link>
-              </li>
+          {/* 안내 및 문의 */}
+          <div className="md:col-span-2 space-y-3.5">
+            <h3 className="text-[11.5px] font-medium tracking-[0.12em] uppercase text-[#8C877E]">
+              INFORMATION
+            </h3>
+            <ul className="space-y-2.5">
+              {INFO_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-block py-0.5 text-[14px] text-[#57534E] hover:text-[#161614] transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <a
                   href="mailto:support@churchschool.kr"
-                  className="inline-flex items-center gap-1.5 text-slate-400 hover:text-[#F5B942] transition-colors"
+                  className="inline-block py-0.5 text-[13.5px] text-[#57534E] hover:text-[#161614] transition-colors break-all"
                 >
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>support@churchschool.kr</span>
+                  support@churchschool.kr
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-[12px] text-slate-400">
-            © {new Date().getFullYear()} Bunker 목양. All rights reserved.
+        {/* Copyright */}
+        <div className="mt-12 pt-6 border-t border-[#E6E2D9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12.5px] text-[#8C877E]">
+          <p>
+            &copy; {year} Bunker 교회학교 · 다음 세대 사역을 위한 비영리 도구
           </p>
-          <p className="text-[12px] text-slate-400 flex items-center gap-1.5 break-keep">
-            Made with <Heart className="w-3.5 h-3.5 text-[#F5B942] fill-[#F5B942]" /> for 다음세대 사역
-          </p>
+          <div className="flex items-center gap-5">
+            <Link href="/terms" className="hover:text-[#161614] transition-colors">
+              이용약관
+            </Link>
+            <Link href="/privacy" className="hover:text-[#161614] transition-colors">
+              개인정보처리방침
+            </Link>
+            <Link href="/support" className="hover:text-[#161614] transition-colors">
+              후원 안내
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

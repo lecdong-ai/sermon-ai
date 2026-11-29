@@ -13,20 +13,27 @@ export default function CompletePage() {
   const aid = searchParams?.get('aid')
 
   const [event, setEvent] = useState<{ title: string; start_date: string | null } | null>(null)
-  const [application, setApplication] = useState<{ student_name: string; grade: string; parent_name: string } | null>(null)
+  const [application, setApplication] = useState<{
+    student_name: string
+    grade: string
+    parent_name: string
+  } | null>(null)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     fetch(`/school/api/events/${token}`)
-      .then(r => r.json())
-      .then(data => { if (data.event) setEvent({ title: data.event.title, start_date: data.event.start_date }) })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.event)
+          setEvent({ title: data.event.title, start_date: data.event.start_date })
+      })
   }, [token])
 
   useEffect(() => {
     if (!aid) return
     fetch(`/school/api/events/${token}/application/${aid}`)
-      .then(r => r.json())
-      .then(data => {
+      .then((r) => r.json())
+      .then((data) => {
         if (data.application) {
           setApplication({
             student_name: data.application.student_name,
@@ -38,12 +45,19 @@ export default function CompletePage() {
       .catch(() => {})
   }, [aid, token])
 
-  const checkinUrl = typeof window !== 'undefined' ? `${window.location.origin}/school/events/${token}/checkin?aid=${aid}` : ''
+  const checkinUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/school/events/${token}/checkin?aid=${aid}`
+      : ''
 
   const handleShare = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: '행사 신청 완료', text: `${event?.title} 신청이 완료되었습니다.`, url: window.location.href })
+        await navigator.share({
+          title: '행사 신청 완료',
+          text: `${event?.title} 신청이 완료되었습니다.`,
+          url: window.location.href,
+        })
       } catch {}
     } else {
       handleCopy()
@@ -84,74 +98,91 @@ export default function CompletePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-mint-50/30 to-white">
-      <div className="max-w-md mx-auto px-4 py-8">
+    <div className="min-h-[calc(100vh-4.5rem)] bg-[#FAF9F6] text-[#161614] py-10 sm:py-12 break-keep">
+      <div className="max-w-md mx-auto px-5">
         {/* Success */}
-        <div className="text-center mb-8">
-          <div className="w-20 h-20 rounded-full bg-mint-100 flex items-center justify-center mx-auto mb-4">
-            <CheckCircle2 className="w-10 h-10 text-mint-600" />
+        <div className="text-center mb-8 space-y-3">
+          <div className="w-16 h-16 rounded-full bg-[#F4F7F5] border border-[#C5D6CC] flex items-center justify-center mx-auto">
+            <CheckCircle2 className="w-8 h-8 text-[#2F483B]" />
           </div>
-          <h1 className="text-2xl font-bold text-navy-900 mb-2">신청 완료!</h1>
-          <p className="text-navy-500">
-            {event?.title} 신청이 완료되었습니다.
+          <h1 className="font-editorial text-[1.75rem] font-medium text-[#161614]">
+            신청이 완료되었습니다
+          </h1>
+          <p className="text-[14px] text-[#57534E]">
+            {event?.title} 참가 신청이 정상적으로 접수되었습니다.
           </p>
         </div>
 
         {/* Application Summary */}
         {application && (
-          <div className="bg-white rounded-2xl border border-warm-200 p-5 mb-6">
-            <h2 className="text-sm font-bold text-navy-900 mb-3">신청 내역</h2>
-            <div className="space-y-2 text-sm">
+          <div className="bg-white rounded-md border border-[#E6E2D9] p-5 mb-5">
+            <h2 className="font-editorial text-[1.05rem] font-semibold text-[#161614] mb-3 pb-2.5 border-b border-[#E6E2D9]">
+              신청 내역
+            </h2>
+            <div className="space-y-2.5 text-[14px]">
               <div className="flex justify-between">
-                <span className="text-navy-500">학생 이름</span>
-                <span className="font-medium text-navy-900">{application.student_name}</span>
+                <span className="text-[#8C877E]">학생 이름</span>
+                <span className="font-medium text-[#161614]">{application.student_name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-navy-500">학년</span>
-                <span className="font-medium text-navy-900">{application.grade}</span>
+                <span className="text-[#8C877E]">학년</span>
+                <span className="font-medium text-[#161614]">{application.grade}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-navy-500">보호자</span>
-                <span className="font-medium text-navy-900">{application.parent_name}</span>
+                <span className="text-[#8C877E]">보호자</span>
+                <span className="font-medium text-[#161614]">{application.parent_name}</span>
               </div>
             </div>
           </div>
         )}
 
         {/* QR Code */}
-        <div className="bg-white rounded-2xl border border-warm-200 p-6 mb-6">
-          <h2 className="text-sm font-bold text-navy-900 mb-1 text-center">행사 입장 QR 코드</h2>
-          <p className="text-xs text-navy-400 mb-4 text-center">
-            행사 당일 이 화면을 보여주거나 스크린샷 후 제시해주세요.
+        <div className="bg-white rounded-md border border-[#E6E2D9] p-6 mb-6">
+          <h2 className="font-editorial text-[1.05rem] font-semibold text-[#161614] mb-1 text-center">
+            행사 입장 QR 코드
+          </h2>
+          <p className="text-[12.5px] text-[#57534E] mb-5 text-center">
+            행사 당일 이 화면을 보여주거나 이미지로 저장해 제시해주세요.
           </p>
-          <div id="qr-code" className="flex justify-center mb-4">
-            <div className="p-4 bg-white border-2 border-navy-100 rounded-2xl">
-              <QRCodeSVG value={checkinUrl} size={200} level="M" />
+          <div id="qr-code" className="flex justify-center mb-5">
+            <div className="p-4 bg-white border border-[#E6E2D9] rounded-md">
+              <QRCodeSVG value={checkinUrl} size={196} level="M" />
             </div>
           </div>
-          <button onClick={handleDownloadQR}
-            className="w-full py-3 bg-navy-50 text-navy-700 font-medium rounded-xl flex items-center justify-center gap-2 hover:bg-navy-100 transition-colors">
-            <Download className="w-4 h-4" />
-            QR 이미지 저장
+          <button
+            type="button"
+            onClick={handleDownloadQR}
+            className="w-full min-h-[44px] py-2.5 bg-[#FAF9F6] border border-[#E6E2D9] text-[#161614] text-[13.5px] font-medium rounded-md flex items-center justify-center gap-2 hover:bg-[#F4F1EA] transition-colors"
+          >
+            <Download className="w-4 h-4 text-[#57534E]" />
+            <span>QR 이미지 저장</span>
           </button>
         </div>
 
         {/* Actions */}
-        <div className="space-y-3">
-          <button onClick={handleShare}
-            className="w-full py-3.5 bg-navy-900 text-white font-semibold rounded-xl flex items-center justify-center gap-2 hover:bg-navy-800 transition-colors">
-            <Share2 className="w-5 h-5" />
-            공유하기
+        <div className="space-y-2.5">
+          <button
+            type="button"
+            onClick={handleShare}
+            className="w-full min-h-[48px] py-3 bg-[#161614] text-white text-[14.5px] font-medium rounded-md flex items-center justify-center gap-2 hover:bg-[#2C2C28] transition-colors"
+          >
+            <Share2 className="w-4 h-4" />
+            <span>신청서 링크 공유하기</span>
           </button>
-          <button onClick={handleCopy}
-            className="w-full py-3 bg-white text-navy-700 font-medium rounded-xl border-2 border-warm-200 flex items-center justify-center gap-2 hover:border-navy-300 transition-colors">
-            <Copy className="w-4 h-4" />
-            {copied ? '복사됨!' : '링크 복사'}
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="w-full min-h-[44px] py-2.5 bg-white text-[#161614] text-[14px] font-medium rounded-md border border-[#E6E2D9] flex items-center justify-center gap-2 hover:bg-[#F4F1EA] transition-colors"
+          >
+            <Copy className="w-4 h-4 text-[#57534E]" />
+            <span>{copied ? '복사되었습니다' : '링크 복사'}</span>
           </button>
-          <Link href="/school/"
-            className="w-full py-3 text-navy-400 font-medium text-center flex items-center justify-center gap-2 hover:text-navy-600 transition-colors">
+          <Link
+            href="/school"
+            className="w-full min-h-[44px] py-2.5 text-[#57534E] text-[13.5px] font-medium text-center flex items-center justify-center gap-2 hover:text-[#161614] transition-colors"
+          >
             <Home className="w-4 h-4" />
-            홈으로
+            <span>교회학교 홈으로</span>
           </Link>
         </div>
       </div>

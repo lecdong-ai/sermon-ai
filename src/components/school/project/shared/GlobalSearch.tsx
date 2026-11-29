@@ -15,7 +15,7 @@ interface SearchResult {
 }
 
 const TYPE_META = {
-  project: { Icon: FileText, color: 'text-indigo-300 bg-indigo-500/15', label: '설교' },
+  project: { Icon: FileText, color: 'text-[#2F483B] bg-[#F4F1EA]', label: '설교' },
   insight: { Icon: BrainCircuit, color: 'text-violet-300 bg-violet-500/15', label: '통찰' },
 }
 
@@ -68,7 +68,7 @@ export default function GlobalSearch() {
           title: p.title || '(제목 없음)',
           subtitle: p.passage || '',
           match: matchField,
-          href: `/projects/${p.id}`,
+          href: `/school/projects/${p.id}`,
         })
       }
     }
@@ -99,12 +99,12 @@ export default function GlobalSearch() {
   return (
     <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[10vh] px-4">
       <div
-        className="absolute inset-0 bg-[#04060f]/80 backdrop-blur-md"
+        className="absolute inset-0 bg-white backdrop-blur-md"
         onClick={() => setOpen(false)}
       />
-      <div className="relative w-full max-w-2xl rounded-2xl border border-white/[0.08] bg-[#0c1020]/95 backdrop-blur-xl shadow-2xl shadow-indigo-500/10 overflow-hidden">
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-white/[0.06]">
-          <Search className="w-4 h-4 text-slate-500 shrink-0" />
+      <div className="relative w-full max-w-2xl rounded-2xl border border-[#E6E2D9] bg-white backdrop-blur-xl shadow-2xl shadow-indigo-500/10 overflow-hidden">
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-[#E6E2D9]">
+          <Search className="w-4 h-4 text-[#8C877E] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -112,23 +112,23 @@ export default function GlobalSearch() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder="설교, 통찰, 본문, 주제 검색..."
-            className="flex-1 bg-transparent text-[14px] text-white placeholder:text-slate-500 outline-none"
+            className="flex-1 bg-transparent text-[14px] text-[#161614] placeholder:text-[#8C877E] outline-none"
           />
-          <kbd className="text-[10px] text-slate-500 bg-white/[0.04] px-1.5 py-0.5 rounded border border-white/[0.06]">ESC</kbd>
+          <kbd className="text-[10px] text-[#8C877E] bg-[#FAF9F6] px-1.5 py-0.5 rounded border border-[#E6E2D9]">ESC</kbd>
         </div>
         <div className="max-h-[60vh] overflow-y-auto">
           {query && results.length === 0 && (
             <div className="px-5 py-12 text-center">
-              <p className="text-[12px] text-slate-500">&quot;{query}&quot;에 대한 결과가 없습니다</p>
+              <p className="text-[12px] text-[#8C877E]">&quot;{query}&quot;에 대한 결과가 없습니다</p>
             </div>
           )}
           {!query && (
             <div className="px-5 py-8 text-center">
-              <p className="text-[12px] text-slate-500">설교, 통찰, 본문, 주제를 검색하세요</p>
-              <div className="flex items-center justify-center gap-2 mt-3 text-[10px] text-slate-600">
-                <kbd className="px-1.5 py-0.5 bg-white/[0.04] rounded border border-white/[0.06]">↑↓</kbd>
+              <p className="text-[12px] text-[#8C877E]">설교, 통찰, 본문, 주제를 검색하세요</p>
+              <div className="flex items-center justify-center gap-2 mt-3 text-[10px] text-[#8C877E]">
+                <kbd className="px-1.5 py-0.5 bg-[#FAF9F6] rounded border border-[#E6E2D9]">↑↓</kbd>
                 <span>이동</span>
-                <kbd className="px-1.5 py-0.5 bg-white/[0.04] rounded border border-white/[0.06]">↵</kbd>
+                <kbd className="px-1.5 py-0.5 bg-[#FAF9F6] rounded border border-[#E6E2D9]">↵</kbd>
                 <span>선택</span>
               </div>
             </div>
@@ -145,7 +145,7 @@ export default function GlobalSearch() {
                     onClick={() => { router.push(r.href); setOpen(false) }}
                     onMouseEnter={() => setActiveIdx(i)}
                     className={`w-full flex items-center gap-3 px-5 py-3 text-left transition-colors ${
-                      isActive ? 'bg-indigo-500/10' : 'hover:bg-white/[0.02]'
+                      isActive ? 'bg-[#F4F1EA]' : 'hover:bg-[#FAF9F6]'
                     }`}
                   >
                     <div className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${meta.color}`}>
@@ -153,28 +153,28 @@ export default function GlobalSearch() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">
+                        <span className="text-[10px] uppercase tracking-wider text-[#8C877E] font-bold">
                           {meta.label}
                         </span>
                       </div>
-                      <div className="text-[13px] text-white font-medium truncate">
+                      <div className="text-[13px] text-[#161614] font-medium truncate">
                         {highlightMatch(r.title, query)}
                       </div>
                       {r.subtitle && (
-                        <div className="text-[11px] text-slate-500 truncate mt-0.5">{r.subtitle}</div>
+                        <div className="text-[11px] text-[#8C877E] truncate mt-0.5">{r.subtitle}</div>
                       )}
                     </div>
-                    {isActive && <ArrowRight className="w-3.5 h-3.5 text-indigo-400 shrink-0" />}
+                    {isActive && <ArrowRight className="w-3.5 h-3.5 text-[#2F483B] shrink-0" />}
                   </button>
                 )
               })}
             </div>
           )}
         </div>
-        <div className="px-5 py-2.5 border-t border-white/[0.06] bg-[#0a0e1c] flex items-center justify-between text-[10px] text-slate-600">
+        <div className="px-5 py-2.5 border-t border-[#E6E2D9] bg-white flex items-center justify-between text-[10px] text-[#8C877E]">
           <span>{results.length > 0 ? `${results.length}개 결과` : '준비됨'}</span>
           <span className="flex items-center gap-1.5">
-            <kbd className="px-1.5 py-0.5 bg-white/[0.04] rounded border border-white/[0.06]">⌘K</kbd>
+            <kbd className="px-1.5 py-0.5 bg-[#FAF9F6] rounded border border-[#E6E2D9]">⌘K</kbd>
             <span>검색</span>
           </span>
         </div>
@@ -190,7 +190,7 @@ function highlightMatch(text: string, query: string): React.ReactNode {
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="bg-indigo-500/30 text-indigo-200 rounded px-0.5">
+      <mark className="bg-[#F4F1EA] text-[#2F483B] rounded px-0.5">
         {text.slice(idx, idx + query.length)}
       </mark>
       {text.slice(idx + query.length)}

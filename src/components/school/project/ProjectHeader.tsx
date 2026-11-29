@@ -6,6 +6,7 @@ import SaveStatusIndicator from '@/components/school/project/shared/SaveStatusIn
 import StatusTimeline from '@/components/school/project/shared/StatusTimeline'
 import { ProjectStatusBadge } from '@/components/school/project/shared'
 import { MOCK_SAVE_STATE } from '@/lib/school/project/statusData'
+import { ChevronLeft } from 'lucide-react'
 
 interface Props {
   project: ProjectDetail
@@ -17,64 +18,87 @@ export default function ProjectHeader({ project }: Props) {
   const totalSteps = PROJECT_STATUS_ORDER.length - 1
   const progressPercent = Math.round((statusIndex / totalSteps) * 100)
 
-  const passageText = project.passages && project.passages.length > 0
-    ? project.passages.map((p) => p.passage).join(', ')
-    : project.passage
-
   return (
-    <div className="bg-[#04060f]/60 border-b border-white/5 shrink-0">
-      <div className="max-w-[1440px] mx-auto px-6 py-4">
+    <div className="bg-white border-b border-[#E6E2D9] shrink-0">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 py-4">
         {/* Breadcrumbs */}
-        <div className="flex items-center gap-1 text-[11px] text-slate-500 mb-2">
-          <button onClick={() => router.push('/school/advanced')} className="hover:text-indigo-400 transition-colors">대시보드</button>
-          <span className="text-slate-600">/</span>
-          <button onClick={() => router.push('/school/projects')} className="hover:text-indigo-400 transition-colors">프로젝트</button>
-          <span className="text-slate-600">/</span>
-          <span className="text-slate-200 font-medium truncate max-w-[200px]">{project.title}</span>
+        <div className="flex items-center gap-1.5 text-[12px] text-[#8C877E] mb-2">
+          <button
+            type="button"
+            onClick={() => router.push('/school/workspace')}
+            className="hover:text-[#161614] transition-colors"
+          >
+            워크스페이스
+          </button>
+          <span>/</span>
+          <button
+            type="button"
+            onClick={() => router.push('/school/projects')}
+            className="hover:text-[#161614] transition-colors"
+          >
+            프로젝트
+          </button>
+          <span>/</span>
+          <span className="text-[#161614] font-medium truncate max-w-[220px]">
+            {project.title}
+          </span>
         </div>
 
-        {/* 상단: 뒤로가기 + 제목 + 상태 + 버튼 */}
-        <div className="flex items-start justify-between mb-3">
+        {/* Title + Status */}
+        <div className="flex items-start justify-between gap-4 mb-3">
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <button
+                type="button"
                 onClick={() => router.push('/school/projects')}
-                className="text-slate-500 hover:text-slate-200 shrink-0 transition-colors p-1 -ml-1"
+                className="w-8 h-8 rounded-md border border-[#E6E2D9] bg-[#FAF9F6] hover:bg-[#F4F1EA] text-[#161614] inline-flex items-center justify-center shrink-0 transition-colors"
                 title="프로젝트 목록"
+                aria-label="프로젝트 목록으로"
               >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
+                <ChevronLeft className="w-4 h-4" />
               </button>
-              <h1 className="text-lg font-bold text-white truncate">
+              <h1 className="font-editorial text-[1.25rem] sm:text-[1.45rem] font-semibold text-[#161614] truncate">
                 {project.title}
               </h1>
               <ProjectStatusBadge status={project.status} />
             </div>
 
-            {/* 본문 정보 행 */}
-            <div className="flex items-center gap-2 mt-1.5 text-xs text-slate-400 flex-wrap">
-              <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2 mt-2 text-[12.5px] text-[#57534E] flex-wrap">
+              <div className="flex items-center gap-1.5 flex-wrap">
                 {project.passages && project.passages.length > 0 ? (
                   project.passages.map((p, i) => (
-                    <span key={i} className="font-medium text-slate-100 bg-white/5 px-2 py-0.5 rounded">{p.passage}</span>
+                    <span
+                      key={i}
+                      className="font-medium text-[#2F483B] bg-[#F4F1EA] border border-[#E6E2D9] px-2 py-0.5 rounded-sm"
+                    >
+                      {p.passage}
+                    </span>
                   ))
                 ) : (
-                  <span className="font-medium text-slate-100 bg-white/5 px-2 py-0.5 rounded">{project.passage}</span>
+                  <span className="font-medium text-[#2F483B] bg-[#F4F1EA] border border-[#E6E2D9] px-2 py-0.5 rounded-sm">
+                    {project.passage}
+                  </span>
                 )}
               </div>
-              <span className="text-slate-600">·</span>
+              <span className="text-[#8C877E]">·</span>
               <span>{project.sermonDate}</span>
-              <span className="text-slate-600">·</span>
+              <span className="text-[#8C877E]">·</span>
               <span>{project.sermonType}</span>
-              <span className="text-slate-600">·</span>
-              <span>{Array.isArray(project.audience) ? project.audience.join(', ') : (project.audience || '')}</span>
+              <span className="text-[#8C877E]">·</span>
+              <span>
+                {Array.isArray(project.audience)
+                  ? project.audience.join(', ')
+                  : project.audience || ''}
+              </span>
               {project.seriesName && (
                 <>
-                  <span className="text-slate-600">·</span>
+                  <span className="text-[#8C877E]">·</span>
                   <button
-                    onClick={() => project.seriesId && router.push(`/advanced/series/${project.seriesId}`)}
-                    className="text-indigo-400 hover:text-indigo-400 hover:underline"
+                    type="button"
+                    onClick={() =>
+                      project.seriesId && router.push(`/advanced/series/${project.seriesId}`)
+                    }
+                    className="text-[#2F483B] hover:underline"
                   >
                     {project.seriesName}
                   </button>
@@ -82,11 +106,13 @@ export default function ProjectHeader({ project }: Props) {
               )}
             </div>
 
-            {/* 태그 */}
             {project.tagNames.length > 0 && (
-              <div className="flex items-center gap-1.5 mt-1.5">
-                {project.tagNames.map(t => (
-                  <span key={t} className="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400">
+              <div className="flex items-center gap-1.5 mt-2 flex-wrap">
+                {project.tagNames.map((t) => (
+                  <span
+                    key={t}
+                    className="text-[11px] px-2 py-0.5 rounded-sm bg-[#FAF9F6] border border-[#E6E2D9] text-[#57534E]"
+                  >
                     #{t}
                   </span>
                 ))}
@@ -94,24 +120,27 @@ export default function ProjectHeader({ project }: Props) {
             )}
           </div>
 
-          {/* 우측: 저장 상태 */}
-          <div className="flex items-center gap-2 shrink-0 ml-4">
-            <SaveStatusIndicator status={MOCK_SAVE_STATE.status} lastSavedAt={MOCK_SAVE_STATE.lastSavedAt} minimal />
+          <div className="flex items-center gap-2 shrink-0">
+            <SaveStatusIndicator
+              status={MOCK_SAVE_STATE.status}
+              lastSavedAt={MOCK_SAVE_STATE.lastSavedAt}
+              minimal
+            />
           </div>
         </div>
 
-        {/* 진행률 바 */}
+        {/* Progress Bar */}
         <div className="flex items-center gap-4">
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <StatusTimeline currentStatus={project.status} />
-            <div className="adv-progress-bar h-1 mt-1.5">
+            <div className="h-1 bg-[#F4F1EA] rounded-full mt-2 overflow-hidden">
               <div
-                className="adv-progress-fill bg-indigo-600 h-full rounded-full transition-all"
+                className="bg-[#2F483B] h-full rounded-full transition-all"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
           </div>
-          <span className="text-[11px] text-slate-500 shrink-0">
+          <span className="text-[11.5px] text-[#8C877E] shrink-0">
             v{project.version} · {project.wordCount.toLocaleString()}자
           </span>
         </div>
