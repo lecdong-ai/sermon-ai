@@ -3,13 +3,6 @@ import { FileText, Image, FileArchive, Download, Calendar } from 'lucide-react'
 import type { GenerationalQtItem } from '@/lib/data/generational-qt'
 import { formatDate, formatFileSize, getGenerationLabel } from '@/lib/data/generational-qt'
 
-const GEN_TAG_COLORS: Record<string, string> = {
-  '초등': 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  '중고등': 'bg-sky-100 text-sky-700 border-sky-200',
-  '청년': 'bg-violet-100 text-violet-700 border-violet-200',
-  '장년': 'bg-amber-100 text-amber-700 border-amber-200',
-}
-
 function getFileIcon(type: string) {
   if (type.startsWith('image/')) return Image
   if (type === 'application/pdf') return FileText
@@ -19,81 +12,87 @@ function getFileIcon(type: string) {
 export function GenerationCard({ item }: { item: GenerationalQtItem }) {
   const fileCount = item.files.length
   const hasFiles = fileCount > 0
-  const tagColor = GEN_TAG_COLORS[item.generation] || 'bg-accent-soft text-accent border-accent-muted'
 
   return (
     <Link
       href={`/qt/published/${item.id}`}
-      className="group block bg-surface rounded-xl border border-border hover:border-accent/30 transition-all duration-300 overflow-hidden hover:shadow-card-hover hover:-translate-y-0.5"
+      className="group flex flex-col justify-between h-full bg-white rounded-md border border-[#E6E2D9] hover:border-[#161614]/40 transition-colors p-6 space-y-5"
     >
-      <div className="p-5 space-y-4">
-        {/* 상단: 세대 태그 + 주차 */}
-        <div className="flex items-center justify-between gap-2">
-          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${tagColor}`}>
+      <div className="space-y-3">
+        {/* Top meta: Generation kicker + week label */}
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6E2D9]">
+          <span className="text-[11.5px] font-medium tracking-[0.08em] uppercase text-[#2F483B]">
             {getGenerationLabel(item.generation)}
           </span>
           {item.week_label && (
-            <span className="text-[11px] text-foreground-subtle font-medium">{item.week_label}</span>
+            <span className="text-[12px] text-[#8C877E] font-medium">
+              {item.week_label}
+            </span>
           )}
         </div>
 
-        {/* 제목 */}
-        <div>
-          <h3 className="font-serif text-h3 text-foreground leading-snug line-clamp-2 group-hover:text-accent transition-colors duration-200">
+        {/* Title & description */}
+        <div className="space-y-1.5">
+          <h3 className="font-editorial text-[1.15rem] font-medium text-[#161614] leading-[1.4] tracking-[-0.015em] line-clamp-2 group-hover:text-[#2F483B] transition-colors">
             {item.title}
           </h3>
           {item.description && (
-            <p className="text-meta text-foreground-muted mt-1 line-clamp-1">{item.description}</p>
+            <p className="text-[13.5px] text-[#57534E] line-clamp-2 leading-[1.65]">
+              {item.description}
+            </p>
           )}
         </div>
 
-        {/* 성경 본문 */}
+        {/* Bible passage */}
         {item.bible_passage && (
-          <div className="flex items-center gap-1.5 text-[12px] text-foreground-subtle">
-            <span className="w-1 h-1 rounded-full bg-accent/40" />
-            <span className="font-medium">{item.bible_passage}</span>
-          </div>
+          <p className="font-editorial text-[13px] font-medium text-[#2F483B]">
+            {item.bible_passage}
+          </p>
         )}
+      </div>
 
-        {/* 하단: 파일 정보 + 날짜 */}
-        <div className="flex items-center justify-between pt-1 border-t border-border/50">
-          <div className="flex items-center gap-3">
-            {hasFiles ? (
-              <div className="flex items-center gap-1.5 text-[12px] text-foreground-subtle">
-                <Download className="w-3.5 h-3.5" />
-                <span>파일 {fileCount}개</span>
-              </div>
-            ) : (
-              <span className="text-[12px] text-foreground-subtle">파일 없음</span>
-            )}
-          </div>
-          <div className="flex items-center gap-1 text-[12px] text-foreground-subtle">
-            <Calendar className="w-3 h-3" />
-            <span>{formatDate(item.created_at)}</span>
-          </div>
-        </div>
-
-        {/* 파일 미리보기 아이콘들 */}
+      <div className="space-y-3 pt-3 border-t border-[#E6E2D9]">
+        {/* Attached files preview */}
         {hasFiles && (
           <div className="flex flex-wrap gap-1.5">
-            {item.files.slice(0, 4).map((file, idx) => {
+            {item.files.slice(0, 3).map((file, idx) => {
               const Icon = getFileIcon(file.type)
               return (
                 <div
                   key={idx}
-                  className="flex items-center gap-1 px-2 py-1 rounded-md bg-surface-2 text-[10px] text-foreground-subtle"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#FAF9F6] border border-[#E6E2D9] text-[11.5px] text-[#57534E]"
                   title={`${file.name} (${formatFileSize(file.size)})`}
                 >
-                  <Icon className="w-3 h-3" />
-                  <span className="max-w-[60px] truncate">{file.name}</span>
+                  <Icon className="w-3 h-3 text-[#8C877E]" aria-hidden="true" />
+                  <span className="max-w-[96px] truncate">{file.name}</span>
                 </div>
               )
             })}
-            {fileCount > 4 && (
-              <span className="text-[10px] text-foreground-subtle px-1 self-center">+{fileCount - 4}</span>
+            {fileCount > 3 && (
+              <span className="text-[11.5px] text-[#8C877E] px-1 self-center">
+                +{fileCount - 3}
+              </span>
             )}
           </div>
         )}
+
+        {/* Footer: File count + Date */}
+        <div className="flex items-center justify-between text-[12px] text-[#8C877E]">
+          <div className="inline-flex items-center gap-1.5">
+            {hasFiles ? (
+              <>
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>첨부 파일 {fileCount}개</span>
+              </>
+            ) : (
+              <span>첨부 파일 없음</span>
+            )}
+          </div>
+          <div className="inline-flex items-center gap-1">
+            <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{formatDate(item.created_at)}</span>
+          </div>
+        </div>
       </div>
     </Link>
   )

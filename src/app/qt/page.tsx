@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BookOpen, Layers, Sparkles, ArrowRight } from 'lucide-react'
-import { Container } from '@/components/layout/Container'
-import { FreeBadge } from '@/components/common/FreeBadge'
+import { Suspense } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { QtFilterBar } from '@/components/qt/QtFilterBar'
 import { QtListPageContent } from '@/components/qt/QtListPageContent'
 import { getQtPosts } from '@/lib/data/qt'
@@ -79,68 +78,64 @@ export default async function QtListPage({
   const safePosts = sanitizePosts(posts)
 
   return (
-    <Container className="py-8 sm:py-12">
-      <div className="space-y-7">
-        {/* Warm Editorial Archive Header */}
-        <header className="bg-[#FFFFFF] rounded-3xl border border-[#E6E0D6] p-6 sm:p-8 shadow-xs">
+    <div className="bg-[#FAF9F6] text-[#161614] break-keep">
+      {/* Magazine-style Editorial Archive Header */}
+      <section className="pt-10 pb-9 sm:pt-14 sm:pb-11 border-b border-[#E6E2D9] bg-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="flex flex-wrap items-center gap-2">
-                <FreeBadge />
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] text-xs font-semibold">
-                  <BookOpen className="w-3.5 h-3.5 text-[#D97706]" />
-                  <span>총 {total}편의 묵상 자료</span>
-                </span>
-              </div>
+              <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+                DAILY DEVOTIONAL · 총 {total}편의 무료 묵상
+              </p>
 
-              <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A1D24] tracking-tight leading-snug break-keep">
+              <h1 className="font-editorial text-[1.9rem] sm:text-[2.45rem] font-medium text-[#161614] tracking-[-0.025em] leading-[1.26]">
                 매일의 묵상, 큐티 자료 아카이브
               </h1>
 
-              <p className="text-sm sm:text-[15px] text-[#525866] leading-relaxed break-keep">
-                모든 큐티 자료는 누구나 무료로 읽고 나누실 수 있습니다. 절기, 성경 본문,
-                주제어로 필요한 묵상 자료를 편안하게 찾아보세요.
+              <p className="text-[15px] text-[#57534E] leading-[1.75]">
+                모든 큐티 자료는 회원가입 없이 누구나 읽고 나누실 수 있습니다.
+                절기, 성경 본문, 주제어로 필요한 묵상 자료를 차분히 찾아보세요.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <Link
                 href="/qt/published"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#F3EFE8] text-[#1A1D24] border border-[#E6E0D6] text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] text-[13.5px] font-medium transition-colors"
               >
-                <Sparkles className="w-4 h-4 text-[#D97706]" />
-                <span>QT 모음집</span>
+                발행 큐티 모음집
               </Link>
               <Link
                 href="/qt/templates"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-semibold transition-colors shadow-xs"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13.5px] font-medium transition-colors"
               >
-                <Layers className="w-4 h-4" />
-                <span>무료 노션 템플릿</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>노션 템플릿</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
-        </header>
+        </div>
+      </section>
 
-        {/* Grounded Filter Surface */}
-        <section
-          aria-label="큐티 자료 검색 및 필터"
-          className="bg-[#FFFFFF] rounded-2xl border border-[#E6E0D6] p-4 sm:p-5 shadow-xs"
-        >
-          <QtFilterBar currentParams={params} />
+      {/* Filter & Archive Grid */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-8">
+        <section aria-label="큐티 자료 검색 및 필터">
+          <Suspense fallback={<div className="h-24" />}>
+            <QtFilterBar currentParams={params} />
+          </Suspense>
         </section>
 
-        {/* Archive Card Grid & Pagination */}
         <section aria-label="큐티 자료 목록">
-          <QtListPageContent
-            posts={safePosts}
-            total={total}
-            currentParams={params}
-            pageSize={12}
-          />
+          <Suspense fallback={<div className="h-64" />}>
+            <QtListPageContent
+              posts={safePosts}
+              total={total}
+              currentParams={params}
+              pageSize={12}
+            />
+          </Suspense>
         </section>
       </div>
-    </Container>
+    </div>
   )
 }

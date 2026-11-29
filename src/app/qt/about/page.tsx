@@ -1,319 +1,306 @@
-'use client';
+'use client'
 
-import Link from 'next/link';
-import {
-  BookOpen, Heart, Sparkles, ArrowRight,
-  Bookmark, Search, Share2, Layers, Gift,
-  CheckCircle2, Users, Star, Quote, Smile, Baby, GraduationCap, Coffee
-} from 'lucide-react';
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+
+const CORE_VALUES = [
+  {
+    index: '01',
+    title: '세대별 맞춤 해설',
+    desc: '어린아이 눈높이에 맞춘 유치·초등 큐티부터 청소년, 장년과 교사를 위한 깊이 있는 본문 해설까지 세대별 묵상을 제공합니다.',
+  },
+  {
+    index: '02',
+    title: '매일의 나눔과 적용',
+    desc: '가정 예배, 부서 카카오톡 나눔방, 소그룹 모임에서 바로 함께 나눌 수 있도록 정돈된 질문과 적용 포인트를 담았습니다.',
+  },
+  {
+    index: '03',
+    title: '체계적인 아카이빙',
+    desc: '날짜별, 성경 본문별, 절기별(대림·성탄·사순·부활·연중) 지나간 묵상 자료를 언제든 다시 검색해 읽고 보관할 수 있습니다.',
+  },
+  {
+    index: '04',
+    title: '100% 무료 나눔',
+    desc: '모든 성도와 목회자, 주일학교 교사가 비용의 부담 없이 매일의 말씀을 누리도록 비영리 사역으로 영구 무료 운영합니다.',
+  },
+] as const
 
 const GENERATION_QTS = [
   {
-    icon: '🐥',
-    title: '유치부 큐티',
-    subtitle: '그림과 쉬운 언어의 첫 묵상',
-    desc: '하나님의 사랑을 느끼며 쑥쑥 자라는 유아·유치부 어린이 맞춤 그림 해설과 1-문장 나눔',
+    index: '01',
     badge: '어린이',
-    badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
+    title: '유치부 큐티',
+    subtitle: '쉬운 언어와 그림으로 여는 첫 묵상',
+    desc: '하나님의 사랑을 느끼며 자라는 유아·유치부 어린이를 위한 쉬운 본문 이야기와 가정에서 함께 나누는 한 문장 기도입니다.',
   },
   {
-    icon: '🎒',
-    title: '초등부 큐티',
-    subtitle: '스스로 묵상하고 적용하는 습관',
-    desc: '학교와 일상 생활 속에서 말씀대로 살아가는 구체적인 묵상 포인트와 일일 미션',
+    index: '02',
     badge: '초등학생',
-    badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+    title: '초등부 큐티',
+    subtitle: '스스로 묵상하고 적용하는 매일의 습관',
+    desc: '학교와 가정의 일상 속에서 말씀대로 살아갈 수 있도록 돕는 구체적인 묵상 질문과 오늘의 실천 과제입니다.',
   },
   {
-    icon: '🎧',
-    title: '청소년부 큐티',
-    subtitle: '삶의 고민에 답하는 은혜의 말씀',
-    desc: '학업, 친구 관계, 미래의 고민에 대해 성경적 세계관으로 명확한 길을 보여주는 묵상',
+    index: '03',
     badge: '청소년',
-    badgeColor: 'bg-indigo-100 text-indigo-900 border-indigo-200',
+    title: '청소년부 큐티',
+    subtitle: '삶의 고민에 답하는 성경적 시선',
+    desc: '학업, 친구 관계, 진로와 신앙의 질문 앞에서 말씀의 관점으로 하루를 해석하고 방향을 세우도록 돕습니다.',
   },
   {
-    icon: '☕',
+    index: '04',
+    badge: '장년 · 교사',
     title: '장년 & 교인 큐티',
-    subtitle: '하루를 깨우는 깊이 있는 샘물',
-    desc: '가정과 직장에서 믿음의 승리를 이루도록 돕는 깊은 원문 관찰과 삶의 적용 질문',
-    badge: '장년·교사',
-    badgeColor: 'bg-rose-100 text-rose-900 border-rose-200',
+    subtitle: '하루를 깨우는 깊이 있는 본문 연구',
+    desc: '일터와 가정에서 믿음의 중심을 지키도록 본문의 맥락을 차분히 풀어내고 삶의 순종을 이끄는 묵상 해설입니다.',
   },
-];
+] as const
+
+const EXPLORE_LINKS = [
+  {
+    index: '01',
+    title: '전체 큐티 아카이브',
+    desc: '절기별 · 성경 본문별로 정리된 매일의 무료 묵상 자료',
+    href: '/qt',
+    cta: '목록 보기',
+  },
+  {
+    index: '02',
+    title: '발행 큐티 모음집',
+    desc: '중고등부 · 청년부 · 장년부 세대별 PDF/이미지 자료실',
+    href: '/qt/published',
+    cta: '자료실 열기',
+  },
+  {
+    index: '03',
+    title: '노션 사역 템플릿',
+    desc: '묵상 일지와 사역 관리를 돕는 무료 노션 템플릿',
+    href: '/qt/templates',
+    cta: '템플릿 보기',
+  },
+  {
+    index: '04',
+    title: '사역 후원 스토어',
+    desc: '일상의 소비와 자발적 후원으로 묵상 사역에 동참하기',
+    href: '/qt/shop',
+    cta: '스토어 가기',
+  },
+] as const
 
 export default function QtAboutPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-accent-soft selection:text-accent">
+    <div className="bg-[#FAF9F6] text-[#161614] break-keep">
+      {/* 1. Editorial Split Hero */}
+      <section className="border-b border-[#E6E2D9] py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+                ABOUT QT ARCHIVE · 매일의 묵상을 위한 작은 서재
+              </p>
 
-      {/* ════════════════════════════════════════════
-          1. HERO SECTION (큐티 아카이브 소개)
-         ════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden pt-16 pb-16 md:pt-24 md:pb-20 border-b border-border/60 bg-surface/50">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-tr from-amber-100/40 via-rose-100/30 to-indigo-100/40 blur-3xl -z-10 opacity-70 pointer-events-none" />
+              <h1 className="font-editorial text-[2rem] sm:text-[2.6rem] font-medium tracking-[-0.025em] leading-[1.24] text-[#161614]">
+                온 세대가 같은 말씀으로
+                <br />
+                하루를 여는 고요한 서재
+              </h1>
 
-        <div className="container-custom max-w-5xl text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-rose-50 border border-rose-200/70 text-rose-700 text-xs md:text-sm font-bold shadow-2xs animate-fade-in">
-            <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
-            <span>매일의 묵상을 위한 작은 서재</span>
-          </div>
+              <p className="text-[15.5px] sm:text-[16.5px] text-[#57534E] leading-[1.8]">
+                유치부 어린아이부터 청소년, 청년과 장년 성도에 이르기까지.
+                모든 이가 회원가입이나 비용의 문턱 없이 매일 하나님의 말씀을 읽고
+                가정과 교회에서 나눌 수 있도록 정성껏 엮은 무료 묵상 아카이브입니다.
+              </p>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-navy-950 leading-[1.15] tracking-tight">
-            매일 하나님의 은혜를 누리는<br />
-            <span className="bg-gradient-to-r from-rose-600 via-amber-600 to-indigo-600 bg-clip-text text-transparent">큐티 아카이브</span>
-          </h1>
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/qt"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[14.5px] font-medium transition-colors"
+                >
+                  <span>오늘의 큐티 묵상하기</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/qt/published"
+                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-white hover:bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] text-[14.5px] font-medium transition-colors"
+                >
+                  발행 큐티 둘러보기
+                </Link>
+              </div>
+            </div>
 
-          <p className="text-sm sm:text-base md:text-lg text-navy-600 max-w-2xl mx-auto leading-relaxed font-medium">
-            유치부 어린아이부터 청소년, 성도와 교사에 이르기까지.<br className="hidden sm:inline" />
-            모든 성도가 매일 하나님의 말씀을 읽고 삶에 적용할 수 있도록 만든 무료 묵상 서재 공간입니다.
-          </p>
-
-          <div className="pt-4 flex flex-wrap justify-center items-center gap-3">
-            <Link
-              href="/qt"
-              className="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 active:scale-[0.98] text-white font-extrabold px-7 py-3.5 rounded-2xl text-sm md:text-base shadow-md shadow-rose-500/20 transition-all"
-            >
-              <BookOpen className="w-4 h-4" />
-              오늘의 큐티 묵상하기
-            </Link>
-            <Link
-              href="/qt/published"
-              className="inline-flex items-center gap-2 bg-white hover:bg-warm-50 active:scale-[0.98] text-navy-900 font-extrabold px-7 py-3.5 rounded-2xl text-sm md:text-base border border-warm-300 transition-all"
-            >
-              <Bookmark className="w-4 h-4 text-indigo-600" />
-              QT 모음집 둘러보기
-            </Link>
+            <div className="lg:col-span-6">
+              <figure className="space-y-2.5">
+                <div className="overflow-hidden rounded-md border border-[#E6E2D9] bg-[#F4F1EA]">
+                  <img
+                    src="/images/editorial/family-qt.jpg"
+                    alt="따뜻한 아침 식탁 위 펼쳐진 묵상집과 찻잔"
+                    className="w-full aspect-[4/3] object-cover"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between text-[12px] text-[#8C877E]">
+                  <span>가정의 식탁에서 소그룹 나눔으로 이어지는 매일의 말씀</span>
+                  <span>QT ARCHIVE</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════
-          2. FOUR SPECIAL VALUES (큐티 아카이브의 4가지 가치)
-         ════════════════════════════════════════════ */}
-      <section className="py-16 md:py-24">
-        <div className="container-custom max-w-6xl space-y-12">
-
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
-              <Sparkles className="w-3.5 h-3.5 text-rose-600" />
-              SPECIAL VALUES
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-navy-950">
-              큐티 아카이브가 전하는 특별함
+      {/* 2. Four Core Values — Hairline 2x2 Directory */}
+      <section className="bg-white py-16 sm:py-24 border-b border-[#E6E2D9]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+              CORE VALUES
+            </p>
+            <h2 className="font-editorial text-[1.75rem] sm:text-[2.15rem] font-medium tracking-[-0.02em] text-[#161614]">
+              큐티 아카이브가 지키는 네 가지 약속
             </h2>
-            <p className="text-xs sm:text-sm text-navy-500">
-              말씀 안에서 피어나는 영적 기쁨과 성장의 순간을 만듭니다.
+            <p className="text-[15px] text-[#57534E] leading-relaxed">
+              말씀 앞에 머무는 시간을 방해하지 않도록 담백하고 정갈한 서재를 지향합니다.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-            {/* Value 1 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-warm-200/80 shadow-md space-y-3 hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold border border-amber-100">
-                🌱
-              </div>
-              <h3 className="text-lg font-extrabold text-navy-950">세대별 맞춤 해설</h3>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                아이들 눈높이에 맞는 유치·초등 큐티부터 청소년, 성도를 위한 깊이 있는 원문 해설까지 세대별 맞춤 제공
-              </p>
-            </div>
-
-            {/* Value 2 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-warm-200/80 shadow-md space-y-3 hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl font-bold border border-rose-100">
-                🕊️
-              </div>
-              <h3 className="text-lg font-extrabold text-navy-950">매일의 나눔과 적용</h3>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                가정 예배, 부서 카카오톡 나눔방, 소그룹 모임에 바로 공유할 수 있는 적용 질문과 나눔 서식
-              </p>
-            </div>
-
-            {/* Value 3 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-warm-200/80 shadow-md space-y-3 hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold border border-indigo-100">
-                📚
-              </div>
-              <h3 className="text-lg font-extrabold text-navy-950">체계적인 아카이빙</h3>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                날짜별, 성경 권별, 절기별(대림, 성탄, 사순, 부활 등) 지나간 묵상 자료를 언제든 검색하고 보관
-              </p>
-            </div>
-
-            {/* Value 4 */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-warm-200/80 shadow-md space-y-3 hover:-translate-y-1 transition-transform">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold border border-emerald-100">
-                🎁
-              </div>
-              <h3 className="text-lg font-extrabold text-navy-950">100% 무료 나눔</h3>
-              <p className="text-xs text-navy-600 leading-relaxed">
-                모든 성도와 사역자가 재정적 제약 없이 은혜를 누리도록 자발적 동역과 함께 영구 무료 운영
-              </p>
-            </div>
-
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-b border-[#E6E2D9]">
+            {CORE_VALUES.map((val) => (
+              <article
+                key={val.index}
+                className="border-t border-[#E6E2D9] py-8 space-y-3"
+              >
+                <span className="font-editorial text-[14px] text-[#8C877E] block">
+                  {val.index}
+                </span>
+                <h3 className="font-editorial text-[1.25rem] font-semibold text-[#161614]">
+                  {val.title}
+                </h3>
+                <p className="text-[14.5px] text-[#57534E] leading-[1.78]">
+                  {val.desc}
+                </p>
+              </article>
+            ))}
           </div>
-
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════
-          3. GENERATION QTS (세대별 큐티 안내)
-         ════════════════════════════════════════════ */}
-      <section className="py-16 md:py-24 bg-surface-2/60 border-y border-border/60">
-        <div className="container-custom max-w-6xl space-y-12">
-
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold border border-amber-200">
-              <Users className="w-3.5 h-3.5 text-amber-700" />
+      {/* 3. Generational QT Guide */}
+      <section className="bg-[#F4F1EA] py-16 sm:py-24 border-b border-[#E6E2D9]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
               GENERATIONS
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-navy-950">
+            </p>
+            <h2 className="font-editorial text-[1.75rem] sm:text-[2.15rem] font-medium tracking-[-0.02em] text-[#161614]">
               온 세대가 함께 묵상하는 큐티
             </h2>
-            <p className="text-xs sm:text-sm text-navy-600">
-              가정과 교회가 같은 말씀 본문으로 깊게 소통할 수 있습니다.
+            <p className="text-[15px] text-[#57534E] leading-relaxed">
+              가정과 교회가 같은 말씀 본문으로 세대 간 신앙 대화를 이어갈 수 있습니다.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {GENERATION_QTS.map((item, idx) => (
-              <div key={idx} className="bg-white rounded-3xl p-6 sm:p-8 border border-warm-200 shadow-sm flex flex-col justify-between space-y-4">
+            {GENERATION_QTS.map((item) => (
+              <article
+                key={item.index}
+                className="bg-white rounded-md border border-[#E6E2D9] p-6 sm:p-8 flex flex-col justify-between space-y-5"
+              >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-3xl">{item.icon}</span>
-                    <span className={`text-[11px] font-bold px-3 py-0.5 rounded-full border ${item.badgeColor}`}>
-                      {item.badge}
-                    </span>
+                  <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#E6E2D9] text-[12px]">
+                    <span className="font-editorial text-[#8C877E]">{item.index}</span>
+                    <span className="font-medium text-[#2F483B]">{item.badge}</span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-navy-950">{item.title}</h3>
-                    <p className="text-xs text-rose-600 font-bold mt-0.5">{item.subtitle}</p>
+                    <h3 className="font-editorial text-[1.25rem] font-semibold text-[#161614]">
+                      {item.title}
+                    </h3>
+                    <p className="text-[13.5px] font-medium text-[#2F483B] mt-1">
+                      {item.subtitle}
+                    </p>
                   </div>
-                  <p className="text-xs sm:text-sm text-navy-600 leading-relaxed">
+                  <p className="text-[14.5px] text-[#57534E] leading-[1.75]">
                     {item.desc}
                   </p>
                 </div>
 
-                <Link
-                  href="/qt"
-                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-navy-800 hover:text-rose-600 transition-colors pt-2 border-t border-warm-100"
-                >
-                  <span>오늘의 {item.title} 읽기</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
+                <div className="pt-3 border-t border-[#E6E2D9]">
+                  <Link
+                    href="/qt"
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#161614] hover:text-[#2F483B] transition-colors"
+                  >
+                    <span>오늘의 {item.title} 읽기</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════
-          4. EXPLORE QT ARCHIVE LINKS
-         ════════════════════════════════════════════ */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="container-custom max-w-5xl space-y-12">
-
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200">
-              <Layers className="w-3.5 h-3.5 text-indigo-600" />
-              NAVIGATION
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-navy-950">
+      {/* 4. Explore Links */}
+      <section className="bg-white py-16 sm:py-24 border-b border-[#E6E2D9]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
+          <div className="max-w-xl space-y-2">
+            <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+              DIRECTORY
+            </p>
+            <h2 className="font-editorial text-[1.65rem] sm:text-[2rem] font-medium tracking-[-0.02em] text-[#161614]">
               큐티 아카이브 둘러보기
             </h2>
-            <p className="text-xs sm:text-sm text-navy-500">
-              원하시는 말씀 서비스로 즉시 이동하세요.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {EXPLORE_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group bg-[#FAF9F6] hover:bg-white rounded-md border border-[#E6E2D9] hover:border-[#161614]/40 p-6 flex flex-col justify-between space-y-5 transition-colors"
+              >
+                <div className="space-y-2.5">
+                  <span className="font-editorial text-[13px] text-[#8C877E] block">
+                    {item.index}
+                  </span>
+                  <h3 className="font-editorial text-[1.1rem] font-semibold text-[#161614] group-hover:text-[#2F483B] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-[13.5px] text-[#57534E] leading-[1.68]">
+                    {item.desc}
+                  </p>
+                </div>
 
-            <Link href="/qt" className="bg-warm-50 hover:bg-rose-50/50 p-6 rounded-3xl border border-warm-200/80 transition-all text-left space-y-3 group">
-              <div className="w-10 h-10 rounded-2xl bg-rose-500 text-white flex items-center justify-center font-bold">
-                📖
-              </div>
-              <h3 className="text-base font-bold text-navy-950 group-hover:text-rose-600 transition-colors">
-                오늘의 큐티
-              </h3>
-              <p className="text-xs text-navy-500 leading-relaxed">
-                오늘 주시는 하나님의 말씀과 세대별 묵상 해설
-              </p>
-            </Link>
-
-            <Link href="/qt/published" className="bg-warm-50 hover:bg-amber-50/50 p-6 rounded-3xl border border-warm-200/80 transition-all text-left space-y-3 group">
-              <div className="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold">
-                📚
-              </div>
-              <h3 className="text-base font-bold text-navy-950 group-hover:text-amber-600 transition-colors">
-                QT 모음집
-              </h3>
-              <p className="text-xs text-navy-500 leading-relaxed">
-                지난 묵상 본문과 절기별 특별 큐티 아카이빙
-              </p>
-            </Link>
-
-            <Link href="/qt/templates" className="bg-warm-50 hover:bg-indigo-50/50 p-6 rounded-3xl border border-warm-200/80 transition-all text-left space-y-3 group">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold">
-                📘
-              </div>
-              <h3 className="text-base font-bold text-navy-950 group-hover:text-indigo-600 transition-colors">
-                노션 템플릿
-              </h3>
-              <p className="text-xs text-navy-500 leading-relaxed">
-                묵상일지 및 사역 관리를 위한 노션 템플릿 모음
-              </p>
-            </Link>
-
-            <Link href="/qt/shop" className="bg-warm-50 hover:bg-emerald-50/50 p-6 rounded-3xl border border-warm-200/80 transition-all text-left space-y-3 group">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold">
-                🛒
-              </div>
-              <h3 className="text-base font-bold text-navy-950 group-hover:text-emerald-600 transition-colors">
-                후원 스토어
-              </h3>
-              <p className="text-xs text-navy-500 leading-relaxed">
-                일상의 쇼핑으로 만드는 자발적 묵상 사역 후원
-              </p>
-            </Link>
-
+                <span className="text-[13px] font-medium text-[#161614] group-hover:text-[#2F483B] transition-colors">
+                  {item.cta} →
+                </span>
+              </Link>
+            ))}
           </div>
-
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════
-          5. BOTTOM CTA
-         ════════════════════════════════════════════ */}
-      <section className="py-16 md:py-24 bg-navy-950 text-white relative overflow-hidden">
-        <div className="container-custom max-w-3xl relative z-10 text-center space-y-6">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold border border-rose-500/30">
-            <Heart className="w-3.5 h-3.5 fill-rose-400" />
-            매일의 묵상 사역
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
-            오늘도 큐티 아카이브와 함께<br />
-            <span className="text-rose-400">말씀의 은혜를 느껴보세요</span>
-          </h2>
-
-          <p className="text-xs sm:text-sm md:text-base text-navy-300 max-w-lg mx-auto leading-relaxed">
-            사랑하는 가족, 성도, 교사들과 매일의 묵상 말씀을 함께 공유하세요.
+      {/* 5. Editorial Closing Quote & CTA */}
+      <section className="bg-[#FAF9F6] py-16 sm:py-24">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-6">
+          <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+            DAILY WORD
           </p>
-
-          <div className="pt-4 flex flex-wrap justify-center gap-3">
+          <blockquote className="font-editorial text-[1.5rem] sm:text-[2rem] font-medium leading-[1.45] text-[#161614]">
+            &ldquo;주의 말씀은 내 발에 등이요 내 길에 빛이니이다.&rdquo;
+          </blockquote>
+          <p className="text-[14.5px] text-[#57534E] leading-[1.75]">
+            오늘도 사랑하는 가족, 성도, 주일학교 아이들과 매일의 묵상 말씀을 함께 나누세요.
+          </p>
+          <div className="pt-2">
             <Link
               href="/qt"
-              className="inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-extrabold px-7 py-3.5 rounded-2xl text-sm sm:text-base shadow-lg shadow-rose-500/20 transition-all"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[14.5px] font-medium transition-colors"
             >
-              오늘의 큐티 바로가기
-              <ArrowRight className="w-4 h-4" />
+              <span>오늘의 큐티 바로가기</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
-
     </div>
-  );
+  )
 }

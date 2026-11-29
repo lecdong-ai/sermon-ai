@@ -1,19 +1,23 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Container } from '@/components/layout/Container'
-import { getGenerationalQt, formatDate, formatFileSize, getGenerationLabel, type Generation } from '@/lib/data/generational-qt'
-import { ArrowLeft, Download, FileText, Image as ImageIcon, FileArchive, Calendar, BookOpen } from 'lucide-react'
+import {
+  getGenerationalQt,
+  formatDate,
+  formatFileSize,
+  getGenerationLabel,
+} from '@/lib/data/generational-qt'
+import {
+  ArrowLeft,
+  Download,
+  FileText,
+  Image as ImageIcon,
+  FileArchive,
+  Calendar,
+} from 'lucide-react'
 
 interface Props {
   params: { id: string }
-}
-
-const GEN_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  '초등': { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
-  '중고등': { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200' },
-  '청년': { bg: 'bg-violet-50', text: 'text-violet-700', border: 'border-violet-200' },
-  '장년': { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200' },
 }
 
 function getFileIcon(type: string) {
@@ -22,10 +26,13 @@ function getFileIcon(type: string) {
   return FileArchive
 }
 
-function getFileColor(type: string) {
-  if (type.startsWith('image/')) return 'text-rose-500 bg-rose-50 border-rose-200'
-  if (type === 'application/pdf') return 'text-blue-600 bg-blue-50 border-blue-200'
-  return 'text-amber-600 bg-amber-50 border-amber-200'
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const item = await getGenerationalQt(params.id)
+  if (!item) return { title: '자료를 찾을 수 없음' }
+  return {
+    title: item.title,
+    description: item.description || `${getGenerationLabel(item.generation)} 큐티 자료`,
+  }
 }
 
 export default async function GenerationalQtDetailPage({ params }: Props) {
@@ -35,94 +42,107 @@ export default async function GenerationalQtDetailPage({ params }: Props) {
     notFound()
   }
 
-  const colors = GEN_COLORS[item.generation] || GEN_COLORS['초등']
   const hasFiles = item.files.length > 0
 
   return (
-    <Container className="py-10 sm:py-14">
-      <div className="max-w-content mx-auto space-y-8">
-        {/* Back link */}
-        <Link
-          href={`/qt/published${item.generation ? `?generation=${item.generation}` : ''}`}
-          className="inline-flex items-center gap-1.5 text-meta text-foreground-subtle hover:text-accent transition-colors group"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-          {getGenerationLabel(item.generation)} 큐티 자료 목록
-        </Link>
+    <div className="bg-[#FAF9F6] text-[#161614] break-keep">
+      {/* Back bar */}
+      <div className="border-b border-[#E6E2D9] bg-white print:hidden">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-2">
+          <Link
+            href={`/qt/published${item.generation ? `?generation=${item.generation}` : ''}`}
+            className="inline-flex items-center gap-2 min-h-[40px] text-[13.5px] font-medium text-[#57534E] hover:text-[#161614] transition-colors group"
+          >
+            <ArrowLeft
+              className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform"
+              aria-hidden="true"
+            />
+            <span>{getGenerationLabel(item.generation)} 큐티 자료 목록</span>
+          </Link>
+        </div>
+      </div>
 
-        {/* Header card */}
-        <div className="bg-surface rounded-2xl border border-border overflow-hidden shadow-elevated">
-          {/* Color accent bar */}
-          <div className={`h-2 ${colors.bg}`} />
-
-          <div className="p-6 sm:p-8 space-y-6">
-            {/* Meta row */}
-            <div className="flex flex-wrap items-center gap-3">
-              <span className={`px-3 py-1 rounded-full text-[12px] font-semibold border ${colors.bg} ${colors.text} ${colors.border}`}>
-                {getGenerationLabel(item.generation)}
-              </span>
-              {item.week_label && (
-                <span className="text-[12px] text-foreground-subtle flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5" />
-                  {item.week_label}
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+        <article className="max-w-3xl mx-auto space-y-8">
+          {/* Header paper card */}
+          <header className="bg-white rounded-md border border-[#E6E2D9] p-6 sm:p-10 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E6E2D9] text-[12px] text-[#8C877E]">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-medium tracking-[0.08em] uppercase text-[#2F483B]">
+                  {getGenerationLabel(item.generation)}
                 </span>
-              )}
-              <span className="text-[12px] text-foreground-subtle">
-                {formatDate(item.created_at)}
-              </span>
+                {item.week_label && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="inline-flex items-center gap-1 text-[#57534E]">
+                      <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{item.week_label}</span>
+                    </span>
+                  </>
+                )}
+              </div>
+              <span>{formatDate(item.created_at)}</span>
             </div>
 
-            {/* Title */}
-            <h1 className="font-serif text-display text-foreground leading-snug">
-              {item.title}
-            </h1>
+            <div className="space-y-4">
+              <h1 className="font-editorial text-[1.75rem] sm:text-[2.25rem] font-medium text-[#161614] leading-[1.28] tracking-[-0.02em]">
+                {item.title}
+              </h1>
 
-            {/* Description */}
-            {item.description && (
-              <p className="text-body-lg text-foreground-muted leading-relaxed">
-                {item.description}
-              </p>
-            )}
+              {item.description && (
+                <p className="text-[15.5px] sm:text-[16.5px] text-[#57534E] leading-[1.8]">
+                  {item.description}
+                </p>
+              )}
+            </div>
 
-            {/* Bible passage */}
             {item.bible_passage && (
-              <div className="flex items-start gap-3 p-4 rounded-xl bg-accent-soft border border-accent-muted">
-                <BookOpen className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-meta font-semibold text-accent mb-0.5">말씀 본문</p>
-                  <p className="text-body text-foreground font-serif">{item.bible_passage}</p>
-                </div>
+              <div className="bg-[#F4F1EA] border-l-2 border-[#2F483B] rounded-r-md px-5 py-4 space-y-1">
+                <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#2F483B]">
+                  SCRIPTURE PASSAGE · 말씀 본문
+                </p>
+                <p className="font-editorial text-[16.5px] text-[#161614]">
+                  {item.bible_passage}
+                </p>
               </div>
             )}
-          </div>
-        </div>
+          </header>
 
-        {/* Files section */}
-        <div className="bg-surface rounded-2xl border border-border overflow-hidden shadow-elevated">
-          <div className="p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="font-serif text-h2 text-foreground">
-                첨부 파일
-              </h2>
+          {/* Attached Files */}
+          <section
+            aria-label="첨부 파일 목록"
+            className="bg-white rounded-md border border-[#E6E2D9] p-6 sm:p-10 space-y-6"
+          >
+            <div className="flex items-center justify-between pb-4 border-b border-[#E6E2D9]">
+              <div className="space-y-0.5">
+                <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+                  ATTACHMENTS
+                </p>
+                <h2 className="font-editorial text-[1.3rem] font-medium text-[#161614]">
+                  첨부 파일 내려받기
+                </h2>
+              </div>
               {hasFiles && (
-                <span className="text-meta text-foreground-subtle">
+                <span className="text-[13px] text-[#57534E]">
                   총 {item.files.length}개 파일
                 </span>
               )}
             </div>
 
             {!hasFiles ? (
-              <div className="text-center py-12">
-                <div className="w-12 h-12 rounded-full bg-surface-2 mx-auto flex items-center justify-center mb-3">
-                  <FileText className="w-6 h-6 text-foreground-subtle" />
+              <div className="text-center py-12 space-y-2">
+                <div className="w-11 h-11 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] mx-auto flex items-center justify-center">
+                  <FileText className="w-5 h-5 text-[#8C877E]" aria-hidden="true" />
                 </div>
-                <p className="text-body text-foreground-muted">첨부된 파일이 없습니다</p>
+                <p className="text-[14.5px] text-[#57534E]">
+                  첨부된 파일이 없습니다.
+                </p>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="divide-y divide-[#E6E2D9] border-b border-[#E6E2D9]">
                 {item.files.map((file, idx) => {
                   const Icon = getFileIcon(file.type)
-                  const fileColor = getFileColor(file.type)
                   const isImage = file.type.startsWith('image/')
 
                   return (
@@ -131,37 +151,35 @@ export default async function GenerationalQtDetailPage({ params }: Props) {
                       href={file.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 p-4 rounded-xl border border-border hover:border-accent/30 hover:bg-surface-2/50 transition-all group"
+                      className="flex items-center gap-4 py-4 px-2 -mx-2 rounded-md hover:bg-[#FAF9F6] transition-colors group"
                     >
-                      {/* Icon */}
-                      <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${fileColor} group-hover:scale-105`}>
-                        <Icon className="w-5 h-5" />
+                      <div className="w-11 h-11 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center shrink-0 text-[#57534E] group-hover:text-[#161614] transition-colors">
+                        <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
 
-                      {/* Info */}
                       <div className="flex-1 min-w-0">
-                        <p className="text-body font-medium text-foreground truncate group-hover:text-accent transition-colors">
+                        <p className="text-[15px] font-medium text-[#161614] truncate group-hover:text-[#2F483B] transition-colors">
                           {file.name}
                         </p>
-                        <p className="text-meta text-foreground-subtle mt-0.5">
+                        <p className="text-[12.5px] text-[#8C877E] mt-0.5">
                           {formatFileSize(file.size)}
                           {isImage && ' · 이미지'}
                           {file.type === 'application/pdf' && ' · PDF'}
                         </p>
                       </div>
 
-                      {/* Download */}
-                      <div className="w-10 h-10 rounded-xl bg-surface-2 border border-border flex items-center justify-center text-foreground-subtle group-hover:bg-accent group-hover:text-white group-hover:border-accent transition-all">
-                        <Download className="w-4 h-4" />
-                      </div>
+                      <span className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md border border-[#E6E2D9] bg-white group-hover:bg-[#161614] group-hover:text-white group-hover:border-[#161614] text-[13px] font-medium text-[#161614] transition-colors shrink-0">
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>내려받기</span>
+                      </span>
                     </a>
                   )
                 })}
               </div>
             )}
-          </div>
-        </div>
+          </section>
+        </article>
       </div>
-    </Container>
+    </div>
   )
 }
