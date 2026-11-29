@@ -24,10 +24,35 @@
     --border: 220 13% 91%;
     --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
+
+    /* Warm Pastoral Editorial — Shared Design Tokens */
+    --surface-ivory: #FAF8F4;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F3EFE8;
+    --border-warm: #E6E0D6;
+    --ink-primary: #1A1D24;
+    --ink-secondary: #525866;
+    --ink-muted: #7A8190;
+
+    --study-navy: #0B1020;
+    --study-navy-deep: #0F1629;
+    --study-elevated: #151D33;
+    --study-border: rgba(255, 255, 255, 0.10);
+    --study-ivory: #F8F6F1;
+
+    --accent-amber: #D97706;
+    --accent-amber-dark: #F5B942;
+    --accent-indigo: #3B5BDB;
+    --accent-emerald: #16A34A;
+    --accent-emerald-dark: #34D399;
   }
 
   * {
     @apply border-slate-200/40;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
@@ -36,14 +61,28 @@
     font-family: var(--font-noto-sans-kr), sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* 편안하고 정돈된 크림 아이보리 배경 */
-    background-color: #fbfaf7;
-    color: #2c2a29;
+    /* 따뜻한 목회 서재 — Warm Ivory 기본 캔버스 */
+    background-color: var(--surface-ivory);
+    color: var(--ink-primary);
+    word-break: keep-all;
+    overflow-wrap: break-word;
     overflow-x: hidden;
   }
 
+  h1, h2, h3, h4, h5, h6 {
+    word-break: keep-all;
+    text-wrap: balance;
+  }
+
+  /* 접근성 포커스 링 (0-specificity로 컴포넌트별 focus-visible 유틸리티와 충돌 없음) */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 2px;
+  }
+
   ::selection {
-    @apply bg-green-100 text-green-900;
+    background-color: rgba(217, 119, 6, 0.18);
+    color: #1A1D24;
   }
 
   ::-webkit-scrollbar {
@@ -782,4 +821,45 @@
   0%, 100% { transform: translate(0, 0) scale(1); }
   33% { transform: translate(30px, -20px) scale(1.05); }
   66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+/* ─── Warm Pastoral Editorial Utilities ─── */
+@layer utilities {
+  .keep-all {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .surface-ivory {
+    background-color: var(--surface-ivory);
+    color: var(--ink-primary);
+  }
+
+  .surface-study {
+    background-color: var(--study-navy);
+    color: var(--study-ivory);
+  }
+
+  .card-editorial {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-warm);
+    box-shadow: 0 1px 3px rgba(26, 29, 36, 0.04);
+  }
+
+  .card-study {
+    background-color: var(--study-elevated);
+    border: 1px solid var(--study-border);
+    color: var(--study-ivory);
+  }
+
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

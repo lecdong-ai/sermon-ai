@@ -5,6 +5,7 @@ import { Suspense } from 'react'
 import './globals.css'
 import SiteHeader from '@/components/SiteHeader'
 import MainWrapper from '@/components/MainWrapper'
+import Footer from '@/components/Footer'
 import MessageButton from '@/components/MessageButton'
 import VisitorTracker from '@/components/VisitorTracker'
 import { AuthProvider } from '@/components/AuthProvider'
@@ -29,7 +30,10 @@ const outfit = Outfit({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#3182f6',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAF8F4' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B1020' },
+  ],
 }
 
 export const metadata: Metadata = {
@@ -68,12 +72,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko" className={`${notoSansKr.variable} ${outfit.variable}`} suppressHydrationWarning>
-      <body suppressHydrationWarning className="min-h-screen bg-[#f7f8fa] text-[#191f28]">
+      <body suppressHydrationWarning className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#1A1D24] antialiased">
         <HydrationGuard>
           <AuthProvider>
             <Suspense fallback={null}>
               <SiteHeader />
               <MainWrapper>{children}</MainWrapper>
+              <Footer />
               <MessageButton />
               <VisitorTracker />
             </Suspense>
