@@ -191,8 +191,8 @@ export default function SchoolHomePage() {
               <figure className="space-y-2.5">
                 <div className="overflow-hidden rounded-md border border-[#E6E2D9] bg-[#F4F1EA]">
                   <img
-                    src="/images/editorial/family-qt.jpg"
-                    alt="따뜻한 아침 식탁 위 나란히 펼쳐진 말씀 묵상집과 찻잔"
+                    src="/images/editorial/school-hero.jpg"
+                    alt="밝은 교실에서 배움의 기쁨을 나누는 다음 세대 사역의 현장"
                     className="w-full aspect-[4/3] object-cover"
                   />
                 </div>
