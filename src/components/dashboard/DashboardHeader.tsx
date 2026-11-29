@@ -3,13 +3,40 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useAuth } from '@/components/AuthProvider'
-import { LogOut, User, LayoutDashboard } from 'lucide-react'
+import {
+  LogOut,
+  User,
+  LayoutDashboard,
+  Menu,
+  Plus,
+  Crown,
+  ScrollText,
+  Home,
+} from 'lucide-react'
+import MinistrySwitcher from './MinistrySwitcher'
 
-export default function DashboardHeader() {
+function getPageTitle(pathname: string | null): string {
+  if (!pathname || pathname === '/dashboard') return '개요'
+  if (pathname === '/dashboard/sermons/uploaded') return '업로드된 설교'
+  if (pathname.startsWith('/dashboard/sermons')) return '설교 목록'
+  if (pathname.startsWith('/dashboard/graph')) return '지식 그래프'
+  if (pathname.startsWith('/dashboard/statistics')) return '통계'
+  if (pathname.startsWith('/dashboard/series')) return '시리즈'
+  if (pathname.startsWith('/dashboard/tags')) return '태그 관리'
+  if (pathname.startsWith('/dashboard/settings')) return '설정'
+  return '대시보드'
+}
+
+interface DashboardHeaderProps {
+  onOpenMobileMenu?: () => void
+}
+
+export default function DashboardHeader({ onOpenMobileMenu }: DashboardHeaderProps) {
   const { user, signOut } = useAuth()
   const router = useRouter()
+  const pathname = usePathname()
   const [plan, setPlan] = useState<string | null>(null)
   const [isSupporter, setIsSupporter] = useState<boolean>(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -19,8 +46,8 @@ export default function DashboardHeader() {
   useEffect(() => {
     if (user) {
       fetch('/api/usage')
-        .then(r => r.json())
-        .then(d => {
+        .then((r) => r.json())
+        .then((d) => {
           if (!d.error) {
             setPlan(d.plan)
             setIsSupporter(!!d.supporter)
@@ -33,10 +60,19 @@ export default function DashboardHeader() {
   useEffect(() => {
     if (menuOpen && btnRef.current) {
       const rect = btnRef.current.getBoundingClientRect()
-      setMenuPos({ top: rect.bottom + 8, right: window.innerWidth - rect.right })
+      setMenuPos({ top: rect.bottom + 8, right: Math.max(12, window.innerWidth - rect.right) })
     } else {
       setMenuPos(null)
     }
+  }, [menuOpen])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
   }, [menuOpen])
 
   const handleSignOut = async () => {
@@ -45,94 +81,161 @@ export default function DashboardHeader() {
     router.push('/')
   }
 
-  if (!user) return null
+  const pageTitle = getPageTitle(pathname)
+  const displayName = user?.user_metadata?.name || user?.email?.split('@')[0] || '사역자'
+  const isMemberSupporter = plan === 'pro' || isSupporter
 
   return (
-    <header className="h-14 border-b border-white/5 bg-[#050814]/80 backdrop-blur-md flex items-center justify-between px-6 shrink-0 relative z-10">
-      <Link
-        href="/"
-        className="flex items-center gap-2 text-sm text-slate-500 hover:text-white transition-colors font-medium"
-      >
-        <span>←</span>
-        <span>메인 페이지</span>
-      </Link>
+    <header className="h-14 border-b border-white/10 bg-[#0F1629]/95 backdrop-blur-md flex items-center justify-between gap-2 px-3 sm:px-6 shrink-0 relative z-20">
+      {/* Left: Mobile drawer trigger + Service Switcher + Page context */}
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        {onOpenMobileMenu && (
+          <button
+            type="button"
+            onClick={onOpenMobileMenu}
+            aria-label="대시보드 메뉴 열기"
+            className="lg:hidden w-10 h-10 -ml-1 rounded-xl flex items-center justify-center text-slate-300 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors shrink-0"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+        )}
 
-      <div className="flex items-center gap-3">
-        {plan && (
-          <span className={`inline-flex items-center px-2.5 py-1 rounded-lg text-[12px] font-bold ${
-            (plan === 'pro' || isSupporter)
-              ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/30'
-              : 'bg-white/5 text-slate-500 border border-white/5'
-          }`}>
-            {(plan === 'pro' || isSupporter) ? '👑 사역 동참자' : '일반회원'}
+        <MinistrySwitcher variant="dark" currentService="dashboard" compact />
+
+        <div className="hidden md:flex items-center gap-2 text-[13px] min-w-0">
+          <span className="text-white/20">/</span>
+          <span className="font-medium text-slate-300 truncate break-keep">{pageTitle}</span>
+        </div>
+      </div>
+
+      {/* Right: Quick Action + Supporter Status + Profile Menu */}
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <Link
+          href="/sermon/new"
+          className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#3B5BDB] hover:bg-[#324FC7] text-[#F8F6F1] text-[12.5px] font-semibold transition-colors shadow-sm"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          <span>새 설교</span>
+        </Link>
+
+        {user && plan && (
+          <span
+            className={`hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-semibold ${
+              isMemberSupporter
+                ? 'bg-[#F5B942]/15 text-[#F5B942] border border-[#F5B942]/25'
+                : 'bg-white/[0.05] text-slate-400 border border-white/10'
+            }`}
+          >
+            {isMemberSupporter && <Crown className="w-3 h-3" />}
+            {isMemberSupporter ? '사역 동참자' : '무료 이용 중'}
           </span>
         )}
 
-        <div className="relative">
-          <button
-            ref={btnRef}
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-white/5 transition-colors"
-          >
-            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-sm">
-              <User className="w-3.5 h-3.5 text-white" />
-            </div>
-            <span className="text-[13px] font-bold text-slate-200 max-w-[120px] truncate">
-              {user.email?.split('@')[0]}
-            </span>
-          </button>
+        {user ? (
+          <div className="relative">
+            <button
+              ref={btnRef}
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-expanded={menuOpen}
+              aria-haspopup="menu"
+              className="flex items-center gap-2 h-9 px-2 sm:px-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-colors"
+            >
+              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#3B5BDB] to-[#6366F1] flex items-center justify-center shadow-sm">
+                <User className="w-3.5 h-3.5 text-white" />
+              </div>
+              <span className="text-[13px] font-semibold text-[#F8F6F1] max-w-[100px] truncate hidden sm:inline">
+                {displayName}
+              </span>
+            </button>
 
-          {menuOpen && typeof document !== 'undefined' && createPortal(
-            <>
-              <div className="fixed inset-0 z-40" onClick={() => setMenuOpen(false)} />
-              {menuPos && (
-                <div
-                  className="fixed z-50 w-56 bg-[#0c1020] rounded-2xl shadow-2xl border border-white/10 py-2"
-                  style={{ top: menuPos.top, right: menuPos.right }}
-                  onClick={e => e.stopPropagation()}
-                >
-                  <div className="px-4 py-2.5 border-b border-white/5 mb-1.5">
-                    <p className="text-[11px] text-slate-500 font-medium">로그인 정보</p>
-                    <p className="text-[12px] font-bold text-white truncate mt-0.5">{user.email}</p>
-                    {plan && (
-                      <div className="mt-1.5">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${
-                          (plan === 'pro' || isSupporter) ? 'bg-indigo-500/20 text-indigo-300' : 'bg-white/5 text-slate-500'
-                        }`}>
-                          {(plan === 'pro' || isSupporter) ? '👑 사역 동참자' : '일반회원'}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <button
-                    onClick={() => { setMenuOpen(false); router.push('/mypage') }}
-                    className="flex items-center gap-2.5 w-full px-4 py-2 text-[13px] font-bold text-slate-300 hover:text-indigo-300 hover:bg-white/5 transition-all"
+            {menuOpen && typeof document !== 'undefined' && createPortal(
+              <>
+                <div className="fixed inset-0 z-40" onClick={() => setMenuOpen(false)} />
+                {menuPos && (
+                  <div
+                    role="menu"
+                    className="fixed z-50 w-60 bg-[#151D33] rounded-2xl shadow-2xl shadow-black/50 border border-white/10 py-2 text-[#F8F6F1]"
+                    style={{ top: menuPos.top, right: menuPos.right }}
+                    onClick={(e) => e.stopPropagation()}
                   >
-                    <User className="w-4 h-4 text-purple-400" />
-                    마이페이지
-                  </button>
-                  <button
-                    onClick={() => { setMenuOpen(false); router.push('/dashboard') }}
-                    className="flex items-center gap-2.5 w-full px-4 py-2 text-[13px] font-bold text-slate-300 hover:text-indigo-300 hover:bg-white/5 transition-all"
-                  >
-                    <LayoutDashboard className="w-4 h-4 text-indigo-400" />
-                    대시보드 홈
-                  </button>
-                  <div className="border-t border-white/5 mt-1.5 pt-1.5">
-                    <button
-                      onClick={handleSignOut}
-                      className="flex items-center gap-2.5 w-full px-4 py-2 text-[13px] font-bold text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all"
-                    >
-                      <LogOut className="w-4 h-4 text-red-400" />
-                      로그아웃
-                    </button>
+                    <div className="px-4 py-2.5 border-b border-white/10 mb-1.5">
+                      <p className="text-[11px] text-slate-400 font-medium">로그인 계정</p>
+                      <p className="text-[13px] font-semibold text-[#F8F6F1] truncate mt-0.5">{user.email}</p>
+                      {plan && (
+                        <div className="mt-1.5">
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold ${
+                              isMemberSupporter
+                                ? 'bg-[#F5B942]/15 text-[#F5B942]'
+                                : 'bg-white/[0.06] text-slate-400'
+                            }`}
+                          >
+                            {isMemberSupporter ? '사역 동참자' : '무료 회원'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="px-1.5 space-y-0.5">
+                      <button
+                        type="button"
+                        onClick={() => { setMenuOpen(false); router.push('/mypage') }}
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors"
+                      >
+                        <User className="w-4 h-4 text-[#F5B942]" />
+                        마이페이지
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setMenuOpen(false); router.push('/dashboard') }}
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors"
+                      >
+                        <LayoutDashboard className="w-4 h-4 text-indigo-400" />
+                        대시보드 홈
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setMenuOpen(false); router.push('/advanced/bible') }}
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors"
+                      >
+                        <ScrollText className="w-4 h-4 text-sky-400" />
+                        말씀 연구실
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setMenuOpen(false); router.push('/') }}
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors"
+                      >
+                        <Home className="w-4 h-4 text-slate-400" />
+                        Bunker 목양 홈
+                      </button>
+                    </div>
+
+                    <div className="border-t border-white/10 mt-1.5 pt-1.5 px-1.5">
+                      <button
+                        type="button"
+                        onClick={handleSignOut}
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        로그아웃
+                      </button>
+                    </div>
                   </div>
-                </div>
-              )}
-            </>,
-            document.body
-          )}
-        </div>
+                )}
+              </>,
+              document.body
+            )}
+          </div>
+        ) : (
+          <Link
+            href="/login"
+            className="inline-flex items-center h-9 px-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-[#F8F6F1] text-[13px] font-semibold border border-white/10 transition-colors"
+          >
+            로그인
+          </Link>
+        )}
       </div>
     </header>
   )
