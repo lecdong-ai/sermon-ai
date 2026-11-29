@@ -96,7 +96,6 @@ function ProjectContent() {
 
   if (error || !project) {
     return (
-      <div className="flex items-center justify-center h-full">
       <div className="flex items-center justify-center h-full bg-[#FAF9F6]">
         <div className="text-center max-w-sm">
           <p className="text-sm text-rose-700 font-semibold mb-3">{error || '프로젝트를 찾을 수 없습니다'}</p>

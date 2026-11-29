@@ -19,6 +19,7 @@ import MinistrySwitcher from './MinistrySwitcher'
 
 function getPageTitle(pathname: string | null): string {
   if (!pathname || pathname === '/dashboard') return '개요'
+  if (pathname === '/sermon/new') return '새 설교 등록'
   if (pathname === '/dashboard/sermons/uploaded') return '업로드된 설교'
   if (pathname.startsWith('/dashboard/sermons')) return '설교 목록'
   if (pathname.startsWith('/dashboard/graph')) return '지식 그래프'

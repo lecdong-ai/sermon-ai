@@ -179,7 +179,7 @@ export function ServiceSwitcher({
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="다른 사역 도구 열기"
-        className={`inline-flex items-center gap-2 rounded-xl border font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 break-keep ${
+        className={`inline-flex items-center gap-2 rounded-xl border font-semibold whitespace-nowrap shrink-0 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 break-keep ${
           compact ? 'px-2.5 py-2 text-[13px] min-h-[38px]' : 'px-3.5 py-2 text-[13.5px] min-h-[40px]'
         } ${triggerStyles}`}
       >

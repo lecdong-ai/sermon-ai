@@ -6,6 +6,7 @@ import Header from '@/components/Header'
 export function shouldShowSiteHeader(pathname: string | null): boolean {
   if (!pathname) return true
   const isDashboard = pathname.startsWith('/dashboard')
+  const isSermon = pathname.startsWith('/sermon')
   const isAdmin = pathname.startsWith('/admin')
   const isAdvanced = pathname.startsWith('/advanced')
   const isIntro = pathname === '/intro'
@@ -19,7 +20,7 @@ export function shouldShowSiteHeader(pathname: string | null): boolean {
 
   return (
     (isShopOrPricing ||
-      !(isDashboard || isAdmin || isAdvanced || isIntro || isConti || isSchool)) &&
+      !(isDashboard || isSermon || isAdmin || isAdvanced || isIntro || isConti || isSchool)) &&
     !isNotion
   )
 }

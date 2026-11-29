@@ -1046,6 +1046,9 @@
 .conti-editorial-scope [class*="bg-[#F5B942]/"][class*="border-"],
 .conti-editorial-scope [class*="bg-amber-500/"],
 .conti-editorial-scope [class*="bg-cyan-500/"],
+.conti-editorial-scope [class*="bg-sky-500/"],
+.conti-editorial-scope [class*="bg-teal-500/"],
+.conti-editorial-scope [class*="bg-rose-500/"],
 .conti-editorial-scope [class*="bg-indigo-500/"],
 .conti-editorial-scope [class*="bg-purple-500/"],
 .conti-editorial-scope [class*="bg-emerald-500/"] {
@@ -1056,6 +1059,10 @@
 
 .conti-editorial-scope [class*="text-amber-"],
 .conti-editorial-scope [class*="text-cyan-"],
+.conti-editorial-scope [class*="text-sky-"],
+.conti-editorial-scope [class*="text-teal-"],
+.conti-editorial-scope .text-rose-300,
+.conti-editorial-scope .text-rose-400,
 .conti-editorial-scope [class*="text-indigo-"],
 .conti-editorial-scope [class*="text-purple-"] {
   color: #2F483B !important;

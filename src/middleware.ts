@@ -1,7 +1,30 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
-const publicRoutes = ['/', '/login', '/auth/callback', '/auth/reset-password', '/support', '/terms', '/privacy', '/school/pricing', '/school/mypage', '/shop', '/notion', '/ready']
+const publicRoutes = [
+  '/',
+  '/login',
+  '/auth/callback',
+  '/auth/reset-password',
+  '/about',
+  '/intro',
+  '/preview',
+  '/templates',
+  '/diary',
+  '/support',
+  '/terms',
+  '/privacy',
+  '/school',
+  '/school/pricing',
+  '/school/mypage',
+  '/conti',
+  '/conti/songs',
+  '/church',
+  '/church/store',
+  '/shop',
+  '/notion',
+  '/ready',
+]
 const publicPrefixes = ['/api/auth', '/school/api/events', '/api/qt-suggest', '/notion', '/admin-planner', '/fonts', '/api/admin/planner']
 const publicPatterns = [
   /^\/school\/events\/[^/]+$/,

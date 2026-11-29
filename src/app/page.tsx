@@ -6,11 +6,24 @@ import { useRouter } from 'next/navigation'
 import {
   ArrowRight,
   ArrowUpRight,
+  BookMarked,
+  BookOpen,
+  BrainCircuit,
+  Calendar,
   Check,
   Copy,
   Download,
-  Plus,
+  FileUp,
+  GraduationCap,
+  Layers,
+  LayoutDashboard,
   Minus,
+  Music2,
+  PenLine,
+  Plus,
+  ScrollText,
+  ShoppingBag,
+  Users,
   X,
 } from 'lucide-react'
 import FileUpload from '@/components/FileUpload'
@@ -949,30 +962,39 @@ export default function HomePage() {
       </section>
 
       {/* ════════════════════════════════════════════════════════════
-          8. LOGGED-IN DASHBOARD QUICK-LAUNCHER MODAL (Clean Paper)
+          8. LOGGED-IN DASHBOARD QUICK-LAUNCHER MODAL (Editorial Studio)
          ════════════════════════════════════════════════════════════ */}
       {showDashboardModal && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="dashboard-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161614]/45 p-4 animate-fade-in"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#161614]/50 backdrop-blur-[2px] p-3 sm:p-5 animate-fade-in"
           onClick={() => setShowDashboardModal(false)}
         >
           <div
-            className="w-full max-w-lg rounded-md bg-white border border-[#E6E2D9] p-6 sm:p-8 shadow-[0_20px_50px_rgba(22,22,20,0.16)] text-left max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-3xl rounded-xl bg-white border border-[#E6E2D9] shadow-[0_24px_64px_rgba(22,22,20,0.22)] text-left max-h-[90vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E6E2D9]">
+            {/* Modal Header */}
+            <div className="flex items-start justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 bg-[#FAF9F6] border-b border-[#E6E2D9] shrink-0">
               <div className="space-y-1">
-                {userName && (
-                  <p className="text-[12px] font-medium text-[#2F483B]">
-                    샬롬, {userName}님
-                  </p>
-                )}
+                <div className="flex items-center gap-2">
+                  <span className="text-[10.5px] font-semibold tracking-[0.14em] uppercase text-[#8C877E]">
+                    MINISTRY LAUNCHER
+                  </span>
+                  {userName && (
+                    <>
+                      <span className="text-[#D5CFC3]">·</span>
+                      <span className="text-[12px] font-medium text-[#2F483B]">
+                        샬롬, {userName}님
+                      </span>
+                    </>
+                  )}
+                </div>
                 <h3
                   id="dashboard-modal-title"
-                  className="font-editorial text-[1.25rem] font-semibold text-[#161614]"
+                  className="font-editorial text-[1.25rem] sm:text-[1.4rem] font-medium tracking-[-0.02em] text-[#161614]"
                 >
                   어느 사역 공간으로 이동할까요
                 </h3>
@@ -980,52 +1002,174 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setShowDashboardModal(false)}
-                className="w-10 h-10 rounded-md hover:bg-[#FAF9F6] flex items-center justify-center text-[#57534E] hover:text-[#161614] transition-colors shrink-0"
+                className="w-9 h-9 rounded-lg border border-transparent hover:border-[#E6E2D9] hover:bg-white flex items-center justify-center text-[#57534E] hover:text-[#161614] transition-colors shrink-0"
                 aria-label="닫기"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="divide-y divide-[#E6E2D9]">
+            {/* Modal Body */}
+            <div className="p-5 sm:p-7 space-y-6 overflow-y-auto">
               {[
-                { href: '/dashboard', title: '설교 대시보드', desc: '설교 원고 분석 · 5종 가공' },
-                { href: '/advanced/bible', title: '말씀 연구실', desc: '설교 프로젝트 · 성경 본문 연구' },
-                { href: '/school', title: '교회학교 솔루션', desc: '공지문 · 행사 모바일 체크인' },
-                { href: '/qt', title: '큐티 아카이브', desc: '세대별 매일 묵상 · 나눔 카드' },
-                { href: '/conti', title: '예배 콘티', desc: '찬양 셋리스트 · 악보집 관리' },
-                { href: '/notion', title: '세컨드 브레인', desc: 'PARA 목회 워크스페이스' },
-              ].map((hub) => (
-                <Link
-                  key={hub.href}
-                  href={hub.href}
-                  onClick={() => setShowDashboardModal(false)}
-                  className="flex items-center justify-between gap-4 py-3.5 hover:bg-[#FAF9F6] px-2 -mx-2 rounded-md transition-colors group"
-                >
-                  <div className="min-w-0">
-                    <h4 className="text-[14.5px] font-medium text-[#161614] group-hover:text-[#2F483B] transition-colors">
-                      {hub.title}
-                    </h4>
-                    <p className="text-[12.5px] text-[#57534E] mt-0.5">{hub.desc}</p>
+                {
+                  group: '말씀 · 설교 준비',
+                  items: [
+                    {
+                      href: '/dashboard',
+                      title: '설교 대시보드',
+                      desc: '원고 분석 · 5종 가공 · 시리즈',
+                      icon: LayoutDashboard,
+                    },
+                    {
+                      href: '/advanced/bible',
+                      title: '말씀 연구실',
+                      desc: '성경 본문 연구 · 강해 · 지식 그래프',
+                      icon: ScrollText,
+                    },
+                    {
+                      href: '/study-guide',
+                      title: '구역·소그룹 교재',
+                      desc: '설교 기반 성경공부 · 나눔지 제작',
+                      icon: BookMarked,
+                    },
+                  ],
+                },
+                {
+                  group: '목양 · 교회 사역',
+                  items: [
+                    {
+                      href: '/church',
+                      title: '목양 데스크',
+                      desc: '교인 관리 · 심방 기록 · 주일 출석',
+                      icon: Users,
+                    },
+                    {
+                      href: '/school',
+                      title: '교회학교 솔루션',
+                      desc: '부서 공지문 · 행사 접수 · 체크인',
+                      icon: GraduationCap,
+                    },
+                    {
+                      href: '/conti',
+                      title: '예배 콘티',
+                      desc: '찬양 셋리스트 · 악보 · 곡 관리',
+                      icon: Music2,
+                    },
+                  ],
+                },
+                {
+                  group: '매일 묵상 · 기록 아카이브',
+                  items: [
+                    {
+                      href: '/qt',
+                      title: '큐티 아카이브',
+                      desc: '세대별 매일 묵상 · 나눔 카드',
+                      icon: BookOpen,
+                    },
+                    {
+                      href: '/notion',
+                      title: '세컨드 브레인',
+                      desc: 'PARA 목회 워크스페이스',
+                      icon: BrainCircuit,
+                    },
+                  ],
+                },
+              ].map((section) => (
+                <div key={section.group} className="space-y-2.5">
+                  <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#8C877E]">
+                    {section.group}
+                  </p>
+                  <div
+                    className={`grid grid-cols-1 gap-2.5 ${
+                      section.items.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
+                    }`}
+                  >
+                    {section.items.map((hub) => {
+                      const Icon = hub.icon
+                      return (
+                        <Link
+                          key={hub.href}
+                          href={hub.href}
+                          onClick={() => setShowDashboardModal(false)}
+                          className="group flex items-start gap-3 rounded-lg border border-[#E6E2D9] bg-white hover:border-[#2F483B]/45 hover:bg-[#FAF9F6] p-3.5 transition-all"
+                        >
+                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#F4F1EA] border border-[#E6E2D9] text-[#2F483B] group-hover:bg-[#2F483B] group-hover:border-[#2F483B] group-hover:text-white transition-colors">
+                            <Icon className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-1">
+                              <h4 className="text-[13.5px] font-semibold text-[#161614] group-hover:text-[#2F483B] transition-colors truncate">
+                                {hub.title}
+                              </h4>
+                              <ArrowUpRight className="w-3.5 h-3.5 text-[#B5AFA4] group-hover:text-[#2F483B] shrink-0 transition-colors" />
+                            </div>
+                            <p className="text-[12px] leading-snug text-[#57534E] mt-0.5">
+                              {hub.desc}
+                            </p>
+                          </div>
+                        </Link>
+                      )
+                    })}
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#8C877E] group-hover:text-[#161614] shrink-0" />
-                </Link>
+                </div>
               ))}
+
+              {/* Tools & Resources Strip */}
+              <div className="pt-4 border-t border-[#E6E2D9]">
+                <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#8C877E] mb-2.5">
+                  도구 · 자료
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {[
+                    { href: '/diary', label: '묵상 다이어리 제작', icon: Calendar },
+                    { href: '/qt/templates', label: '노션 템플릿 라운지', icon: Layers },
+                    { href: '/shop', label: '사역 스토어', icon: ShoppingBag },
+                  ].map((tool) => {
+                    const ToolIcon = tool.icon
+                    return (
+                      <Link
+                        key={tool.href}
+                        href={tool.href}
+                        onClick={() => setShowDashboardModal(false)}
+                        className="group flex items-center justify-between gap-2 rounded-md border border-[#E6E2D9] bg-[#FAF9F6] hover:bg-[#F4F1EA] hover:border-[#D5CFC3] px-3 py-2.5 text-[12.5px] font-medium text-[#161614] transition-colors"
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <ToolIcon className="w-3.5 h-3.5 text-[#2F483B] shrink-0" aria-hidden="true" />
+                          <span className="truncate">{tool.label}</span>
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#8C877E] group-hover:text-[#161614] shrink-0" />
+                      </Link>
+                    )
+                  })}
+                </div>
+              </div>
             </div>
 
-            <div className="mt-4 pt-4 border-t border-[#E6E2D9] flex flex-wrap items-center justify-between gap-3">
-              <Link
-                href="/workspace"
-                onClick={() => setShowDashboardModal(false)}
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13.5px] font-medium transition-colors"
-              >
-                <span>설교 원고 바로 올리기</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+            {/* Modal Footer */}
+            <div className="px-5 py-3.5 sm:px-7 bg-[#F4F1EA] border-t border-[#E6E2D9] flex flex-wrap items-center justify-between gap-3 shrink-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  href="/workspace"
+                  onClick={() => setShowDashboardModal(false)}
+                  className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13px] font-medium transition-colors"
+                >
+                  <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>설교 원고 바로 올리기</span>
+                </Link>
+                <Link
+                  href="/sermon/new"
+                  onClick={() => setShowDashboardModal(false)}
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md border border-[#E6E2D9] bg-white hover:bg-[#FAF9F6] text-[#161614] text-[13px] font-medium transition-colors"
+                >
+                  <PenLine className="w-3.5 h-3.5 text-[#2F483B]" aria-hidden="true" />
+                  <span>새 설교 쓰기</span>
+                </Link>
+              </div>
               <Link
                 href="/mypage"
                 onClick={() => setShowDashboardModal(false)}
-                className="inline-flex items-center gap-1 min-h-[44px] px-2 py-2 text-[13px] font-medium text-[#57534E] hover:text-[#161614] transition-colors"
+                className="inline-flex items-center gap-1 min-h-[36px] px-2 text-[13px] font-medium text-[#57534E] hover:text-[#161614] transition-colors"
               >
                 <span>마이페이지</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

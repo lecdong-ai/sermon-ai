@@ -396,8 +396,8 @@ export default function DiaryPage() {
   }, [])
 
   // ★ 플로팅 마우스 드래그 가능한 스마트 제어 패널 상태 변수
-  const [showPreviewFloating, setShowPreviewFloating] = useState(true)
-  const [showPageCheckerFloating, setShowPageCheckerFloating] = useState(true)
+  const [showPreviewFloating, setShowPreviewFloating] = useState(false)
+  const [showPageCheckerFloating, setShowPageCheckerFloating] = useState(false)
   const [isPageCheckerOpen, setIsPageCheckerOpen] = useState(true)
   const [isPreviewSelectorOpen, setIsPreviewSelectorOpen] = useState(true)
 
@@ -1368,8 +1368,8 @@ export default function DiaryPage() {
           </div>
 
           {/* Center: 🎨 4가지 UX 레이아웃 스위처 (Perfect Center Symmetry) */}
-          <div className="flex items-center justify-center flex-1 mx-auto">
-            <div className="flex items-center bg-slate-950/90 p-1 rounded-xl border border-white/15 text-xs font-bold gap-1 shadow-inner">
+          <div className="flex items-center justify-center flex-1 mx-auto max-w-full overflow-x-auto">
+            <div className="flex flex-wrap items-center justify-center bg-slate-950/90 p-1 rounded-xl border border-white/15 text-xs font-bold gap-1 shadow-inner">
               <span className="text-[10px] text-slate-400 px-2 font-mono flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-slate-400" />
                 UX모드:
