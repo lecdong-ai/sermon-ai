@@ -168,7 +168,7 @@ export function ServiceSwitcher({
     : 'bg-[#FAF8F4] hover:bg-[#F3EFE8] text-[#1A1D24] border-[#E6E0D6] hover:border-[#D4CCC0] focus-visible:ring-[#3B5BDB]/60'
 
   const panelStyles = isDark
-    ? 'bg-[#0F1629]/98 border-white/[0.12] text-[#F8F6F1] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)]'
+    ? 'bg-[#0F1629]/[0.98] border-white/[0.12] text-[#F8F6F1] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)]'
     : 'bg-white border-[#E6E0D6] text-[#1A1D24] shadow-[0_24px_60px_-12px_rgba(26,29,36,0.16)]'
 
   return (

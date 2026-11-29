@@ -79,7 +79,7 @@ export function Footer() {
               <span
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold ${
                   isDark
-                    ? 'bg-emerald-500/12 text-[#34D399] border border-emerald-500/20'
+                    ? 'bg-emerald-500/15 text-[#34D399] border border-emerald-500/20'
                     : 'bg-emerald-50 text-[#16A34A] border border-emerald-200/80'
                 }`}
               >
@@ -90,7 +90,7 @@ export function Footer() {
                 href="/support"
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold transition-colors ${
                   isDark
-                    ? 'bg-[#F5B942]/12 text-[#F5B942] border border-[#F5B942]/25 hover:bg-[#F5B942]/20'
+                    ? 'bg-[#F5B942]/15 text-[#F5B942] border border-[#F5B942]/25 hover:bg-[#F5B942]/20'
                     : 'bg-amber-50 text-[#B45309] border border-amber-200/80 hover:bg-amber-100/80'
                 }`}
               >

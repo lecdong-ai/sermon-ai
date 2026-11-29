@@ -331,7 +331,7 @@ export default memo(function Header() {
                     aria-label="계정 메뉴"
                     className={`absolute right-0 top-full mt-2 w-64 rounded-2xl border backdrop-blur-xl py-2 z-[70] animate-scale-in ${
                       isDarkHeader
-                        ? 'bg-[#0F1629]/98 border-white/[0.12] text-[#F8F6F1] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)]'
+                        ? 'bg-[#0F1629]/[0.98] border-white/[0.12] text-[#F8F6F1] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)]'
                         : 'bg-white border-[#E6E0D6] text-[#1A1D24] shadow-[0_24px_60px_-12px_rgba(26,29,36,0.16)]'
                     }`}
                   >
