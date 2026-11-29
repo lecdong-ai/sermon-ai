@@ -649,7 +649,7 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
           <NotionCopyButton
             data={() => formatContiForNotion(conti, items)}
             variant="compact"
-            className="bg-[#131B2E] hover:bg-[#18223A] text-[#D6DCE8] hover:text-[#F8F6F1] border-white/[0.1] hover:border-white/[0.18] text-[12px] py-1.5 px-3 rounded-xl [&_span]:text-current"
+            className="!bg-[#131B2E] hover:!bg-[#18223A] !text-[#D6DCE8] hover:!text-[#F8F6F1] !border-white/[0.1] hover:!border-white/[0.18] !text-[12px] !py-1.5 !px-3 !rounded-xl [&_span]:!text-current"
           />
 
           {/* PDF 내보내기 */}

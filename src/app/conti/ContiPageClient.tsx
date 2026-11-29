@@ -520,7 +520,7 @@ export default function ContiPageClient({
                       return formatContiForNotion(spotlight.conti, detail?.items || [])
                     }}
                     variant="compact"
-                    className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#0D1322] hover:bg-[#18223A] text-[#D6DCE8] hover:text-[#F8F6F1] border-white/[0.1] hover:border-white/[0.18] text-[12.5px] [&_span]:text-current"
+                    className="min-h-[44px] !px-3.5 !py-2 !rounded-xl !bg-[#0D1322] hover:!bg-[#18223A] !text-[#D6DCE8] hover:!text-[#F8F6F1] !border-white/[0.1] hover:!border-white/[0.18] !text-[12.5px] [&_span]:!text-current"
                   />
                   <button
                     type="button"
@@ -538,7 +538,7 @@ export default function ContiPageClient({
       </section>
 
       {/* ─── 메인 2컬럼 스튜디오 워크스페이스 ─── */}
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <div className="flex flex-col xl:flex-row gap-6 lg:gap-8 items-start">
           {/* ─── 좌측 메인 워크스페이스 ─── */}
           <div className="flex-1 min-w-0 w-full space-y-5">
@@ -851,7 +851,7 @@ export default function ContiPageClient({
                             return formatContiForNotion(conti, detail?.items || [])
                           }}
                           variant="compact"
-                          className="text-[11px] py-1 px-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#CBD5E1] hover:text-[#F8F6F1] border-white/[0.09] hover:border-white/[0.18] [&_span]:text-current"
+                          className="!text-[11px] !py-1 !px-2.5 !rounded-lg !bg-white/[0.04] hover:!bg-white/[0.1] !text-[#CBD5E1] hover:!text-[#F8F6F1] !border-white/[0.09] hover:!border-white/[0.18] [&_span]:!text-current"
                         />
 
                         <div className="flex items-center gap-1 shrink-0">
@@ -993,7 +993,7 @@ export default function ContiPageClient({
                             return formatContiForNotion(conti, detail?.items || [])
                           }}
                           variant="compact"
-                          className="text-[11px] py-1 px-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#CBD5E1] hover:text-[#F8F6F1] border-white/[0.09] hover:border-white/[0.18] [&_span]:text-current"
+                          className="!text-[11px] !py-1 !px-2.5 !rounded-lg !bg-white/[0.04] hover:!bg-white/[0.1] !text-[#CBD5E1] hover:!text-[#F8F6F1] !border-white/[0.09] hover:!border-white/[0.18] [&_span]:!text-current"
                         />
 
                         <button
@@ -1188,7 +1188,7 @@ export default function ContiPageClient({
             </div>
           </aside>
         </div>
-      </main>
+      </div>
 
       {showNewDrawer && (
         <ContiNewDrawer
