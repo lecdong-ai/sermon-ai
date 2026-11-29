@@ -14,8 +14,13 @@ export default function AdvancedLayoutClient({ children }: { children: React.Rea
   const [checking, setChecking] = useState(true)
   const [isSupporter, setIsSupporter] = useState(false)
   const [isAdminUser, setIsAdminUser] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   const isPreview = pathname?.startsWith('/advanced/preview')
+
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
 
   useEffect(() => {
     // Preview mode: skip all checks, render immediately
@@ -33,11 +38,11 @@ export default function AdvancedLayoutClient({ children }: { children: React.Rea
     }
 
     Promise.all([
-      fetch('/api/admin/check-role').then(r => r.json()),
-      fetch('/api/usage').then(r => r.json()),
+      fetch('/api/admin/check-role').then((r) => r.json()),
+      fetch('/api/usage').then((r) => r.json()),
     ])
-      .then(([role, usage]) => {
-        setIsAdminUser(role.admin)
+      .then(([role]) => {
+        setIsAdminUser(Boolean(role?.admin))
         setIsSupporter(true)
       })
       .catch(() => {
@@ -49,10 +54,10 @@ export default function AdvancedLayoutClient({ children }: { children: React.Rea
 
   if (authLoading || checking) {
     return (
-      <div className="flex items-center justify-center h-screen bg-[#050814]">
-        <div className="text-center">
-          <Loader2 className="w-8 h-8 animate-spin text-indigo-400 mx-auto mb-3" />
-          <p className="text-slate-400 text-[14px]">접근 권한 확인 중...</p>
+      <div className="flex items-center justify-center h-screen bg-[#0B1020] text-[#F8F6F1]">
+        <div className="text-center px-6 py-8 rounded-2xl bg-[#0F1629] border border-white/10 shadow-xl">
+          <Loader2 className="w-7 h-7 animate-spin text-[#F5B942] mx-auto mb-3" />
+          <p className="text-slate-300 text-[14px] font-medium break-keep">말씀 연구실 준비 중...</p>
         </div>
       </div>
     )
@@ -61,17 +66,22 @@ export default function AdvancedLayoutClient({ children }: { children: React.Rea
   if (!isSupporter) return null
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#050814] text-slate-200 relative">
+    <div className="flex h-screen overflow-hidden bg-[#0B1020] text-[#F8F6F1] relative">
+      {/* Warm pastoral deep-study ambient glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-indigo-500/5 blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-purple-500/5 blur-[120px]" />
+        <div className="absolute -top-24 right-0 w-[520px] h-[420px] rounded-full bg-[#3B5BDB]/[0.07] blur-[120px]" />
+        <div className="absolute bottom-0 left-1/4 w-[480px] h-[360px] rounded-full bg-[#F5B942]/[0.04] blur-[120px]" />
       </div>
 
-      <div className="relative z-10 flex w-full h-full">
-        <AdvancedSidebar isAdminUser={isAdminUser} />
+      <div className="relative z-10 flex w-full h-full min-w-0">
+        <AdvancedSidebar
+          isAdminUser={isAdminUser}
+          mobileOpen={mobileOpen}
+          onCloseMobile={() => setMobileOpen(false)}
+        />
         <div className="flex-1 flex flex-col min-w-0">
-          <AdvancedHeader />
-          <main className="flex-1 overflow-y-auto bg-[#080d22]/30 backdrop-blur-sm relative scrollbar-thin">
+          <AdvancedHeader onOpenMobile={() => setMobileOpen(true)} />
+          <main className="flex-1 overflow-y-auto bg-[#0B1020]/60 relative scrollbar-thin min-w-0">
             {children}
           </main>
         </div>

@@ -1,12 +1,5 @@
-import Header from "@/components/school/Header";
-import Footer from "@/components/school/Footer";
+import SchoolShell from '@/components/school/SchoolShell'
 
 export default function SchoolLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <Header />
-      <main className="min-h-screen pt-16">{children}</main>
-      <Footer />
-    </>
-  );
+  return <SchoolShell>{children}</SchoolShell>
 }
