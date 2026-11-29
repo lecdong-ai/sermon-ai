@@ -1,24 +1,22 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
-import Link from 'next/link';
+import { useState } from 'react'
+import Link from 'next/link'
 import {
   ArrowLeft,
   CheckSquare,
-  ClipboardCheck,
   ExternalLink,
   Package,
   Printer,
   Square,
-  Users,
-} from 'lucide-react';
+} from 'lucide-react'
 
 interface HeadcountTier {
-  count: number;
-  label: string;
-  pieceRange: string;
-  boxSummary: string;
-  note: string;
+  count: number
+  label: string
+  pieceRange: string
+  boxSummary: string
+  note: string
 }
 
 const HEADCOUNT_TIERS: HeadcountTier[] = [
@@ -50,7 +48,7 @@ const HEADCOUNT_TIERS: HeadcountTier[] = [
     boxSummary: '2박스',
     note: '100개입 2박스 기준 딱 맞는 분량',
   },
-];
+]
 
 const CHECKLIST_ITEMS = [
   {
@@ -73,30 +71,33 @@ const CHECKLIST_ITEMS = [
     label: '지퍼백 보관',
     detail: '남은 간식 습기 방지용 지퍼백·밀폐용기 별도 지참',
   },
-] as const;
+] as const
 
-const BLOG_REVIEW_URL = 'https://blog.naver.com/heebee';
+const BLOG_REVIEW_URL = 'https://blog.naver.com/heebee'
 
 export default function ReadyPage() {
-  const [selectedCount, setSelectedCount] = useState<number>(25);
-  const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({});
+  const [selectedCount, setSelectedCount] = useState<number>(25)
+  const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({})
 
   const activeTier =
     HEADCOUNT_TIERS.find((tier) => tier.count === selectedCount) ??
-    HEADCOUNT_TIERS[1];
+    HEADCOUNT_TIERS[1]
 
-  const hasBlogUrl = Boolean(BLOG_REVIEW_URL && BLOG_REVIEW_URL.trim().length > 0);
+  const hasBlogUrl = Boolean(BLOG_REVIEW_URL && BLOG_REVIEW_URL.trim().length > 0)
 
   const toggleCheck = (id: string) => {
-    setCheckedMap((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
+    setCheckedMap((prev) => ({ ...prev, [id]: !prev[id] }))
+  }
 
   const handlePrint = () => {
-    window.print();
-  };
+    window.print()
+  }
 
   return (
-    <div className="min-h-screen bg-warm-50 text-navy-950 py-8 sm:py-12 px-4 print:bg-white print:py-0 print:px-0">
+    <div
+      id="main-content"
+      className="min-h-screen bg-[#FAF9F6] text-[#161614] py-10 sm:py-14 px-4 sm:px-6 break-keep print:bg-white print:py-0 print:px-0"
+    >
       <style jsx global>{`
         @page {
           size: A4 portrait;
@@ -124,8 +125,8 @@ export default function ReadyPage() {
           }
           .print-sheet {
             box-shadow: none !important;
-            border: 1px solid #cbd5e1 !important;
-            border-radius: 12px !important;
+            border: 1px solid #d6d3cb !important;
+            border-radius: 6px !important;
             padding: 14px 16px !important;
             max-width: 100% !important;
             width: 100% !important;
@@ -142,125 +143,127 @@ export default function ReadyPage() {
         }
       `}</style>
 
-      <div className="max-w-3xl mx-auto space-y-5 print:space-y-0">
+      <div className="max-w-3xl mx-auto space-y-6 print:space-y-0">
         {/* 상단 네비게이션 (인쇄 시 숨김) */}
-        <div className="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <Link
             href="/school"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-600 hover:text-navy-950 transition-colors"
+            className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#57534E] hover:text-[#161614] transition-colors min-h-[36px]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>교회학교 솔루션으로 돌아가기</span>
           </Link>
-          <span className="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-mint-50 text-mint-700 border border-mint-200 text-xs font-bold">
+          <span className="text-xs font-medium text-[#2F483B]">
             Bunker 100% 무료 사역 도구
           </span>
         </div>
 
         {/* A4 1장 인쇄 대상 시트 */}
-        <div className="print-sheet bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-warm-200 space-y-6 print:space-y-3">
+        <div className="print-sheet bg-white rounded-md p-6 sm:p-10 shadow-[0_6px_24px_rgba(22,22,20,0.04)] border border-[#E6E2D9] space-y-7 print:space-y-3">
           {/* 제목 영역 */}
-          <div className="border-b border-warm-200 pb-4 print:pb-2.5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-mint-700 mb-1">
-                <ClipboardCheck className="w-4 h-4 text-mint-600" />
-                <span>행사 준비물 체크리스트 · 무료</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight print:text-xl">
+          <header className="border-b border-[#E6E2D9] pb-5 print:pb-2.5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+            <div className="space-y-2">
+              <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E] print:text-[10px]">
+                EVENT PREPARATION · 행사 준비물 체크리스트
+              </p>
+              <h1 className="font-editorial text-[1.65rem] sm:text-[2.1rem] font-medium text-[#161614] tracking-[-0.02em] leading-[1.28] print:text-xl">
                 분반 간식 분량표 &amp; 준비물 체크리스트
               </h1>
-              <p className="text-sm text-navy-600 mt-1 print:text-xs">
+              <p className="text-[14px] text-[#57534E] leading-relaxed print:text-xs">
                 수련회, 성경학교, 분반 간식 때마다 다시 묻는 것을 모아놨어요. 표만 뽑아서 바로 씁니다.
               </p>
             </div>
-            <div className="text-xs text-navy-400 font-medium shrink-0">
+            <div className="text-xs text-[#8C877E] font-medium shrink-0">
               기준: 100개입 1박스
             </div>
-          </div>
+          </header>
 
           {/* 기능 A: 인원 선택 및 100개입 기준 박스 수 표시 */}
           <section className="space-y-4 print:space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-navy-950 flex items-center gap-2 print:text-sm">
-                <Users className="w-4 h-4 text-mint-600" />
-                <span>1. 인원 선택 (100개입 기준 박스 수)</span>
+              <h2 className="font-editorial text-[1.1rem] font-semibold text-[#161614] print:text-sm">
+                01. 인원 선택 (100개입 기준 박스 수)
               </h2>
             </div>
 
-            {/* 인원 선택 버튼 (360px에서도 2열로 겹침 없이 배치) */}
+            {/* 인원 선택 버튼 */}
             <div className="no-print grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               {HEADCOUNT_TIERS.map((tier) => {
-                const isSelected = tier.count === selectedCount;
+                const isSelected = tier.count === selectedCount
                 return (
                   <button
                     key={tier.count}
                     type="button"
                     onClick={() => setSelectedCount(tier.count)}
-                    className={`px-4 py-3 rounded-xl text-sm font-bold border transition-all ${
+                    className={`min-h-[44px] px-4 py-2.5 rounded-md text-sm font-medium border transition-colors ${
                       isSelected
-                        ? 'bg-navy-900 text-white border-navy-900 shadow-card'
-                        : 'bg-warm-50 text-navy-700 border-warm-200 hover:bg-warm-100'
+                        ? 'bg-[#161614] text-white border-[#161614]'
+                        : 'bg-[#FAF9F6] text-[#57534E] border-[#E6E2D9] hover:bg-[#F4F1EA] hover:text-[#161614]'
                     }`}
                   >
                     {tier.label}
                   </button>
-                );
+                )
               })}
             </div>
 
-            {/* 선택된 인원 요약 카드 */}
-            <div className="rounded-2xl bg-mint-50 border border-mint-200 p-4 sm:p-5 print:p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            {/* 선택된 인원 요약 */}
+            <div className="rounded-md bg-[#F4F1EA] border border-[#E6E2D9] p-4 sm:p-5 print:p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="space-y-1">
-                <div className="text-xs font-bold text-mint-700">
+                <div className="text-xs font-medium text-[#2F483B]">
                   선택 인원: {activeTier.label}
                 </div>
-                <div className="text-lg sm:text-xl font-extrabold text-navy-950 print:text-base">
+                <div className="font-editorial text-[1.15rem] sm:text-[1.35rem] font-medium text-[#161614] print:text-base">
                   필요 수량 {activeTier.pieceRange} ·{' '}
-                  <span className="text-mint-700">{activeTier.boxSummary}</span>
+                  <span className="text-[#2F483B] font-semibold">{activeTier.boxSummary}</span>
                 </div>
-                <p className="text-xs text-navy-600">{activeTier.note}</p>
+                <p className="text-xs text-[#57534E]">{activeTier.note}</p>
               </div>
-              <div className="inline-flex items-center gap-2 self-start sm:self-center px-3.5 py-2 rounded-xl bg-white border border-mint-200 text-xs font-bold text-navy-800 shrink-0">
-                <Package className="w-4 h-4 text-mint-600" />
+              <div className="inline-flex items-center gap-2 self-start sm:self-center px-3.5 py-2 rounded-md bg-white border border-[#E6E2D9] text-xs font-medium text-[#161614] shrink-0">
+                <Package className="w-4 h-4 text-[#2F483B]" />
                 <span>100개입 기준 {activeTier.boxSummary}</span>
               </div>
             </div>
 
-            {/* 전체 분량표 (인쇄 시 A4 1장에 함께 출력) */}
-            <div className="overflow-x-auto rounded-2xl border border-warm-200">
+            {/* 전체 분량표 */}
+            <div className="overflow-x-auto rounded-md border border-[#E6E2D9]">
               <table className="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr className="bg-warm-100 text-navy-800 border-b border-warm-200">
-                    <th className="py-2.5 px-3 font-bold">인원</th>
-                    <th className="py-2.5 px-3 font-bold">필요 수량</th>
-                    <th className="py-2.5 px-3 font-bold">100개입 기준</th>
-                    <th className="py-2.5 px-3 font-bold">비고</th>
+                  <tr className="bg-[#FAF9F6] text-[#57534E] border-b border-[#E6E2D9]">
+                    <th className="py-3 px-3.5 font-medium">인원</th>
+                    <th className="py-3 px-3.5 font-medium">필요 수량</th>
+                    <th className="py-3 px-3.5 font-medium">100개입 기준</th>
+                    <th className="py-3 px-3.5 font-medium">비고</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-[#E6E2D9]">
                   {HEADCOUNT_TIERS.map((tier) => {
-                    const isSelected = tier.count === selectedCount;
+                    const isSelected = tier.count === selectedCount
                     return (
                       <tr
                         key={tier.count}
                         onClick={() => setSelectedCount(tier.count)}
-                        className={`border-b border-warm-100 last:border-b-0 cursor-pointer transition-colors ${
-                          isSelected ? 'bg-mint-50/70 font-semibold' : 'bg-white hover:bg-warm-50'
+                        className={`cursor-pointer transition-colors ${
+                          isSelected
+                            ? 'bg-[#F4F1EA]/80 font-medium'
+                            : 'bg-white hover:bg-[#FAF9F6]'
                         }`}
                       >
-                        <td className="py-2.5 px-3 text-navy-950 font-bold">
+                        <td className="py-3 px-3.5 text-[#161614] font-semibold whitespace-nowrap">
                           {tier.label}
                           {isSelected && (
-                            <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-mint-500 text-white">
+                            <span className="ml-2 text-[10.5px] px-1.5 py-0.5 rounded bg-[#2F483B] text-white font-medium">
                               선택
                             </span>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-navy-800">{tier.pieceRange}</td>
-                        <td className="py-2.5 px-3 text-mint-700 font-bold">{tier.boxSummary}</td>
-                        <td className="py-2.5 px-3 text-navy-500">{tier.note}</td>
+                        <td className="py-3 px-3.5 text-[#161614]">{tier.pieceRange}</td>
+                        <td className="py-3 px-3.5 text-[#2F483B] font-semibold">
+                          {tier.boxSummary}
+                        </td>
+                        <td className="py-3 px-3.5 text-[#57534E]">{tier.note}</td>
                       </tr>
-                    );
+                    )
                   })}
                 </tbody>
               </table>
@@ -268,20 +271,20 @@ export default function ReadyPage() {
           </section>
 
           {/* 기능 B: 체크박스 4개 */}
-          <section className="print-compact-section pt-4 border-t border-warm-200 space-y-3 print:space-y-2">
-            <h2 className="text-base font-bold text-navy-950 print:text-sm">
-              2. 현장 배분 필수 체크리스트
+          <section className="print-compact-section pt-6 border-t border-[#E6E2D9] space-y-4 print:space-y-2">
+            <h2 className="font-editorial text-[1.1rem] font-semibold text-[#161614] print:text-sm">
+              02. 현장 배분 필수 체크리스트
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 print:gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 print:gap-2">
               {CHECKLIST_ITEMS.map((item) => {
-                const checked = Boolean(checkedMap[item.id]);
+                const checked = Boolean(checkedMap[item.id])
                 return (
                   <label
                     key={item.id}
-                    className={`flex items-start gap-3 p-3.5 print:p-2.5 rounded-2xl border cursor-pointer transition-all ${
+                    className={`flex items-start gap-3 p-4 print:p-2.5 rounded-md border cursor-pointer transition-colors ${
                       checked
-                        ? 'bg-mint-50 border-mint-300'
-                        : 'bg-warm-50 border-warm-200 hover:bg-white'
+                        ? 'bg-[#F4F1EA] border-[#2F483B]'
+                        : 'bg-white border-[#E6E2D9] hover:bg-[#FAF9F6]'
                     }`}
                   >
                     <input
@@ -290,33 +293,33 @@ export default function ReadyPage() {
                       onChange={() => toggleCheck(item.id)}
                       className="sr-only"
                     />
-                    <span className="mt-0.5 text-mint-600 shrink-0">
+                    <span className="mt-0.5 shrink-0">
                       {checked ? (
-                        <CheckSquare className="w-5 h-5" />
+                        <CheckSquare className="w-5 h-5 text-[#2F483B]" />
                       ) : (
-                        <Square className="w-5 h-5 text-navy-400" />
+                        <Square className="w-5 h-5 text-[#8C877E]" />
                       )}
                     </span>
-                    <div className="space-y-0.5">
-                      <div className="text-sm font-bold text-navy-950 print:text-xs">
+                    <div className="space-y-1">
+                      <div className="text-[14px] font-semibold text-[#161614] print:text-xs">
                         {item.label}
                       </div>
-                      <p className="text-xs text-navy-600 leading-snug print:text-[11px]">
+                      <p className="text-xs text-[#57534E] leading-relaxed print:text-[11px]">
                         {item.detail}
                       </p>
                     </div>
                   </label>
-                );
+                )
               })}
             </div>
           </section>
 
-          {/* 기능 C: 인쇄 & 연결 버튼 (모바일 360px 세로 쌓기, 인쇄 시 숨김) */}
-          <div className="no-print pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          {/* 기능 C: 인쇄 & 연결 버튼 (인쇄 시 숨김) */}
+          <div className="no-print pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
             <button
               type="button"
               onClick={handlePrint}
-              className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm px-5 py-3"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-sm font-medium transition-colors"
             >
               <Printer className="w-4 h-4 shrink-0" />
               <span>A4 1장으로 인쇄하기</span>
@@ -327,9 +330,9 @@ export default function ReadyPage() {
                 href={BLOG_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm px-5 py-3"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-white hover:bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] text-sm font-medium transition-colors"
               >
-                <ExternalLink className="w-4 h-4 shrink-0" />
+                <ExternalLink className="w-4 h-4 shrink-0 text-[#57534E]" />
                 <span>분반 간식 분량표 블로그 보기</span>
               </a>
             ) : (
@@ -337,7 +340,7 @@ export default function ReadyPage() {
                 type="button"
                 disabled
                 aria-disabled="true"
-                className="btn-secondary w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm px-5 py-3 opacity-50 cursor-not-allowed"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-white text-[#8C877E] border border-[#E6E2D9] text-sm font-medium opacity-50 cursor-not-allowed"
               >
                 <ExternalLink className="w-4 h-4 shrink-0" />
                 <span>분반 간식 분량표 블로그 보기</span>
@@ -346,7 +349,7 @@ export default function ReadyPage() {
 
             <Link
               href="/school/notice-writer"
-              className="btn-outline w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm px-5 py-3"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-white hover:bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] text-sm font-medium transition-colors"
             >
               <span>공지문 작성기로 이동</span>
             </Link>
@@ -354,12 +357,11 @@ export default function ReadyPage() {
 
           {/* 기능 D: 하단 고지 */}
           {/* 삭제 금지: 파트너스 고지 */}
-          <div className="print-compact-section pt-4 border-t border-warm-200 text-xs text-navy-500 leading-relaxed print:text-[10px]">
+          <div className="print-compact-section pt-5 border-t border-[#E6E2D9] text-xs text-[#8C877E] leading-relaxed print:text-[10px]">
             이 페이지의 구매 링크는 쿠팡 파트너스 글로 연결되며 수수료가 발생할 수 있습니다. 가격은 쿠팡 표시 기준입니다.
           </div>
         </div>
       </div>
     </div>
-  );
+  )
 }
-
