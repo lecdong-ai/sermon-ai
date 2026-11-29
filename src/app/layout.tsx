@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Noto_Sans_KR, Outfit } from 'next/font/google'
+import { Noto_Sans_KR, Noto_Serif_KR, Outfit } from 'next/font/google'
 import Script from 'next/script'
 import { Suspense } from 'react'
 import './globals.css'
@@ -20,6 +20,15 @@ const notoSansKr = Noto_Sans_KR({
   fallback: ['system-ui', '-apple-system', 'sans-serif'],
 })
 
+const notoSerifKr = Noto_Serif_KR({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-noto-serif-kr',
+  preload: true,
+  fallback: ['Georgia', 'serif'],
+})
+
 const outfit = Outfit({
   subsets: ['latin'],
   weight: ['500', '700', '800'],
@@ -30,10 +39,7 @@ const outfit = Outfit({
 })
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAF8F4' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B1020' },
-  ],
+  themeColor: '#FAF9F6',
 }
 
 export const metadata: Metadata = {
@@ -71,8 +77,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="ko" className={`${notoSansKr.variable} ${outfit.variable}`} suppressHydrationWarning>
-      <body suppressHydrationWarning className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#1A1D24] antialiased">
+    <html lang="ko" className={`${notoSansKr.variable} ${notoSerifKr.variable} ${outfit.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#161614] antialiased">
         <HydrationGuard>
           <AuthProvider>
             <Suspense fallback={null}>

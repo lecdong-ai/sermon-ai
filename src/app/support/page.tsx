@@ -2,21 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import {
-  Heart,
-  ArrowRight,
-  Coffee,
-  Apple,
-  Sparkles,
-  HandHeart,
-  Store,
-  Copy,
-  Check,
-  ClipboardList,
-  ExternalLink,
-  ShieldCheck,
-  BookOpen,
-} from 'lucide-react'
+import { ArrowRight, Copy, Check, ExternalLink } from 'lucide-react'
 
 const SUPPORT_PREP_BLOG_URL = 'https://blog.naver.com/heebee'
 
@@ -29,7 +15,6 @@ const PARTNER_STORES = [
     alt: '벙커 목양 굿노트 말씀 다이어리 & 디지털 플래너',
     href: 'https://smartstore.naver.com/homeggmi',
     tags: ['굿노트 다이어리', '하이퍼링크 QT', '성경 통독 365'],
-    icon: Sparkles,
   },
   {
     name: '거창한벙커',
@@ -39,7 +24,6 @@ const PARTNER_STORES = [
     alt: '거창한벙커 수제 레터링 캔커피',
     href: 'https://smartstore.naver.com/geochangbunker/products/4551068056',
     tags: ['교사 감사', '수련회 기념', '절기 선물'],
-    icon: Coffee,
   },
   {
     name: '프레시 네이쳐',
@@ -49,7 +33,6 @@ const PARTNER_STORES = [
     alt: '프레시 네이쳐 신선한 과일',
     href: 'https://smartstore.naver.com/roaster',
     tags: ['친교 간식', '행사 다과', '수련회'],
-    icon: Apple,
   },
 ]
 
@@ -66,79 +49,74 @@ export default function SupportPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#1A1D24] font-sans">
+    <div id="main-content" className="min-h-screen bg-[#FAF9F6] text-[#161614] break-keep">
       {/* ════════════════════════════════════════════
-          1. SINCERE MINISTRY HERO
+          1. EDITORIAL SUPPORT HERO
          ════════════════════════════════════════════ */}
-      <section className="pt-14 pb-12 sm:pt-20 sm:pb-16 border-b border-[#E6E0D6]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] text-[#15803D] text-xs sm:text-sm font-semibold">
-            <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
-            <span>비영리 사역 · 모든 기능 100% 영구 무료</span>
-          </div>
+      <section className="pt-16 pb-14 sm:pt-24 sm:pb-20 border-b border-[#E6E2D9]">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-6">
+          <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+            NON-PROFIT MINISTRY · 100% 영구 무료
+          </p>
 
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.25] text-[#1A1D24] break-keep">
+          <h1 className="font-editorial text-[2rem] sm:text-[2.75rem] lg:text-[3.1rem] font-medium tracking-[-0.025em] leading-[1.28] text-[#161614]">
             후원 여부와 관계없이
             <br />
-            <span className="text-[#B45309]">모든 사역 도구는 늘 열려 있습니다</span>
+            모든 사역 도구는 늘 열려 있습니다
           </h1>
 
-          <p className="text-base sm:text-[17px] text-[#525866] max-w-2xl mx-auto leading-relaxed break-keep">
+          <p className="text-[15.5px] sm:text-[17px] text-[#57534E] max-w-2xl mx-auto leading-[1.8]">
             Bunker 목양은 작은 교회와 교육 부서도 비용 부담 없이 말씀 연구와 사역에 집중할 수 있도록
             만들어졌습니다. 마음이 향할 때만 자발적 후원이나 파트너 스토어로 함께해 주세요.
           </p>
 
-          <div className="pt-2 flex flex-wrap justify-center gap-3">
+          <div className="pt-2 flex flex-wrap justify-center items-center gap-5">
             <a
               href="#donate"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-sm sm:text-[15px] shadow-xs transition-colors break-keep"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white font-medium text-[14.5px] transition-colors"
             >
-              <HandHeart className="w-4 h-4" />
               <span>후원 계좌 안내 보기</span>
+              <ArrowRight className="w-4 h-4" />
             </a>
             <Link
               href="/shop"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#FFFFFF] hover:bg-[#F3EFE8] text-[#1A1D24] font-semibold text-sm sm:text-[15px] border border-[#E6E0D6] transition-colors break-keep"
+              className="inline-flex items-center min-h-[44px] text-[14.5px] font-medium text-[#161614] underline underline-offset-4 decoration-[#8C877E] hover:decoration-[#161614] transition-colors"
             >
-              <Store className="w-4 h-4 text-[#525866]" />
-              <span>사역 스토어 둘러보기</span>
+              사역 스토어 둘러보기 →
             </Link>
           </div>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════
-          2. TRANSPARENT FREE-FOREVER MISSION
+          2. ARCHITECTURAL 3 PILLARS
          ════════════════════════════════════════════ */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <section className="bg-white py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 border-y border-[#E6E2D9] py-10">
             {[
               {
+                badge: '01',
                 title: '영구 무료 원칙',
                 desc: '설교 연구, 공지문 작성, PPT 제작, 행사 관리, 매일 큐티까지 유료 결제 벽 없이 누구나 사용합니다.',
-                badge: '01',
               },
               {
+                badge: '02',
                 title: '자발적 동역',
                 desc: '정해진 금액이나 정기 결제는 없습니다. 1,000원부터 마음이 감동하시는 대로 자유롭게 함께하실 수 있습니다.',
-                badge: '02',
               },
               {
+                badge: '03',
                 title: '투명한 운영 사용',
                 desc: '전달해 주신 후원금은 서버 인프라 유지, AI 운영비, 무료 QT·템플릿 콘텐츠 제작에만 사용됩니다.',
-                badge: '03',
               },
             ].map((pillar) => (
-              <div
-                key={pillar.title}
-                className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#E6E0D6] shadow-xs space-y-2.5"
-              >
-                <span className="inline-block text-xs font-bold tracking-wider text-[#B45309] bg-[#FFFBEB] border border-[#FDE68A] px-2.5 py-0.5 rounded-md">
-                  원칙 {pillar.badge}
-                </span>
-                <h2 className="text-lg font-bold text-[#1A1D24] break-keep">{pillar.title}</h2>
-                <p className="text-sm text-[#525866] leading-relaxed break-keep">{pillar.desc}</p>
+              <div key={pillar.title} className="space-y-2.5">
+                <span className="font-editorial text-[13.5px] text-[#8C877E]">{pillar.badge}</span>
+                <h2 className="font-editorial text-[1.25rem] font-semibold text-[#161614]">
+                  {pillar.title}
+                </h2>
+                <p className="text-[14.5px] text-[#57534E] leading-[1.75]">{pillar.desc}</p>
               </div>
             ))}
           </div>
@@ -148,27 +126,26 @@ export default function SupportPage() {
       {/* ════════════════════════════════════════════
           3. DIRECT VOLUNTARY DONATION
          ════════════════════════════════════════════ */}
-      <section id="donate" className="py-12 sm:py-16 bg-[#F3EFE8]/60 border-y border-[#E6E0D6]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section id="donate" className="py-16 sm:py-20 bg-[#F4F1EA] border-y border-[#E6E2D9]">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 space-y-8">
           <div className="text-center space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#B45309]">
-              <Heart className="w-3.5 h-3.5" />
-              <span>VOLUNTARY SUPPORT</span>
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A1D24] break-keep">
+            <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+              VOLUNTARY SUPPORT
+            </p>
+            <h2 className="font-editorial text-[1.65rem] sm:text-[2.1rem] font-medium text-[#161614]">
               직접 마음을 전하고 싶으실 때
             </h2>
-            <p className="text-sm sm:text-[15px] text-[#525866] break-keep">
+            <p className="text-[15px] text-[#57534E]">
               부담 없는 작은 정성 하나가 한국 교회 목회자와 교사들의 사역을 지탱합니다.
             </p>
           </div>
 
-          <div className="bg-[#FFFFFF] rounded-3xl p-7 sm:p-10 border border-[#E6E0D6] shadow-card text-center space-y-6">
+          <div className="bg-white rounded-md p-7 sm:p-10 border border-[#E6E2D9] shadow-[0_6px_24px_rgba(22,22,20,0.04)] text-center space-y-6">
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#7A8190]">
+              <p className="text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#8C877E]">
                 후원 계좌 · 카카오뱅크
               </p>
-              <p className="text-3xl sm:text-4xl font-bold tracking-wider text-[#1A1D24] font-mono select-all">
+              <p className="text-3xl sm:text-4xl font-semibold tracking-wider text-[#161614] font-mono select-all">
                 3333-07-0197297
               </p>
             </div>
@@ -177,10 +154,10 @@ export default function SupportPage() {
               <button
                 type="button"
                 onClick={() => copyAccount(setCopied)}
-                className={`inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl font-semibold text-sm sm:text-[15px] transition-all shadow-xs ${
+                className={`inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-md font-medium text-[14.5px] transition-colors ${
                   copied
-                    ? 'bg-[#16A34A] text-white'
-                    : 'bg-[#D97706] hover:bg-[#B45309] text-white'
+                    ? 'bg-[#2F483B] text-white'
+                    : 'bg-[#161614] hover:bg-[#2C2C28] text-white'
                 }`}
               >
                 {copied ? (
@@ -197,21 +174,21 @@ export default function SupportPage() {
               </button>
 
               {copied && (
-                <p role="status" className="text-xs font-medium text-[#15803D] break-keep">
+                <p role="status" className="text-xs font-medium text-[#2F483B]">
                   클립보드에 복사되었습니다. 사용하시는 은행 앱에서 바로 붙여넣기 하실 수 있습니다.
                 </p>
               )}
             </div>
 
-            <div className="pt-6 border-t border-[#F3EFE8] grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+            <div className="pt-6 border-t border-[#E6E2D9] grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
               {[
                 { label: '부담 없는 금액', desc: '1,000원부터 자유롭게' },
                 { label: '투명한 사용', desc: '서버 · AI · 콘텐츠 운영' },
                 { label: '정기 후원 문의', desc: 'support@churchschool.kr' },
               ].map((item) => (
-                <div key={item.label} className="rounded-xl bg-[#FAF8F4] border border-[#E6E0D6] p-3.5">
-                  <p className="text-xs font-bold text-[#1A1D24]">{item.label}</p>
-                  <p className="text-xs text-[#525866] mt-0.5 break-all">{item.desc}</p>
+                <div key={item.label} className="rounded-md bg-[#FAF9F6] border border-[#E6E2D9] p-4">
+                  <p className="text-xs font-semibold text-[#161614]">{item.label}</p>
+                  <p className="text-xs text-[#57534E] mt-0.5 break-all">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -220,21 +197,19 @@ export default function SupportPage() {
       </section>
 
       {/* ════════════════════════════════════════════
-          4. ZERO-COST SUPPORT (사역 준비물 장보기)
+          4. ZERO-COST SUPPORT & PARTNER STORES
          ════════════════════════════════════════════ */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Zero-cost prep guide card */}
-          <div className="bg-[#FFFFFF] rounded-3xl p-6 sm:p-8 border border-[#E6E0D6] shadow-xs space-y-5">
-            <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0] text-xs font-semibold">
-                <ClipboardList className="w-3.5 h-3.5" />
-                <span>부담 없는 사역 동참</span>
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#1A1D24] break-keep">
+      <section className="bg-white py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
+          <div className="bg-[#FAF9F6] rounded-md p-7 sm:p-10 border border-[#E6E2D9] space-y-5">
+            <div className="space-y-2 max-w-2xl">
+              <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+                ZERO-COST SUPPORT
+              </p>
+              <h2 className="font-editorial text-[1.45rem] sm:text-[1.75rem] font-medium text-[#161614]">
                 후원금 0원으로도 Bunker 목양을 지킬 수 있습니다
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#525866] leading-relaxed break-keep">
+              <p className="text-[14.5px] text-[#57534E] leading-relaxed">
                 평소 교회에서 쓰시는 간식과 비품을 아래 가이드 글을 통해 장보시면, 추가 비용 없이
                 판매 수수료 일부가 AI·서버 유지비로 자동 환원됩니다.
               </p>
@@ -243,19 +218,20 @@ export default function SupportPage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
                 href="/ready"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#3B5BDB] hover:bg-[#364FC7] text-white font-semibold text-sm transition-colors break-keep"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white font-medium text-sm transition-colors"
               >
-                <ClipboardList className="w-4 h-4 shrink-0" />
                 <span>행사 준비물 체크리스트 (/ready)</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </Link>
+
               {SUPPORT_PREP_BLOG_URL.trim() ? (
                 <a
                   href={SUPPORT_PREP_BLOG_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#F3EFE8] text-[#1A1D24] font-semibold text-sm border border-[#E6E0D6] transition-colors break-keep"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-white hover:bg-[#F4F1EA] text-[#161614] font-medium text-sm border border-[#E6E2D9] transition-colors"
                 >
-                  <ExternalLink className="w-4 h-4 shrink-0 text-[#525866]" />
+                  <ExternalLink className="w-4 h-4 shrink-0 text-[#57534E]" />
                   <span>사역 준비물 블로그 보기</span>
                 </a>
               ) : (
@@ -263,7 +239,7 @@ export default function SupportPage() {
                   type="button"
                   disabled
                   aria-disabled="true"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FAF8F4] text-[#7A8190] font-semibold text-sm border border-[#E6E0D6] opacity-50 cursor-not-allowed"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-white text-[#8C877E] font-medium text-sm border border-[#E6E2D9] opacity-50 cursor-not-allowed"
                 >
                   <ExternalLink className="w-4 h-4 shrink-0" />
                   <span>사역 준비물 블로그 보기</span>
@@ -272,110 +248,103 @@ export default function SupportPage() {
             </div>
 
             {/* 삭제 금지: 파트너스 고지 */}
-            <p className="text-xs text-[#7A8190] leading-relaxed pt-3 border-t border-[#F3EFE8] break-keep">
+            <p className="text-xs text-[#8C877E] leading-relaxed pt-4 border-t border-[#E6E2D9]">
               쿠팡 상품 링크가 포함된 블로그 글로 연결됩니다. 해당 글에는 파트너스 고지가 표시되어 있으며, 수수료가 발생할 수 있습니다.
             </p>
           </div>
 
-          {/* Partner Stores Compact Preview */}
-          <div id="stores" className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">PARTNER STORES</p>
-                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A1D24] break-keep">
+          <div id="stores" className="space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6E2D9] pb-5">
+              <div className="space-y-1.5">
+                <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+                  PARTNER STORES
+                </p>
+                <h2 className="font-editorial text-[1.6rem] sm:text-[2rem] font-medium text-[#161614]">
                   일상의 소비로 함께하는 파트너 스토어
                 </h2>
-                <p className="text-sm text-[#525866] break-keep">
+                <p className="text-[14.5px] text-[#57534E]">
                   일반 소비자가와 동일한 가격으로 구매하시면 수익금 일부가 운영비로 환원됩니다.
                 </p>
               </div>
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3B5BDB] hover:underline min-h-[44px] shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#161614] underline underline-offset-4 decoration-[#8C877E] hover:decoration-[#161614] min-h-[40px] shrink-0"
               >
                 <span>전체 스토어 · 가이드 보기</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {PARTNER_STORES.map((store) => {
-                const Icon = store.icon
-                return (
-                  <div
-                    key={store.name}
-                    className="bg-[#FFFFFF] rounded-2xl overflow-hidden border border-[#E6E0D6] shadow-xs hover:shadow-card-hover transition-shadow flex flex-col"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden bg-[#F3EFE8]">
-                      <img
-                        src={store.image}
-                        alt={store.alt}
-                        className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="p-5 flex flex-col flex-1">
-                      <div className="flex items-center gap-2.5 mb-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-[#FAF8F4] border border-[#E6E0D6] text-[#B45309] flex items-center justify-center shrink-0">
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <h3 className="text-base font-bold text-[#1A1D24] truncate">{store.name}</h3>
-                          <p className="text-xs text-[#7A8190] truncate">{store.subtitle}</p>
-                        </div>
-                      </div>
-                      <p className="text-sm text-[#525866] leading-relaxed mb-4 flex-1 break-keep">
-                        {store.desc}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5 mb-4">
-                        {store.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[11px] font-medium text-[#525866] bg-[#F3EFE8] px-2.5 py-1 rounded-full"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <a
-                        href={store.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#0F1629] text-[#1A1D24] hover:text-[#F8F6F1] border border-[#E6E0D6] hover:border-[#0F1629] font-semibold text-sm transition-colors mt-auto"
-                      >
-                        <Store className="w-4 h-4" />
-                        <span>스토어 바로가기</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </a>
-                    </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              {PARTNER_STORES.map((store) => (
+                <article
+                  key={store.name}
+                  className="bg-white rounded-md overflow-hidden border border-[#E6E2D9] flex flex-col"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-[#F4F1EA]">
+                    <img
+                      src={store.image}
+                      alt={store.alt}
+                      className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"
+                    />
                   </div>
-                )
-              })}
+                  <div className="p-6 flex flex-col flex-1">
+                    <div className="mb-3">
+                      <h3 className="font-editorial text-[1.15rem] font-semibold text-[#161614] truncate">
+                        {store.name}
+                      </h3>
+                      <p className="text-xs text-[#8C877E] truncate mt-0.5">{store.subtitle}</p>
+                    </div>
+                    <p className="text-[14px] text-[#57534E] leading-[1.7] mb-5 flex-1">
+                      {store.desc}
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {store.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[11px] font-medium text-[#57534E] bg-[#FAF9F6] border border-[#E6E2D9] px-2.5 py-0.5 rounded-sm"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <a
+                      href={store.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-md bg-[#FAF9F6] hover:bg-[#161614] text-[#161614] hover:text-white border border-[#E6E2D9] hover:border-[#161614] font-medium text-sm transition-colors mt-auto"
+                    >
+                      <span>스토어 바로가기</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════
-          5. CLOSING BANNER (Deep Ink Navy)
+          5. CLOSING BANNER (Quiet Editorial Stone)
          ════════════════════════════════════════════ */}
-      <section className="py-14 sm:py-16 bg-[#0F1629] text-[#F8F6F1]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FDE68A] text-xs font-semibold">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>한국 교회를 섬기는 무료 사역 플랫폼</span>
-          </div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight leading-snug break-keep">
+      <section className="py-16 sm:py-20 bg-[#F4F1EA] border-t border-[#E6E2D9]">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-5">
+          <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+            FREE FOR EVERY CHURCH
+          </p>
+          <h2 className="font-editorial text-[1.6rem] sm:text-[2.1rem] font-medium tracking-[-0.02em] leading-snug text-[#161614]">
             당신의 따뜻한 관심이
             <br />
             모든 사역 도구를 계속 무료로 지켜냅니다
           </h2>
-          <p className="text-sm sm:text-[15px] text-[#CBD5E1] max-w-lg mx-auto leading-relaxed break-keep">
+          <p className="text-[15px] text-[#57534E] max-w-lg mx-auto leading-relaxed">
             설교 준비 · 공지문 작성 · PPT 제작 · 행사 관리 · 매일 큐티까지 언제든 편안하게 이용해 주세요.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link
               href="/dashboard"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-sm transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white font-medium text-sm transition-colors"
             >
               <span>대시보드로 가기</span>
               <ArrowRight className="w-4 h-4" />
@@ -383,16 +352,16 @@ export default function SupportPage() {
             <button
               type="button"
               onClick={() => copyAccount(setCopiedCta)}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-[#F8F6F1] font-semibold text-sm border border-white/15 transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-md bg-white hover:bg-[#FAF9F6] text-[#161614] font-medium text-sm border border-[#E6E2D9] transition-colors"
             >
               {copiedCta ? (
                 <>
-                  <Check className="w-4 h-4 text-[#4ADE80]" />
+                  <Check className="w-4 h-4 text-[#2F483B]" />
                   <span>계좌번호 복사 완료</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-[#FDE68A]" />
+                  <Copy className="w-4 h-4 text-[#57534E]" />
                   <span>후원 계좌번호 복사</span>
                 </>
               )}

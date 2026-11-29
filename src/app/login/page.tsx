@@ -11,9 +11,6 @@ import {
   Eye,
   EyeOff,
   ArrowLeft,
-  BookOpen,
-  Sparkles,
-  ShieldCheck,
   Info,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -22,13 +19,13 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] bg-[#FAF8F4]">
+        <div className="flex items-center justify-center min-h-[calc(100vh-4.5rem)] bg-[#FAF9F6]">
           <div className="flex flex-col items-center gap-3">
-            <div className="relative w-10 h-10">
-              <div className="absolute inset-0 rounded-full border-2 border-[#E6E0D6]" />
-              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#D97706] animate-spin" />
+            <div className="relative w-8 h-8">
+              <div className="absolute inset-0 rounded-full border-2 border-[#E6E2D9]" />
+              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#161614] animate-spin" />
             </div>
-            <p className="text-sm text-[#7A8190] font-medium">잠시만 기다려 주세요...</p>
+            <p className="text-sm text-[#57534E]">잠시만 기다려 주세요...</p>
           </div>
         </div>
       }
@@ -189,116 +186,108 @@ function LoginForm() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#FAF8F4] text-[#1A1D24] flex flex-col justify-center px-4 py-10 sm:py-16">
-      <div className="w-full max-w-4xl mx-auto">
-        {/* Top back link */}
+    <div id="main-content" className="min-h-[calc(100vh-4.5rem)] bg-[#FAF9F6] text-[#161614] flex flex-col justify-center px-5 py-10 sm:py-16 break-keep">
+      <div className="w-full max-w-5xl mx-auto">
         <div className="mb-5">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#525866] hover:text-[#1A1D24] transition-colors min-h-[44px] px-1"
+            className="inline-flex items-center gap-2 text-[14px] font-medium text-[#57534E] hover:text-[#161614] transition-colors min-h-[44px]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>홈으로 돌아가기</span>
           </Link>
         </div>
 
-        {/* Main Split Editorial Card */}
-        <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6E0D6] shadow-elevated overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Pastoral Study Panel (Desktop) */}
-          <aside className="hidden lg:flex lg:col-span-5 bg-[#0F1629] text-[#F8F6F1] p-10 flex-col justify-between relative overflow-hidden">
-            <div
-              className="absolute -top-24 -right-24 w-72 h-72 rounded-full pointer-events-none opacity-20"
-              style={{ background: 'radial-gradient(circle, #D97706 0%, transparent 70%)' }}
-            />
-            <div className="relative z-10 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#FDE68A]">
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Bunker 목양 서재</span>
-              </div>
+        <div className="bg-white rounded-md border border-[#E6E2D9] shadow-[0_6px_24px_rgba(22,22,20,0.04)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Quiet Editorial Study Column */}
+          <aside className="hidden lg:flex lg:col-span-5 bg-[#F4F1EA] border-r border-[#E6E2D9] p-10 flex-col justify-between">
+            <div className="space-y-6">
+              <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+                BUNKER PASTORAL STUDY
+              </p>
 
               <div className="space-y-3">
-                <h2 className="font-serif text-2xl font-semibold leading-snug tracking-tight text-[#F8F6F1] break-keep">
-                  말씀을 연구하고 영혼을 돌보는 시간에 온전히 집중하세요
+                <h2 className="font-editorial text-[1.55rem] font-medium leading-[1.38] tracking-[-0.02em] text-[#161614]">
+                  말씀을 연구하고
+                  <br />
+                  영혼을 돌보는 시간에
+                  <br />
+                  온전히 머무르세요
                 </h2>
-                <p className="text-sm text-[#CBD5E1] leading-relaxed break-keep">
+                <p className="text-[14.5px] text-[#57534E] leading-relaxed">
                   설교 준비부터 교회학교 공지문, 찬양 콘티, 매일 큐티까지 하나의 계정으로 이어집니다.
                 </p>
               </div>
 
-              <ul className="space-y-3.5 pt-2 text-sm text-[#E2E8F0]">
-                <li className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#34D399] shrink-0 mt-0.5" />
-                  <span className="break-keep">모든 사역 도구 100% 영구 무료 제공</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Sparkles className="w-4 h-4 text-[#F5B942] shrink-0 mt-0.5" />
-                  <span className="break-keep">설교 연구 · 6종 가공 · 노션 세컨드 브레인 연동</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <BookOpen className="w-4 h-4 text-[#93C5FD] shrink-0 mt-0.5" />
-                  <span className="break-keep">클라우드 자동 저장으로 언제 어디서나 이어쓰기</span>
-                </li>
+              <div className="overflow-hidden rounded-md border border-[#E6E2D9] bg-white">
+                <img
+                  src="/images/editorial/hero-study.jpg"
+                  alt="목회자의 원목 책상 위 펼쳐진 성경과 노트"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              </div>
+
+              <ul className="divide-y divide-[#E6E2D9] border-y border-[#E6E2D9] text-[13.5px] text-[#57534E]">
+                <li className="py-2.5">모든 사역 도구 100% 영구 무료 제공</li>
+                <li className="py-2.5">설교 연구 · 6종 가공 · 세컨드 브레인 연동</li>
+                <li className="py-2.5">개인 서재 암호화 보관으로 언제든 이어쓰기</li>
               </ul>
             </div>
 
-            <blockquote className="relative z-10 pt-8 mt-8 border-t border-white/10 space-y-1.5">
-              <p className="font-serif text-sm text-[#F8F6F1]/90 leading-relaxed break-keep">
+            <blockquote className="pt-8 mt-8 border-t border-[#E6E2D9] space-y-1.5">
+              <p className="font-editorial text-[14.5px] text-[#161614] leading-relaxed">
                 &ldquo;여호와는 나의 목자시니 내게 부족함이 없으리로다&rdquo;
               </p>
-              <footer className="text-xs text-[#94A3B8]">시편 23편 1절</footer>
+              <footer className="text-[12px] text-[#8C877E]">시편 23편 1절</footer>
             </blockquote>
           </aside>
 
           {/* Right Auth Form Panel */}
           <div className="lg:col-span-7 p-6 sm:p-10 md:p-12">
             <div className="max-w-md mx-auto">
-              {/* Mobile Brand Emblem + Heading */}
               <div className="mb-7 space-y-2">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#D97706] mb-1">
-                  <span className="w-2 h-2 rounded-full bg-[#D97706]" />
-                  <span>BUNKER 목양 계정</span>
-                </div>
-                <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#1A1D24] break-keep">
+                <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+                  BUNKER ACCOUNT
+                </p>
+                <h1 className="font-editorial text-[1.65rem] sm:text-[1.9rem] font-medium tracking-[-0.02em] text-[#161614]">
                   {mode === 'login'
                     ? '다시 오신 것을 환영합니다'
                     : mode === 'signup'
                       ? '사역의 서재를 시작해 보세요'
                       : '비밀번호 재설정'}
                 </h1>
-                <p className="text-sm sm:text-[15px] text-[#525866] leading-relaxed break-keep">
+                <p className="text-[14.5px] text-[#57534E] leading-relaxed">
                   {mode === 'login' && '이메일 또는 간편 로그인으로 나의 사역 공간에 접속하세요.'}
                   {mode === 'signup' && '무료 계정을 만들고 모든 사역 도구를 자유롭게 이용해 보세요.'}
                   {mode === 'reset' && '가입하신 이메일을 입력하시면 재설정 링크를 보내드립니다.'}
                 </p>
               </div>
 
-              {/* Redirect Context Banner */}
               {redirectContext && mode !== 'reset' && (
                 <div
                   role="status"
-                  className="mb-6 flex items-start gap-2.5 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] px-4 py-3 text-sm text-[#92400E]"
+                  className="mb-6 flex items-start gap-2.5 rounded-md bg-[#FAF9F6] border border-[#E6E2D9] px-4 py-3 text-[13.5px] text-[#161614]"
                 >
-                  <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#D97706]" />
-                  <span className="font-medium break-keep">{redirectContext}</span>
+                  <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#2F483B]" />
+                  <span className="font-medium">{redirectContext}</span>
                 </div>
               )}
 
-              {/* Mode Switcher Tabs (Login / Signup) */}
               {mode !== 'reset' && (
                 <div
                   role="tablist"
                   aria-label="인증 방식 선택"
-                  className="grid grid-cols-2 p-1 rounded-xl bg-[#F3EFE8] border border-[#E6E0D6] mb-6"
+                  className="flex items-center gap-6 border-b border-[#E6E2D9] mb-6"
                 >
                   <button
                     type="button"
                     role="tab"
                     aria-selected={mode === 'login'}
                     onClick={() => switchMode('login')}
-                    className={`min-h-[44px] rounded-lg text-sm font-semibold transition-all break-keep ${
+                    className={`min-h-[44px] py-2.5 text-[14.5px] border-b-2 -mb-px transition-colors ${
                       mode === 'login'
-                        ? 'bg-[#FFFFFF] text-[#1A1D24] shadow-xs'
-                        : 'text-[#525866] hover:text-[#1A1D24]'
+                        ? 'border-[#161614] text-[#161614] font-semibold'
+                        : 'border-transparent text-[#57534E] hover:text-[#161614]'
                     }`}
                   >
                     로그인
@@ -308,10 +297,10 @@ function LoginForm() {
                     role="tab"
                     aria-selected={mode === 'signup'}
                     onClick={() => switchMode('signup')}
-                    className={`min-h-[44px] rounded-lg text-sm font-semibold transition-all break-keep ${
+                    className={`min-h-[44px] py-2.5 text-[14.5px] border-b-2 -mb-px transition-colors ${
                       mode === 'signup'
-                        ? 'bg-[#FFFFFF] text-[#1A1D24] shadow-xs'
-                        : 'text-[#525866] hover:text-[#1A1D24]'
+                        ? 'border-[#161614] text-[#161614] font-semibold'
+                        : 'border-transparent text-[#57534E] hover:text-[#161614]'
                     }`}
                   >
                     회원가입
@@ -320,13 +309,12 @@ function LoginForm() {
               )}
 
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                {/* Email Field */}
                 <div className="space-y-1.5">
-                  <label htmlFor="login-email" className="block text-sm font-semibold text-[#1A1D24]">
+                  <label htmlFor="login-email" className="block text-[13.5px] font-medium text-[#161614]">
                     이메일 주소
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8190] pointer-events-none" />
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C877E] pointer-events-none" />
                     <input
                       id="login-email"
                       type="email"
@@ -339,39 +327,38 @@ function LoginForm() {
                       }}
                       aria-invalid={!!fieldErrors.email}
                       aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
-                      className={`w-full min-h-[48px] pl-10 pr-4 py-3 rounded-xl border text-[15px] text-[#1A1D24] placeholder:text-[#7A8190]/80 outline-none transition-all bg-[#FFFFFF] ${
+                      className={`w-full min-h-[48px] pl-10 pr-4 py-3 rounded-md border text-[15px] text-[#161614] placeholder:text-[#8C877E] outline-none transition-colors bg-white ${
                         fieldErrors.email
-                          ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                          : 'border-[#E6E0D6] hover:border-[#CFC6B8] focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/15'
+                          ? 'border-[#DC2626] focus:border-[#DC2626]'
+                          : 'border-[#E6E2D9] hover:border-[#CFC9BD] focus:border-[#161614]'
                       }`}
                     />
                   </div>
                   {fieldErrors.email && (
-                    <p id="login-email-error" role="alert" className="text-xs font-medium text-red-600 pl-1">
+                    <p id="login-email-error" role="alert" className="text-xs font-medium text-[#991B1B] pl-0.5">
                       {fieldErrors.email}
                     </p>
                   )}
                 </div>
 
-                {/* Password Field */}
                 {mode !== 'reset' && (
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <label htmlFor="login-password" className="block text-sm font-semibold text-[#1A1D24]">
+                      <label htmlFor="login-password" className="block text-[13.5px] font-medium text-[#161614]">
                         비밀번호
                       </label>
                       {mode === 'login' && (
                         <button
                           type="button"
                           onClick={() => switchMode('reset')}
-                          className="text-xs font-medium text-[#525866] hover:text-[#D97706] hover:underline transition-colors py-1"
+                          className="text-xs font-medium text-[#57534E] hover:text-[#161614] underline underline-offset-4 transition-colors py-1"
                         >
                           비밀번호를 잊으셨나요?
                         </button>
                       )}
                     </div>
                     <div className="relative">
-                      <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A8190] pointer-events-none" />
+                      <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C877E] pointer-events-none" />
                       <input
                         id="login-password"
                         type={showPassword ? 'text' : 'password'}
@@ -384,36 +371,35 @@ function LoginForm() {
                         }}
                         aria-invalid={!!fieldErrors.password}
                         aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
-                        className={`w-full min-h-[48px] pl-10 pr-12 py-3 rounded-xl border text-[15px] text-[#1A1D24] placeholder:text-[#7A8190]/80 outline-none transition-all bg-[#FFFFFF] ${
+                        className={`w-full min-h-[48px] pl-10 pr-12 py-3 rounded-md border text-[15px] text-[#161614] placeholder:text-[#8C877E] outline-none transition-colors bg-white ${
                           fieldErrors.password
-                            ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                            : 'border-[#E6E0D6] hover:border-[#CFC6B8] focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/15'
+                            ? 'border-[#DC2626] focus:border-[#DC2626]'
+                            : 'border-[#E6E2D9] hover:border-[#CFC9BD] focus:border-[#161614]'
                         }`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         aria-label={showPassword ? '비밀번호 숨기기' : '비밀번호 보기'}
-                        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-[#7A8190] hover:text-[#1A1D24] hover:bg-[#F3EFE8] transition-colors"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-md text-[#8C877E] hover:text-[#161614] hover:bg-[#FAF9F6] transition-colors"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
                     {fieldErrors.password && (
-                      <p id="login-password-error" role="alert" className="text-xs font-medium text-red-600 pl-1">
+                      <p id="login-password-error" role="alert" className="text-xs font-medium text-[#991B1B] pl-0.5">
                         {fieldErrors.password}
                       </p>
                     )}
                   </div>
                 )}
 
-                {/* Form Error / Success Alerts */}
                 {error && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 text-sm text-red-700 bg-red-50 border border-red-200 px-4 py-3 rounded-xl break-keep"
+                    className="flex items-start gap-2.5 text-sm text-[#991B1B] bg-[#FEF2F2] border border-[#FECACA] px-4 py-3 rounded-md"
                   >
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#DC2626]" />
                     <span>{error}</span>
                   </div>
                 )}
@@ -421,9 +407,9 @@ function LoginForm() {
                 {resetSent && mode === 'login' && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 text-sm text-[#15803D] bg-[#F0FDF4] border border-[#BBF7D0] px-4 py-3 rounded-xl break-keep"
+                    className="flex items-start gap-2.5 text-sm text-[#1E3A2A] bg-[#F2F7F4] border border-[#C6DFD1] px-4 py-3 rounded-md"
                   >
-                    <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#16A34A]" />
+                    <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#2F483B]" />
                     <span>회원가입 확인 이메일이 발송되었습니다. 메일함을 확인해주세요.</span>
                   </div>
                 )}
@@ -431,9 +417,9 @@ function LoginForm() {
                 {resetSent && mode === 'reset' && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 text-sm text-[#15803D] bg-[#F0FDF4] border border-[#BBF7D0] px-4 py-3 rounded-xl break-keep"
+                    className="flex items-start gap-2.5 text-sm text-[#1E3A2A] bg-[#F2F7F4] border border-[#C6DFD1] px-4 py-3 rounded-md"
                   >
-                    <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#16A34A]" />
+                    <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#2F483B]" />
                     <span>비밀번호 재설정 링크가 이메일로 발송되었습니다. 메일함을 확인해주세요.</span>
                   </div>
                 )}
@@ -441,7 +427,7 @@ function LoginForm() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full min-h-[48px] py-3.5 px-5 rounded-xl bg-[#D97706] hover:bg-[#B45309] active:scale-[0.99] text-white font-bold text-[15px] shadow-xs transition-all disabled:opacity-50 disabled:cursor-not-allowed break-keep"
+                  className="w-full min-h-[48px] py-3.5 px-5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white font-medium text-[15px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <span className="flex items-center justify-center gap-2">
@@ -458,15 +444,14 @@ function LoginForm() {
                 </button>
               </form>
 
-              {/* OAuth Social Login */}
               {mode !== 'reset' && (
                 <>
                   <div className="relative my-6">
                     <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-[#E6E0D6]" />
+                      <div className="w-full border-t border-[#E6E2D9]" />
                     </div>
-                    <div className="relative flex justify-center text-xs font-medium">
-                      <span className="px-3 bg-[#FFFFFF] text-[#7A8190]">또는 간편 로그인</span>
+                    <div className="relative flex justify-center text-xs">
+                      <span className="px-3 bg-white text-[#8C877E]">또는 간편 로그인</span>
                     </div>
                   </div>
 
@@ -475,7 +460,7 @@ function LoginForm() {
                       type="button"
                       onClick={handleKakao}
                       disabled={loading}
-                      className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] font-bold text-[15px] flex items-center justify-center gap-2.5 transition-all disabled:opacity-50"
+                      className="w-full min-h-[48px] py-3 px-4 rounded-md bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] font-semibold text-[14.5px] flex items-center justify-center gap-2.5 transition-colors disabled:opacity-50"
                     >
                       <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#191919" aria-hidden="true">
                         <path d="M12 3C6.48 3 2 6.58 2 11c0 2.84 1.87 5.33 4.68 6.74-.16.58-.58 2.1-.67 2.43-.1.4.15.4.31.29.13-.09 2.04-1.39 2.86-1.95.9.13 1.84.2 2.82.2 5.52 0 10-3.58 10-8s-4.48-8-10-8z" />
@@ -487,7 +472,7 @@ function LoginForm() {
                       type="button"
                       onClick={handleGoogle}
                       disabled={loading}
-                      className="w-full min-h-[48px] py-3 px-4 rounded-xl bg-[#FFFFFF] hover:bg-[#F3EFE8]/70 text-[#1A1D24] font-semibold text-[15px] flex items-center justify-center gap-2.5 border border-[#E6E0D6] transition-all disabled:opacity-50"
+                      className="w-full min-h-[48px] py-3 px-4 rounded-md bg-white hover:bg-[#FAF9F6] text-[#161614] font-medium text-[14.5px] flex items-center justify-center gap-2.5 border border-[#E6E2D9] transition-colors disabled:opacity-50"
                     >
                       <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -513,13 +498,12 @@ function LoginForm() {
                 </>
               )}
 
-              {/* Bottom Mode Toggle / Reset Back Link */}
               {mode === 'reset' && (
                 <div className="text-center mt-6">
                   <button
                     type="button"
                     onClick={() => switchMode('login')}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3B5BDB] hover:underline min-h-[44px] px-3"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#161614] underline underline-offset-4 min-h-[44px] px-3"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>로그인으로 돌아가기</span>
@@ -527,7 +511,7 @@ function LoginForm() {
                 </div>
               )}
 
-              <p className="mt-6 text-center text-xs text-[#7A8190] leading-relaxed break-keep">
+              <p className="mt-6 text-center text-xs text-[#8C877E] leading-relaxed">
                 Bunker 목양은 한국 교회 목회자와 교사를 위해 모든 기능을 무료로 제공합니다.
               </p>
             </div>

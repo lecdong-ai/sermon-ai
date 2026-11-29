@@ -4,22 +4,13 @@ import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import {
   Download,
-  Sparkles,
-  CheckCircle2,
   ArrowUpRight,
   Share2,
   Check,
-  Layers,
-  Database,
   ArrowRight,
   Clock,
   Search,
   X,
-  Store,
-  BookOpen,
-  Users,
-  Music,
-  ShieldCheck,
 } from 'lucide-react'
 
 const OFFICIAL_MSB_NOTION_URL =
@@ -46,25 +37,24 @@ export interface NotionTemplateItem {
   isFlagship?: boolean
 }
 
-// 앞으로 새 템플릿을 제작할 때 이 배열에 객체만 추가하면 카드와 상세 정보가 자동으로 생성됩니다.
 const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
   {
     id: 'ministry-second-brain',
     title: '사역자 세컨드 브레인 (Ministry Second Brain)',
     subtitle: 'PARA 시스템과 AI 사역 도구가 1:1로 결합된 올인원 마스터 워크스페이스',
     description:
-      '설교 준비부터 부서 출석 통계, 주간 공지문 발송, 찬양 콘티까지 — 노션에 마우스 복사 한 번으로 서식 그대로 붙여넣는 전용 AI 웹 도구와 노션 템플릿이 결합된 한국 교회 목회자·교사 전용 시스템입니다.',
+      '설교 준비부터 부서 출석 통계, 주간 공지문 발송, 찬양 콘티까지 — 노션에 마우스 복사 한 번으로 서식 그대로 붙여넣는 전용 웹 도구와 노션 템플릿이 결합된 한국 교회 목회자·교사 전용 시스템입니다.',
     category: '통합 시스템',
     status: 'published',
     badge: 'BUNKER 플래그십 마스터',
-    icon: '⚡',
+    icon: '',
     features: [
       '노션 서식 100% 보존 리치 클립보드',
-      'AI 사역 기획실 & 설교 원고 연동',
+      '사역 기획실 & 설교 원고 연동',
       '교회학교 4대 부서 맞춤 공지문 작성기',
       '모바일 행사 접수 & 실시간 출석 체크',
     ],
-    tags: ['PARA 시스템', 'AI 사역 도구', '설교 아카이브', '부서 공지문', '100% 무료'],
+    tags: ['PARA 시스템', '사역 도구', '설교 아카이브', '부서 공지문', '100% 무료'],
     downloadUrl: OFFICIAL_MSB_NOTION_URL,
     webAppUrl: '/notion',
     webAppLabel: '전용 웹사이트 바로가기',
@@ -83,7 +73,7 @@ const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
     category: '설교·묵상',
     status: 'coming_soon',
     badge: '차기 제작 템플릿',
-    icon: '📖',
+    icon: '',
     features: [
       '성경 66권 권별·장별 데이터베이스',
       '강해 모델(목회적·교리적·본문 중심) 아웃라인 서식',
@@ -91,7 +81,7 @@ const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
     ],
     tags: ['강해 설교', '성경 66권', '설교 아웃라인', '본문 주석', '원고 보관함'],
     webAppUrl: '/',
-    webAppLabel: 'AI 설교 연구실 연동',
+    webAppLabel: '설교 연구실 연동',
   },
   {
     id: 'church-school-care-hub',
@@ -102,7 +92,7 @@ const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
     category: '교회학교',
     status: 'coming_soon',
     badge: '차기 제작 템플릿',
-    icon: '🎒',
+    icon: '',
     features: [
       '주간 출석률 & 장기 결석자 자동 알림 뷰',
       '학생별 1:1 심방 케어 및 기도 응답 일지',
@@ -121,14 +111,14 @@ const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
     category: '행정·미디어',
     status: 'coming_soon',
     badge: '차기 제작 템플릿',
-    icon: '🎵',
+    icon: '',
     features: [
       '찬양 곡별 Key(조), 박자, 주제별 태그 검색',
       '주간 콘티 시트 에디터 & 송폼 가이드',
       '유튜브 음원 및 악보 클라우드 링크 보관함',
     ],
     tags: ['찬양 콘티', '예배 기획', '송폼 아카이브', '찬양팀 공유'],
-    webAppUrl: '/school/conti',
+    webAppUrl: '/conti',
     webAppLabel: '찬양 콘티 에디터 연동',
   },
 ]
@@ -142,19 +132,6 @@ const CATEGORY_FILTERS: TemplateCategoryFilter[] = [
   '교회학교',
   '행정·미디어',
 ]
-
-function getCategoryIcon(category: NotionTemplateItem['category']) {
-  switch (category) {
-    case '통합 시스템':
-      return Layers
-    case '설교·묵상':
-      return BookOpen
-    case '교회학교':
-      return Users
-    case '행정·미디어':
-      return Music
-  }
-}
 
 export default function QtTemplatesLoungePage() {
   const [templates] = useState<NotionTemplateItem[]>(BUNKER_NOTION_TEMPLATES)
@@ -190,25 +167,24 @@ export default function QtTemplatesLoungePage() {
   }, [templates, selectedCategory, searchQuery])
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#1A1D24] font-sans">
+    <div id="main-content" className="min-h-screen bg-[#FAF9F6] text-[#161614] break-keep">
       {/* ════════════════════════════════════════════
-          1. WARM EDITORIAL CATALOG HEADER (Harmonized with /shop)
+          1. EDITORIAL ARCHIVE HEADER
          ════════════════════════════════════════════ */}
-      <section className="pt-10 pb-9 sm:pt-14 sm:pb-12 border-b border-[#E6E0D6]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="pt-12 pb-10 sm:pt-16 sm:pb-12 border-b border-[#E6E2D9]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] text-[#15803D] text-xs font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A]" />
-                <span>BUNKER 공식 노션 스튜디오 · 100% 영구 무료</span>
-              </div>
+              <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+                NOTION TEMPLATES · 100% 영구 무료
+              </p>
 
-              <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#1A1D24] leading-tight break-keep">
+              <h1 className="font-editorial text-[1.9rem] sm:text-[2.45rem] font-medium tracking-[-0.025em] text-[#161614] leading-[1.28]">
                 사역의 질서를 세우는
                 <br className="hidden sm:inline" /> 공식 노션 템플릿 아카이브
               </h1>
 
-              <p className="text-sm sm:text-base text-[#525866] leading-relaxed break-keep">
+              <p className="text-[15px] text-[#57534E] leading-[1.75]">
                 Bunker 목양 연구소에서 직접 기획하고 현장에서 검증한 노션 템플릿입니다.
                 별도의 회원가입이나 비용 없이 누구나 노션에 복제해 바로 사용하실 수 있습니다.
               </p>
@@ -217,24 +193,23 @@ export default function QtTemplatesLoungePage() {
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <Link
                 href="/shop"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#F3EFE8] text-[#1A1D24] border border-[#E6E0D6] text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] text-sm font-medium transition-colors"
               >
-                <Store className="w-4 h-4 text-[#D97706]" />
-                <span>사역 스토어 보기</span>
+                사역 스토어 보기
               </Link>
               <button
                 type="button"
                 onClick={handleShare}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#F3EFE8] text-[#1A1D24] border border-[#E6E0D6] text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] text-sm font-medium transition-colors"
               >
                 {isCopiedLink ? (
                   <>
-                    <Check className="w-4 h-4 text-[#16A34A]" />
+                    <Check className="w-4 h-4 text-[#2F483B]" />
                     <span>링크 복사됨</span>
                   </>
                 ) : (
                   <>
-                    <Share2 className="w-4 h-4 text-[#525866]" />
+                    <Share2 className="w-4 h-4 text-[#57534E]" />
                     <span>아카이브 공유</span>
                   </>
                 )}
@@ -245,66 +220,53 @@ export default function QtTemplatesLoungePage() {
       </section>
 
       {/* ════════════════════════════════════════════
-          2. FLAGSHIP MASTER SPOTLIGHT (Deep Ink Navy Accent Card)
+          2. FLAGSHIP MASTER SPOTLIGHT (Warm Editorial Stone)
          ════════════════════════════════════════════ */}
-      <section className="py-8 sm:py-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <section className="bg-white py-10 sm:py-12 border-b border-[#E6E2D9]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#B45309]">
+              <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
                 OFFICIAL FLAGSHIP 01
               </p>
-              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#1A1D24] mt-0.5 break-keep">
+              <h2 className="font-editorial text-xl sm:text-2xl font-medium text-[#161614] mt-0.5">
                 대표 템플릿 · 사역자 세컨드 브레인
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0] text-xs font-semibold">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
-              <span>즉시 복제 가능</span>
-            </span>
+            <span className="text-xs font-medium text-[#2F483B]">즉시 복제 가능 · 비로그인 이용</span>
           </div>
 
-          <div className="relative overflow-hidden rounded-3xl bg-[#0F1629] text-[#F8F6F1] p-6 sm:p-8 md:p-10 border border-[#1E293B] shadow-elevated">
-            <div
-              className="absolute -top-24 -right-24 w-80 h-80 rounded-full pointer-events-none opacity-20"
-              style={{ background: 'radial-gradient(circle, #D97706 0%, transparent 70%)' }}
-            />
-
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              {/* Left Details */}
+          <div className="rounded-md bg-[#F4F1EA] p-6 sm:p-9 border border-[#E6E2D9]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FDE68A] text-xs font-semibold">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{flagship.badge}</span>
-                </span>
-
-                <div className="space-y-2.5">
-                  <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#F8F6F1] leading-snug break-keep">
+                <p className="text-xs font-medium text-[#57534E]">{flagship.badge}</p>
+                <div className="space-y-2">
+                  <h3 className="font-editorial text-[1.45rem] sm:text-[1.8rem] font-medium text-[#161614] leading-snug">
                     {flagship.title}
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-[#CBD5E1] leading-relaxed break-keep">
+                  <p className="text-[14.5px] text-[#57534E] leading-[1.75]">
                     {flagship.description}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-[13.5px] text-[#161614]">
                   {flagship.features.map((feat) => (
-                    <div
+                    <li
                       key={feat}
-                      className="flex items-center gap-2 bg-white/[0.06] border border-white/10 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-[#E2E8F0]"
+                      className="bg-white border border-[#E6E2D9] px-3.5 py-2.5 rounded-md font-medium"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0" />
-                      <span className="font-medium break-keep">{feat}</span>
-                    </div>
+                      {feat}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              {/* Right Dual Actions Panel */}
-              <div className="lg:col-span-5 bg-[#151D33] border border-white/10 rounded-2xl p-5 sm:p-6 space-y-4">
+              <div className="lg:col-span-5 bg-white border border-[#E6E2D9] rounded-md p-6 space-y-4 shadow-[0_4px_16px_rgba(22,22,20,0.03)]">
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold text-[#FDE68A]">비로그인 · 즉시 시작</p>
-                  <p className="text-sm text-[#E2E8F0] leading-relaxed break-keep">
+                  <p className="text-[11.5px] font-medium tracking-[0.1em] uppercase text-[#8C877E]">
+                    FREE DUPLICATION
+                  </p>
+                  <p className="text-sm text-[#57534E] leading-relaxed">
                     별도의 회원가입 없이 노션에 복제하고, 전용 웹 스튜디오와 함께 사역을 정리해 보세요.
                   </p>
                 </div>
@@ -314,7 +276,7 @@ export default function QtTemplatesLoungePage() {
                     href={flagship.downloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-sm shadow-xs transition-colors"
+                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white font-medium text-sm transition-colors"
                   >
                     <Download className="w-4 h-4 shrink-0" />
                     <span>노션 템플릿 무료 복제</span>
@@ -324,16 +286,15 @@ export default function QtTemplatesLoungePage() {
                   {flagship.webAppUrl && (
                     <Link
                       href={flagship.webAppUrl}
-                      className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-[#F8F6F1] font-semibold text-sm border border-white/15 transition-colors"
+                      className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#FAF9F6] hover:bg-[#F4F1EA] text-[#161614] font-medium text-sm border border-[#E6E2D9] transition-colors"
                     >
-                      <Sparkles className="w-4 h-4 text-[#FDE68A] shrink-0" />
                       <span>{flagship.webAppLabel || '전용 웹사이트 바로가기'}</span>
                       <ArrowRight className="w-4 h-4 shrink-0" />
                     </Link>
                   )}
                 </div>
 
-                <p className="text-xs text-[#94A3B8] text-center break-keep">
+                <p className="text-xs text-[#8C877E] text-center">
                   한국 교회를 섬기는 100% 영구 무료 배포 프로젝트입니다.
                 </p>
               </div>
@@ -345,28 +306,25 @@ export default function QtTemplatesLoungePage() {
       {/* ════════════════════════════════════════════
           3. FILTERABLE NOTION TEMPLATES CATALOG
          ════════════════════════════════════════════ */}
-      <section className="py-8 sm:py-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          {/* Header */}
-          <div className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#3B5BDB] flex items-center gap-1.5">
-              <Database className="w-3.5 h-3.5" />
-              <span>TEMPLATES LINEUP</span>
+      <section className="py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
+          <div className="space-y-1.5">
+            <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+              TEMPLATES LINEUP
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A1D24] break-keep">
+            <h2 className="font-editorial text-[1.6rem] sm:text-[2rem] font-medium text-[#161614]">
               노션 사역 템플릿 전체 라인업
             </h2>
-            <p className="text-sm text-[#525866] break-keep">
+            <p className="text-sm text-[#57534E]">
               현장 사역에 꼭 필요한 템플릿을 카테고리별로 살펴보고 연동 웹 도구도 함께 체험해 보세요.
             </p>
           </div>
 
-          {/* Category Filter Pills + Search */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E6E2D9] pb-4">
             <div
               role="tablist"
               aria-label="템플릿 카테고리 필터"
-              className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1"
+              className="flex items-center gap-6 overflow-x-auto pb-1 -mb-1"
             >
               {CATEGORY_FILTERS.map((cat) => {
                 const isActive = selectedCategory === cat
@@ -377,10 +335,10 @@ export default function QtTemplatesLoungePage() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap shrink-0 transition-colors border ${
+                    className={`min-h-[44px] py-2 text-[14px] whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                       isActive
-                        ? 'bg-[#1A1D24] text-[#FAF8F4] border-[#1A1D24]'
-                        : 'bg-[#FFFFFF] text-[#525866] border-[#E6E0D6] hover:border-[#1A1D24]/40 hover:text-[#1A1D24]'
+                        ? 'border-[#161614] text-[#161614] font-semibold'
+                        : 'border-transparent text-[#57534E] hover:text-[#161614]'
                     }`}
                   >
                     {cat}
@@ -390,21 +348,21 @@ export default function QtTemplatesLoungePage() {
             </div>
 
             <div className="relative w-full md:w-72 shrink-0">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7A8190] pointer-events-none" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8C877E] pointer-events-none" />
               <input
                 type="text"
                 placeholder="템플릿 제목 또는 태그 검색..."
                 aria-label="노션 템플릿 검색"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full min-h-[44px] pl-10 pr-10 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6E0D6] text-sm text-[#1A1D24] placeholder:text-[#7A8190] focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/15 transition-all"
+                className="w-full min-h-[44px] pl-10 pr-10 py-2 rounded-md bg-white border border-[#E6E2D9] text-sm text-[#161614] placeholder:text-[#8C877E] focus:outline-none focus:border-[#161614] transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="검색어 지우기"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-[#7A8190] hover:text-[#1A1D24] hover:bg-[#F3EFE8]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-md text-[#8C877E] hover:text-[#161614] hover:bg-[#F4F1EA]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -412,94 +370,69 @@ export default function QtTemplatesLoungePage() {
             </div>
           </div>
 
-          {/* Empty Filter State */}
           {filteredTemplates.length === 0 ? (
-            <div className="bg-[#FFFFFF] rounded-2xl border border-[#E6E0D6] p-12 text-center space-y-3">
-              <p className="text-base font-semibold text-[#1A1D24]">일치하는 템플릿이 없습니다.</p>
-              <p className="text-sm text-[#525866]">다른 검색어나 카테고리로 다시 찾아보세요.</p>
+            <div className="bg-white rounded-md border border-[#E6E2D9] p-12 text-center space-y-3">
+              <p className="font-editorial text-lg font-medium text-[#161614]">일치하는 템플릿이 없습니다.</p>
+              <p className="text-sm text-[#57534E]">다른 검색어나 카테고리로 다시 찾아보세요.</p>
               <button
                 type="button"
                 onClick={() => {
                   setSelectedCategory('전체')
                   setSearchQuery('')
                 }}
-                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-xl bg-[#1A1D24] text-white text-sm font-semibold"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-md bg-[#161614] text-white text-sm font-medium"
               >
                 전체 템플릿 보기
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
               {filteredTemplates.map((tpl) => {
                 const isAvailable = tpl.status === 'published'
-                const CategoryIcon = getCategoryIcon(tpl.category)
 
                 return (
                   <article
                     key={tpl.id}
-                    className={`bg-[#FFFFFF] rounded-2xl p-6 sm:p-7 border transition-all flex flex-col justify-between ${
-                      tpl.isFlagship
-                        ? 'border-[#D97706]/50 shadow-card'
-                        : 'border-[#E6E0D6] shadow-xs hover:shadow-card-hover'
+                    className={`bg-white rounded-md p-6 sm:p-8 border flex flex-col justify-between ${
+                      tpl.isFlagship ? 'border-[#161614]' : 'border-[#E6E2D9]'
                     }`}
                   >
                     <div>
-                      {/* Top Meta Row */}
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <div className="flex items-center gap-2">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F3EFE8] text-[#525866] text-xs font-semibold">
-                            <CategoryIcon className="w-3.5 h-3.5 text-[#B45309]" />
-                            <span>{tpl.category}</span>
-                          </span>
-                        </div>
-
+                      <div className="flex items-center justify-between gap-2 mb-4 text-xs">
+                        <span className="font-medium text-[#57534E]">{tpl.category}</span>
                         {isAvailable ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0] text-xs font-semibold">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
-                            <span>즉시 복제 가능</span>
-                          </span>
+                          <span className="font-medium text-[#2F483B]">즉시 복제 가능</span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF8F4] text-[#7A8190] border border-[#E6E0D6] text-xs font-semibold">
+                          <span className="inline-flex items-center gap-1 text-[#8C877E]">
                             <Clock className="w-3.5 h-3.5" />
                             <span>출시 예정</span>
                           </span>
                         )}
                       </div>
 
-                      {/* Title & Subtitle */}
-                      <h3 className="font-serif text-xl font-semibold text-[#1A1D24] leading-snug mb-1.5 break-keep">
+                      <h3 className="font-editorial text-[1.25rem] font-semibold text-[#161614] leading-snug mb-1.5">
                         {tpl.title}
                       </h3>
-                      <p className="text-xs sm:text-sm font-medium text-[#B45309] mb-3 break-keep">
+                      <p className="text-xs sm:text-sm font-medium text-[#57534E] mb-3">
                         {tpl.subtitle}
                       </p>
-                      <p className="text-sm text-[#525866] leading-relaxed mb-4 break-keep">
+                      <p className="text-[14px] text-[#57534E] leading-[1.75] mb-5">
                         {tpl.description}
                       </p>
 
-                      {/* Features */}
-                      <div className="bg-[#FAF8F4] p-4 rounded-xl border border-[#E6E0D6] space-y-2 mb-4">
+                      <ul className="divide-y divide-[#E6E2D9] border-y border-[#E6E2D9] mb-5 text-[13.5px] text-[#161614]">
                         {tpl.features.map((feat) => (
-                          <div
-                            key={feat}
-                            className="flex items-start gap-2 text-xs sm:text-sm text-[#1A1D24]"
-                          >
-                            <CheckCircle2
-                              className={`w-4 h-4 shrink-0 mt-0.5 ${
-                                isAvailable ? 'text-[#16A34A]' : 'text-[#7A8190]'
-                              }`}
-                            />
-                            <span className="break-keep">{feat}</span>
-                          </div>
+                          <li key={feat} className="py-2.5">
+                            {feat}
+                          </li>
                         ))}
-                      </div>
+                      </ul>
 
-                      {/* Tags */}
-                      <div className="flex flex-wrap gap-1.5 mb-5">
+                      <div className="flex flex-wrap gap-1.5 mb-6">
                         {tpl.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="text-[11px] font-medium text-[#525866] bg-[#F3EFE8] px-2.5 py-1 rounded-md"
+                            className="text-[11px] font-medium text-[#57534E] bg-[#FAF9F6] border border-[#E6E2D9] px-2.5 py-0.5 rounded-sm"
                           >
                             #{tag}
                           </span>
@@ -507,15 +440,14 @@ export default function QtTemplatesLoungePage() {
                       </div>
                     </div>
 
-                    {/* Dual Actions */}
-                    <div className="pt-4 border-t border-[#F3EFE8] flex flex-col sm:flex-row gap-2.5">
+                    <div className="pt-4 border-t border-[#E6E2D9] flex flex-col sm:flex-row gap-2.5">
                       {isAvailable && tpl.downloadUrl ? (
                         <>
                           <a
                             href={tpl.downloadUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-sm transition-colors"
+                            className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white font-medium text-sm transition-colors"
                           >
                             <Download className="w-4 h-4 shrink-0" />
                             <span>노션 복제</span>
@@ -524,23 +456,22 @@ export default function QtTemplatesLoungePage() {
                           {tpl.webAppUrl && (
                             <Link
                               href={tpl.webAppUrl}
-                              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#F3EFE8] text-[#1A1D24] border border-[#E6E0D6] font-semibold text-sm transition-colors"
+                              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-[#FAF9F6] hover:bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] font-medium text-sm transition-colors"
                             >
-                              <Sparkles className="w-4 h-4 text-[#3B5BDB] shrink-0" />
                               <span>웹 도구 바로가기</span>
                             </Link>
                           )}
                         </>
                       ) : (
                         <>
-                          <div className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FAF8F4] text-[#7A8190] border border-[#E6E0D6] text-xs sm:text-sm font-medium">
+                          <div className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-[#FAF9F6] text-[#8C877E] border border-[#E6E2D9] text-xs sm:text-sm font-medium">
                             <Clock className="w-4 h-4 shrink-0" />
                             <span>템플릿 제작 중</span>
                           </div>
                           {tpl.webAppUrl && (
                             <Link
                               href={tpl.webAppUrl}
-                              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#EEF2FF] hover:bg-[#E0E7FF] text-[#3B5BDB] border border-[#C7D2FE] font-semibold text-sm transition-colors"
+                              className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-white hover:bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] font-medium text-sm transition-colors"
                             >
                               <span>연동 웹 도구 체험</span>
                               <ArrowRight className="w-4 h-4 shrink-0" />
@@ -555,19 +486,18 @@ export default function QtTemplatesLoungePage() {
             </div>
           )}
 
-          {/* Roadmap / Feedback Quiet Note */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E6E0D6] shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="p-6 sm:p-8 rounded-md bg-white border border-[#E6E2D9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h3 className="text-base sm:text-lg font-bold text-[#1A1D24] break-keep">
+              <h3 className="font-editorial text-lg font-medium text-[#161614]">
                 현장에 꼭 필요한 사역 템플릿이 있으신가요?
               </h3>
-              <p className="text-sm text-[#525866] break-keep">
+              <p className="text-sm text-[#57534E]">
                 목회자와 교사분들의 제안을 바탕으로 실무에 바로 쓰는 노션 템플릿을 꾸준히 추가하고 있습니다.
               </p>
             </div>
             <Link
               href="/notion"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#3B5BDB] hover:bg-[#364FC7] text-white font-semibold text-sm transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white font-medium text-sm transition-colors shrink-0"
             >
               <span>세컨드 브레인 체험</span>
               <ArrowRight className="w-4 h-4" />

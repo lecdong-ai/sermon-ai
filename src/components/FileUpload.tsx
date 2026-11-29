@@ -174,7 +174,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
             onDragLeave={() => setIsDragging(false)}
             onDrop={onDrop}
             onClick={() => inputRef.current?.click()}
-            className={`relative rounded-2xl p-8 sm:p-11 text-center cursor-pointer transition-all duration-300 overflow-hidden focus:outline-none focus-visible:ring-2 ${
+            className={`relative rounded-md p-8 sm:p-10 text-center cursor-pointer transition-all duration-200 overflow-hidden focus:outline-none focus-visible:ring-2 ${
               theme === 'dark'
                 ? isDragging
                   ? 'border-2 border-[#F5B942] bg-[#F5B942]/10 scale-[1.01] focus-visible:ring-[#F5B942]'
@@ -182,65 +182,65 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
                     ? 'border border-rose-400/40 bg-rose-500/[0.06] focus-visible:ring-rose-400'
                     : 'border-2 border-dashed border-white/15 bg-[#0F1629]/80 hover:bg-[#151D33] hover:border-[#F5B942]/50 focus-visible:ring-[#F5B942]'
                 : isDragging
-                  ? 'border-2 border-[#3B5BDB] bg-[#EEF2FF]/80 scale-[1.01] focus-visible:ring-[#3B5BDB]'
+                  ? 'border-2 border-[#2F483B] bg-[#F4F1EA] focus-visible:ring-[#2F483B]'
                   : phase === 'error'
-                    ? 'border-2 border-rose-300 bg-rose-50/50 focus-visible:ring-rose-400'
-                    : 'border-2 border-dashed border-[#D6CEC2] bg-[#FAF8F4]/70 hover:border-[#3B5BDB] hover:bg-white hover:shadow-md focus-visible:ring-[#3B5BDB]'
+                    ? 'border border-rose-300 bg-rose-50/60 focus-visible:ring-rose-400'
+                    : 'border border-dashed border-[#CFC9BD] bg-[#FAF9F6] hover:border-[#161614] hover:bg-white focus-visible:ring-[#2F483B]'
             }`}
           >
             <div className="relative space-y-4">
               <div
-                className={`w-14 h-14 rounded-2xl mx-auto flex items-center justify-center transition-all duration-300 ${
+                className={`w-12 h-12 rounded-full mx-auto flex items-center justify-center transition-colors duration-200 ${
                   isDragging
                     ? theme === 'dark'
-                      ? 'bg-[#F5B942]/20 scale-105'
-                      : 'bg-[#3B5BDB] scale-105 shadow-md'
+                      ? 'bg-[#F5B942]/20'
+                      : 'bg-[#2F483B]'
                     : theme === 'dark'
                       ? 'bg-[#F5B942]/15 border border-[#F5B942]/25'
-                      : 'bg-[#EEF2FF] border border-[#DCE4FF]'
+                      : 'bg-white border border-[#E6E2D9]'
                 }`}
               >
                 <Upload
-                  className={`w-6 h-6 transition-colors ${
+                  className={`w-5 h-5 transition-colors ${
                     isDragging
                       ? theme === 'dark'
                         ? 'text-[#F5B942]'
                         : 'text-white'
                       : theme === 'dark'
                         ? 'text-[#F5B942]'
-                        : 'text-[#3B5BDB]'
+                        : 'text-[#161614]'
                   }`}
                 />
               </div>
 
               <div className="space-y-1.5">
                 <p
-                  className={`font-bold text-base sm:text-lg transition-colors ${
+                  className={`font-editorial font-semibold text-base sm:text-lg transition-colors ${
                     isDragging
                       ? theme === 'dark'
                         ? 'text-[#F5B942]'
-                        : 'text-[#3B5BDB]'
+                        : 'text-[#2F483B]'
                       : theme === 'dark'
                         ? 'text-[#F8F6F1]'
-                        : 'text-[#1A1D24]'
+                        : 'text-[#161614]'
                   }`}
                 >
-                  {isDragging ? '여기에 원고 파일을 놓아주세요' : '설교 원고를 드래그하거나 눌러서 선택하세요'}
+                  {isDragging ? '여기에 원고 파일을 놓아주세요' : '설교 원고를 끌어다 놓거나 선택하세요'}
                 </p>
-                <p className={`text-sm ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#525866]'}`}>
+                <p className={`text-sm ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#57534E]'}`}>
                   PDF · DOCX · TXT 지원 (최대 100MB)
                 </p>
-                <p className={`text-xs ${theme === 'dark' ? 'text-[#9CA7BC]/80' : 'text-[#6B7280]'}`}>
-                  한글(.hwp) 원고는 PDF로 저장한 뒤 올려주시면 가장 정확하게 인식됩니다
+                <p className={`text-xs ${theme === 'dark' ? 'text-[#9CA7BC]/80' : 'text-[#8C877E]'}`}>
+                  한글(.hwp) 원고는 PDF로 저장한 뒤 올려주시면 정확하게 인식됩니다
                 </p>
               </div>
 
               <div className="pt-1">
                 <span
-                  className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-bold transition-colors ${
+                  className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-md text-sm font-medium transition-colors ${
                     theme === 'dark'
                       ? 'bg-[#F5B942] text-[#0B1020]'
-                      : 'bg-[#1A1D24] text-white'
+                      : 'bg-[#161614] hover:bg-[#2C2C28] text-white'
                   }`}
                 >
                   <Upload className="w-4 h-4" />
@@ -316,44 +316,44 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
         </div>
       ) : phase === 'uploading' || phase === 'parsing' ? (
         <div
-          className={`rounded-2xl p-8 text-center ${
+          className={`rounded-md p-8 text-center ${
             theme === 'dark'
               ? 'bg-[#0F1629] border border-white/10'
-              : 'border border-[#E6E0D6] bg-white'
+              : 'border border-[#E6E2D9] bg-[#FAF9F6]'
           }`}
         >
           <div
-            className={`w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center ${
-              theme === 'dark' ? 'bg-[#F5B942]/15' : 'bg-[#EEF2FF]'
+            className={`w-12 h-12 rounded-full mx-auto mb-4 flex items-center justify-center ${
+              theme === 'dark' ? 'bg-[#F5B942]/15' : 'bg-white border border-[#E6E2D9]'
             }`}
           >
             {phase === 'parsing' ? (
               <Sparkles
-                className={`w-6 h-6 ${theme === 'dark' ? 'text-[#F5B942]' : 'text-[#3B5BDB]'} animate-pulse`}
+                className={`w-5 h-5 ${theme === 'dark' ? 'text-[#F5B942]' : 'text-[#2F483B]'} animate-pulse`}
               />
             ) : (
               <Loader2
-                className={`w-6 h-6 ${theme === 'dark' ? 'text-[#F5B942]' : 'text-[#3B5BDB]'} animate-spin`}
+                className={`w-5 h-5 ${theme === 'dark' ? 'text-[#F5B942]' : 'text-[#2F483B]'} animate-spin`}
               />
             )}
           </div>
-          <p className={`font-bold text-base mb-1 ${theme === 'dark' ? 'text-[#F8F6F1]' : 'text-[#1A1D24]'}`}>
+          <p className={`font-semibold text-base mb-1 ${theme === 'dark' ? 'text-[#F8F6F1]' : 'text-[#161614]'}`}>
             {fileName}
           </p>
-          <p className={`text-sm mb-4 ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#525866]'}`}>
+          <p className={`text-sm mb-4 ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#57534E]'}`}>
             {phase === 'uploading'
               ? '설교 원고를 읽고 6종 목회 자료를 준비하고 있습니다...'
-              : 'AI가 설교 본문과 맥락을 정리하고 있습니다'}
+              : '설교 본문과 맥락을 정리하고 있습니다'}
           </p>
-          <div className={`h-2 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-white/10' : 'bg-[#F3EFE8]'}`}>
+          <div className={`h-1.5 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-white/10' : 'bg-[#E6E2D9]'}`}>
             <div
               className={`h-full rounded-full transition-all duration-500 ease-out ${
-                theme === 'dark' ? 'bg-[#F5B942]' : 'bg-[#3B5BDB]'
+                theme === 'dark' ? 'bg-[#F5B942]' : 'bg-[#2F483B]'
               }`}
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className={`text-xs mt-2 font-medium ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#6B7280]'}`}>
+          <p className={`text-xs mt-2 font-medium ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#8C877E]'}`}>
             {progress}%
           </p>
         </div>
@@ -433,10 +433,10 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
                 router.push(`/dashboard/sermons/uploaded/${sermonId}`)
               }
             }}
-            className={`w-full min-h-[48px] py-3.5 rounded-xl font-bold text-base transition-all flex items-center justify-center gap-2 ${
+            className={`w-full min-h-[48px] py-3.5 rounded-md font-medium text-base transition-colors flex items-center justify-center gap-2 ${
               theme === 'dark'
-                ? 'bg-[#F5B942] hover:bg-[#F7C65E] text-[#0B1020] shadow-lg shadow-[#F5B942]/15'
-                : 'bg-[#3B5BDB] hover:bg-[#364FC7] text-white shadow-sm'
+                ? 'bg-[#F5B942] hover:bg-[#F7C65E] text-[#0B1020]'
+                : 'bg-[#161614] hover:bg-[#2C2C28] text-white'
             }`}
           >
             <span>완성된 6종 자료 보러가기</span>
