@@ -35,9 +35,6 @@ interface SermonDetail {
     } | null
     sermonScript?: string | null
     shortsScript?: string | null
-    pptData?: {
-      slides?: Array<{ title: string; content: string }>
-    } | null
     hymn_title?: string
     hymn_number?: string
     sermon_title?: string
@@ -51,7 +48,6 @@ const SECTIONS = [
   { key: 'cardNews', label: '카드뉴스', has: (r: any) => r?.cardNews },
   { key: 'sermonScript', label: '설교 대본', has: (r: any) => r?.sermonScript },
   { key: 'shortsScript', label: '쇼츠 대본', has: (r: any) => r?.shortsScript },
-  { key: 'pptData', label: 'PPT 개요', has: (r: any) => r?.pptData },
 ]
 
 export default function UploadedSermonDetailPage({ params }: { params: { id: string } }) {
@@ -259,22 +255,6 @@ export default function UploadedSermonDetailPage({ params }: { params: { id: str
             {currentSection === 'shortsScript' && result.shortsScript && (
               <div className="text-[14.5px] leading-[1.85] text-[#161614] whitespace-pre-wrap">
                 {result.shortsScript}
-              </div>
-            )}
-
-            {currentSection === 'pptData' && result.pptData && (
-              <div className="space-y-4">
-                {result.pptData.slides && result.pptData.slides.map((slide, i) => (
-                  <div key={i} className="bg-[#FAF9F6] rounded-md p-5 border border-[#E6E2D9]">
-                    <div className="flex items-center gap-2.5 mb-2">
-                      <span className="text-[11px] bg-white text-[#57534E] border border-[#E6E2D9] px-2 py-0.5 rounded font-medium tabular-nums">
-                        Slide {i + 1}
-                      </span>
-                      <h4 className="font-editorial text-[15px] font-semibold text-[#161614]">{slide.title}</h4>
-                    </div>
-                    <p className="text-[14px] text-[#57534E] leading-[1.75] whitespace-pre-wrap">{slide.content}</p>
-                  </div>
-                ))}
               </div>
             )}
           </div>

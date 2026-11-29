@@ -2,7 +2,6 @@
 
 import { Suspense, useEffect, useState, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import Link from 'next/link'
 import {
   AlertCircle,
   RefreshCw,
@@ -10,7 +9,6 @@ import {
   LayoutGrid,
   List,
   Upload,
-  Presentation,
   ChevronLeft,
   Share2,
 } from 'lucide-react'
@@ -31,7 +29,7 @@ const WorkspaceSidebar = dynamic(() => import('@/components/school/workspace/Wor
 
 const TABS = [
   { id: 'summary', label: '설교 요약' },
-  { id: 'groupDiscussion', label: '나눔 자료' },
+  { id: 'groupDiscussion', label: '분반 나눔지' },
   { id: 'cardNews', label: '카드뉴스' },
   { id: 'sermonScript', label: '설교대본' },
   { id: 'shortsScript', label: '쇼츠대본' },
@@ -60,11 +58,14 @@ function WorkspacePage() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const sermonId = searchParams?.get('id')
+  const initialTab = searchParams?.get('tab')
 
   const [sermon, setSermon] = useState<SermonRecord | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState('summary')
+  const [activeTab, setActiveTab] = useState(
+    initialTab && TABS.some((t) => t.id === initialTab) ? initialTab : 'summary'
+  )
   const [viewMode, setViewMode] = useState<ViewMode>('tabs')
   const [toast, setToast] = useState({ visible: false, message: '', type: 'success' as 'success' | 'error' })
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -256,13 +257,6 @@ function WorkspacePage() {
               <RefreshCw className="w-4 h-4" />
               <span>다시 불러오기</span>
             </button>
-            <Link
-              href="/school/ppt-studio"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-md border border-[#E6E2D9] bg-[#F4F1EA] text-[#161614] px-4 py-2 text-[13.5px] font-medium hover:bg-[#E6E2D9]/60 transition-colors"
-            >
-              <Presentation className="w-4 h-4" />
-              <span>PPT 스튜디오</span>
-            </Link>
           </div>
         </div>
       </div>
@@ -374,15 +368,6 @@ function WorkspacePage() {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <Link
-                      href={`/school/ppt-studio${sermonId ? `?id=${sermonId}` : ''}`}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-md border border-[#E6E2D9] bg-[#F4F1EA] hover:bg-[#E6E2D9]/60 text-[#161614] text-[13px] font-medium transition-colors"
-                    >
-                      <Presentation className="w-4 h-4 text-[#2F483B]" />
-                      <span className="hidden sm:inline">PPT 만들기</span>
-                      <span className="sm:hidden">PPT</span>
-                    </Link>
-
                     <button
                       type="button"
                       onClick={handleShare}

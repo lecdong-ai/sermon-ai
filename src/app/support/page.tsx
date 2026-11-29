@@ -98,7 +98,7 @@ export default function SupportPage() {
               {
                 badge: '01',
                 title: '영구 무료 원칙',
-                desc: '설교 연구, 공지문 작성, PPT 제작, 행사 관리, 매일 큐티까지 유료 결제 벽 없이 누구나 사용합니다.',
+                desc: '설교 연구, 공지문 작성, 행사 관리, 매일 큐티까지 유료 결제 벽 없이 누구나 사용합니다.',
               },
               {
                 badge: '02',
@@ -339,7 +339,7 @@ export default function SupportPage() {
             모든 사역 도구를 계속 무료로 지켜냅니다
           </h2>
           <p className="text-[15px] text-[#57534E] max-w-lg mx-auto leading-relaxed">
-            설교 준비 · 공지문 작성 · PPT 제작 · 행사 관리 · 매일 큐티까지 언제든 편안하게 이용해 주세요.
+            설교 준비 · 공지문 작성 · 행사 관리 · 매일 큐티까지 언제든 편안하게 이용해 주세요.
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Link

@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useCallback, useEffect, useRef, useLayoutEffect, Fragment } from 'react'
 import { useRouter } from 'next/navigation'
-import { Anchor, ArrowRight, BookMarked, BookOpen, Check, ChevronDown, ChevronRight, Cross, FileText, Globe, Heart, History, Lightbulb, Loader2, PenLine, Plus, Sparkles, Tags, Volume2, Waypoints, X } from 'lucide-react'
+import { Anchor, ArrowRight, BookMarked, BookOpen, Check, ChevronDown, ChevronRight, Cross, ExternalLink, FileText, Globe, Heart, History, Lightbulb, Loader2, PenLine, Plus, Sparkles, Tags, Volume2, Waypoints, X } from 'lucide-react'
 import { ProjectDetail, BiblePassage } from '@/lib/school/project/types'
 import { getStorageItem, setStorageItem, removeStorageItem } from '@/lib/school/storage'
 import { syncToSupabase } from '@/lib/school/project/projectSync'
@@ -3547,7 +3547,7 @@ function ResearchSummaryForPrep({ studyData, onSendToPrep, projectTitle, passage
                       {!selectMode && (
                         isSaved ? (
                           <button
-                            onClick={(e) => { e.stopPropagation(); router.push('/school/advanced/graph') }}
+                            onClick={(e) => { e.stopPropagation(); router.push('/advanced/graph') }}
                             className="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-bold bg-emerald-500/20 text-[#2F483B] border border-emerald-500/30 hover:bg-emerald-500/30 transition-all"
                             title="별자리에서 보기"
                           >

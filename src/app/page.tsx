@@ -32,9 +32,9 @@ interface DirectoryItem {
 const DIRECTORY_ITEMS: DirectoryItem[] = [
   {
     index: '01',
-    title: '설교 연구와 여섯 가지 양육 자료',
+    title: '설교 연구와 다섯 가지 양육 자료',
     description:
-      '작성하신 설교 원고 한 편을 올리면 성도용 요약, 소그룹 나눔 질문, 카드뉴스, 영상 대본, 예배 슬라이드 초안을 함께 정리해 드립니다.',
+      '작성하신 설교 원고 한 편을 올리면 성도용 요약, 소그룹 나눔 질문, 카드뉴스, 영상 대본을 함께 정리해 드립니다.',
     accessLabel: '무료 가입 · 평생 무료',
     href: '/workspace',
     ctaLabel: '워크스페이스 열기',
@@ -43,14 +43,12 @@ const DIRECTORY_ITEMS: DirectoryItem[] = [
   },
   {
     index: '02',
-    title: '예배 찬양 콘티와 16:9 슬라이드',
+    title: '예배 찬양 콘티와 곡 라이브러리',
     description:
-      '주일과 수요예배 찬양 셋리스트, 조옮김(Key), 송폼 메모를 팀원과 나누고 성경 구절과 가사 슬라이드를 빠르게 제작합니다.',
+      '주일과 수요예배 찬양 셋리스트와 곡별 메모를 팀원과 나누고, 악보·가사·코드를 담은 곡 보관함과 예배 일정까지 한곳에서 정리합니다.',
     accessLabel: '무료 가입 · 평생 무료',
     href: '/conti',
     ctaLabel: '콘티 작업실 열기',
-    secondaryHref: '/school/ppt-studio',
-    secondaryLabel: 'PPT 스튜디오',
   },
   {
     index: '03',
@@ -108,7 +106,7 @@ const FAQ_ITEMS = [
   {
     question: '설교 원고를 대신 써 주는 서비스인가요?',
     answer:
-      '아닙니다. 설교는 목회자가 말씀 앞에서 기도하며 묵상한 고유의 열매입니다. Bunker 목양은 목회자가 직접 쓰신 설교 원고의 흐름을 그대로 존중하여, 소그룹 나눔 질문·성도용 요약문·카드뉴스·예배 PPT 등 사역에 필요한 2차 자료로 정돈해 드리는 연구 보조 도구입니다.',
+      '아닙니다. 설교는 목회자가 말씀 앞에서 기도하며 묵상한 고유의 열매입니다. Bunker 목양은 목회자가 직접 쓰신 설교 원고의 흐름을 그대로 존중하여, 소그룹 나눔 질문·성도용 요약문·카드뉴스 등 사역에 필요한 2차 자료로 정돈해 드리는 연구 보조 도구입니다.',
   },
   {
     question: '정말 모든 기능을 비용 없이 사용할 수 있나요?',
@@ -362,11 +360,11 @@ export default function HomePage() {
                 <h3 className="font-editorial text-[1.5rem] font-medium leading-[1.38] text-[#161614]">
                   원고 한 편으로 정리되는
                   <br />
-                  여섯 가지 양육 자료
+                  다섯 가지 양육 자료
                 </h3>
                 <p className="text-[15px] text-[#57534E] leading-[1.75]">
                   준비하신 설교 원고(PDF · DOCX · TXT)를 올리면 성도용 요약, 소그룹 나눔 질문,
-                  카드뉴스 문구와 영상 대본까지 문맥을 살려 정리합니다.
+                  카드뉴스 문구와 영상·쇼츠 대본까지 문맥을 살려 정리합니다.
                 </p>
                 <ul className="divide-y divide-[#E6E2D9] border-y border-[#E6E2D9] text-[14px] text-[#161614]">
                   <li className="py-3">박영선 · 로이드존스 · 존 파이퍼 강해 모델 연구 지원</li>
@@ -393,7 +391,7 @@ export default function HomePage() {
               <div className="lg:col-span-7 bg-white border border-[#E6E2D9] rounded-md p-7 sm:p-10 shadow-[0_6px_24px_rgba(22,22,20,0.04)] space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E6E2D9] text-[12.5px] text-[#8C877E]">
                   <span className="font-medium text-[#161614]">로마서 8장 28절 · 설교 연구 메모</span>
-                  <span>6종 가공 예시</span>
+                  <span>5종 가공 예시</span>
                 </div>
 
                 <div className="space-y-6">
@@ -638,15 +636,15 @@ export default function HomePage() {
                 <h3 className="font-editorial text-[1.5rem] font-medium leading-[1.38] text-[#161614]">
                   예배 찬양 선곡부터
                   <br />
-                  방송실 슬라이드까지 한 번에
+                  팀 공유까지 한 번에
                 </h3>
                 <p className="text-[15px] text-[#57534E] leading-[1.75]">
-                  예배 주제에 맞춰 곡별 조옮김(Key)과 송폼 메모를 팀원들과 공유하고,
-                  성경 구절과 가사를 담은 16:9 예배 PPT를 바로 내려받습니다.
+                  예배 주제에 맞춰 곡별 메모를 팀원들과 공유하고,
+                  악보·가사·코드를 담은 곡 라이브러리와 예배 일정까지 한곳에서 정리합니다.
                 </p>
                 <ul className="divide-y divide-[#E6E2D9] border-y border-[#E6E2D9] text-[14px] text-[#161614]">
                   <li className="py-3">찬양팀원을 위한 모바일 콘티 공유 링크</li>
-                  <li className="py-3">예배 봉독 성경 구절 및 가사 자동 슬라이드 분할</li>
+                  <li className="py-3">곡별 악보·가사·코드 라이브러리 보관</li>
                   <li className="py-3">절기별 · 주제별 찬양 곡 데이터베이스 보관</li>
                 </ul>
                 <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -657,19 +655,13 @@ export default function HomePage() {
                     <span>콘티 작업실 열기</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
-                  <Link
-                    href="/school/ppt-studio"
-                    className="text-[14px] font-medium text-[#161614] underline underline-offset-4 decoration-[#8C877E] hover:decoration-[#161614]"
-                  >
-                    PPT 스튜디오 보기
-                  </Link>
                 </div>
               </div>
 
               <div className="lg:col-span-7 bg-white border border-[#E6E2D9] rounded-md p-7 sm:p-10 shadow-[0_6px_24px_rgba(22,22,20,0.04)] space-y-4">
                 <div className="flex items-center justify-between pb-4 border-b border-[#E6E2D9] text-[12.5px] text-[#8C877E]">
                   <span className="font-medium text-[#161614]">주일 예배 찬양 순서</span>
-                  <span>16:9 PPT 생성</span>
+                  <span>팀 공유용 콘티</span>
                 </div>
 
                 <div className="divide-y divide-[#E6E2D9]">
@@ -792,7 +784,7 @@ export default function HomePage() {
                   설교 원고 파일 하나만 올려보세요
                 </h2>
                 <p className="text-[15px] text-[#57534E] leading-[1.75]">
-                  준비하신 설교문을 올리시면 성도용 요약, 소그룹 질문, 카드뉴스, 예배 PPT 초안까지 한 흐름으로 정돈해 드립니다.
+                  준비하신 설교문을 올리시면 성도용 요약, 소그룹 질문, 카드뉴스, 영상 대본까지 한 흐름으로 정돈해 드립니다.
                 </p>
               </div>
 
@@ -805,13 +797,13 @@ export default function HomePage() {
                   },
                   {
                     step: '02',
-                    title: '여섯 가지 자료 정리',
-                    desc: '요약문, 소그룹 질문, 카드뉴스, 영상 대본, PPT 초안을 자동 정리합니다.',
+                    title: '다섯 가지 자료 정리',
+                    desc: '요약문, 소그룹 질문, 카드뉴스, 영상 대본, 쇼츠 대본을 자동 정리합니다.',
                   },
                   {
                     step: '03',
-                    title: '노션·PPT 바로 활용',
-                    desc: '서식 그대로 노션에 복사하거나 슬라이드로 바로 내려받습니다.',
+                    title: '노션 바로 활용',
+                    desc: '서식 그대로 노션에 복사해 사역 자료로 바로 씁니다.',
                   },
                 ].map((item) => (
                   <li key={item.step} className="py-4 flex items-baseline gap-4">
@@ -997,7 +989,7 @@ export default function HomePage() {
 
             <div className="divide-y divide-[#E6E2D9]">
               {[
-                { href: '/dashboard', title: '설교 대시보드', desc: '설교 원고 분석 · 6종 가공' },
+                { href: '/dashboard', title: '설교 대시보드', desc: '설교 원고 분석 · 5종 가공' },
                 { href: '/advanced/bible', title: '말씀 연구실', desc: '설교 프로젝트 · 성경 본문 연구' },
                 { href: '/school', title: '교회학교 솔루션', desc: '공지문 · 행사 모바일 체크인' },
                 { href: '/qt', title: '큐티 아카이브', desc: '세대별 매일 묵상 · 나눔 카드' },

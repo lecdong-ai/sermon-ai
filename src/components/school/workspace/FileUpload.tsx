@@ -11,7 +11,7 @@ interface Props {
 
 const VALUE_PROPS = [
   { icon: BookOpen, label: '요약' },
-  { icon: Users, label: '소그룹 나눔' },
+  { icon: Users, label: '분반 나눔지' },
   { icon: Film, label: '설교 대본' },
   { icon: Presentation, label: '쇼츠 대본' },
 ]
@@ -197,7 +197,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
 
           {theme === 'dark' && phase === 'idle' && (
             <div className="mt-6 text-center">
-              <p className="text-[13px] text-white/30 mb-3">업로드하면 AI가 4종 콘텐츠를 자동 생성합니다</p>
+              <p className="text-[13px] text-white/30 mb-3">업로드하면 AI가 5종 콘텐츠를 자동 생성합니다</p>
               <div className="flex items-center justify-center gap-2 flex-wrap">
                 {VALUE_PROPS.map((v, i) => {
                   const Icon = v.icon

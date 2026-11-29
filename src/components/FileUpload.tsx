@@ -15,7 +15,6 @@ import {
   Users,
   Image,
   Film,
-  Presentation,
 } from 'lucide-react'
 
 interface Props {
@@ -28,7 +27,6 @@ const VALUE_PROPS = [
   { icon: Users, label: '소그룹 질문' },
   { icon: Image, label: '카드뉴스' },
   { icon: Film, label: '설교·쇼츠 대본' },
-  { icon: Presentation, label: '16:9 PPT' },
 ]
 
 export default memo(function FileUpload({ onSuccess, dark }: Props) {
@@ -263,7 +261,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
 
           {theme === 'dark' && phase === 'idle' && (
             <div className="mt-5 text-center">
-              <p className="text-xs text-[#9CA7BC] mb-2.5">원고 1편으로 자동 완성되는 6종 목회 자료</p>
+              <p className="text-xs text-[#9CA7BC] mb-2.5">원고 1편으로 자동 완성되는 5종 목회 자료</p>
               <div className="flex items-center justify-center gap-2 flex-wrap">
                 {VALUE_PROPS.map((v, i) => {
                   const Icon = v.icon
@@ -342,7 +340,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
           </p>
           <p className={`text-sm mb-4 ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#57534E]'}`}>
             {phase === 'uploading'
-              ? '설교 원고를 읽고 6종 목회 자료를 준비하고 있습니다...'
+              ? '설교 원고를 읽고 5종 목회 자료를 준비하고 있습니다...'
               : '설교 본문과 맥락을 정리하고 있습니다'}
           </p>
           <div className={`h-1.5 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-white/10' : 'bg-[#E6E2D9]'}`}>
@@ -380,7 +378,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
                     {fileName}
                   </p>
                   <p className={`text-xs ${theme === 'dark' ? 'text-[#9CA7BC]' : 'text-[#525866]'}`}>
-                    {formatSize(fileSize)} · 텍스트 추출 및 6종 가공 완료
+                    {formatSize(fileSize)} · 텍스트 추출 및 5종 가공 완료
                   </p>
                 </div>
               </div>
@@ -439,7 +437,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
                 : 'bg-[#161614] hover:bg-[#2C2C28] text-white'
             }`}
           >
-            <span>완성된 6종 자료 보러가기</span>
+            <span>완성된 5종 자료 보러가기</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

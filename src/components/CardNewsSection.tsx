@@ -204,7 +204,7 @@ export default function CardNewsSection({ data }: Props) {
   const badgeClass = th.badges[label] || th.badges['본문']
   const bodyBg = th.bodyBg[label] || th.bodyBg['본문']
 
-  const notionData = useMemo(() => formatCardNewsForNotion(data.title || '카드뉴스 기획안', data), [data])
+  const notionData = useMemo(() => formatCardNewsForNotion('카드뉴스 기획안', data), [data])
 
   return (
     <SectionCard

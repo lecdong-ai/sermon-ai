@@ -31,7 +31,7 @@ const ACTION_META: Record<keyof LimitsData['actions'], {
   icon: any
   shortLabel: string
 }> = {
-  ai_analysis: { label: 'AI 분석 6종', shortLabel: 'AI 분석', icon: null },
+  ai_analysis: { label: 'AI 분석 5종', shortLabel: 'AI 분석', icon: null },
   manual_sermon: { label: '새 설교 등록', shortLabel: '설교 등록', icon: null },
   project: { label: '말씀 연구실', shortLabel: '연구실', icon: null },
   youtube: { label: '유튜브 연구소', shortLabel: '유튜브', icon: null },

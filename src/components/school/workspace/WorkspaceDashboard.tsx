@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { Upload, AlertCircle, Presentation, ArrowRight } from 'lucide-react'
+import { Upload, AlertCircle, ClipboardCheck, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import WorkspaceStatsCard from './WorkspaceStatsCard'
 import WorkspaceListCard, { type WorkspaceSermon } from './WorkspaceListCard'
@@ -104,27 +104,27 @@ export default function WorkspaceDashboard({ onUpload, refreshKey = 0 }: Props) 
           </button>
         </div>
 
-        {/* PPT Studio Banner (Editorial Stone Paper Card) */}
+        {/* 분반 운영팩 배너 (Editorial Stone Paper Card) */}
         <Link
-          href="/school/ppt-studio"
+          href="/school/class-pack"
           className="block mb-8 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] hover:border-[#161614]/40 p-5 sm:p-6 transition-colors group"
         >
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-4 min-w-0">
               <div className="w-11 h-11 rounded-md bg-white border border-[#E6E2D9] flex items-center justify-center shrink-0 text-[#2F483B]">
-                <Presentation className="w-5 h-5" />
+                <ClipboardCheck className="w-5 h-5" />
               </div>
               <div className="min-w-0">
                 <p className="font-editorial text-[1.05rem] font-semibold text-[#161614] leading-tight">
-                  예배 PPT 스튜디오
+                  분반 운영팩
                 </p>
                 <p className="text-[13px] text-[#57534E] mt-1">
-                  설교 흐름에 맞춘 16:9 슬라이드 구조화와 예배 이미지 제작을 바로 시작합니다.
+                  주일 출석부와 준비 체크리스트, 분반 예배 순서지를 A4로 바로 인쇄합니다.
                 </p>
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#161614] shrink-0">
-              <span className="hidden sm:inline">스튜디오 열기</span>
+              <span className="hidden sm:inline">운영팩 열기</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </span>
           </div>

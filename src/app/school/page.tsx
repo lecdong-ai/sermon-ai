@@ -31,21 +31,21 @@ const DIRECTORY_ITEMS: DirectoryItem[] = [
     index: '01',
     title: '부서별 공지문 작성기',
     description:
-      '유치부·초등부·청소년부·청년부 등 상황과 대상에 맞춰 학부모 카카오톡 공지문, 짧은 문자(SMS/LMS), 가정통신문, 리마인드까지 4가지 문안을 정리합니다.',
+      '유치부·초등부·중고등부 학부모와 교사 등 상황과 대상에 맞춰 학부모 카카오톡 공지문, 짧은 문자(SMS/LMS), 가정통신문, 리마인드까지 4가지 문안을 정리합니다.',
     accessLabel: '비로그인 즉시 이용',
     href: '/school/notice-writer',
     ctaLabel: '공지문 작성하기',
   },
   {
     index: '02',
-    title: '설교 워크스페이스와 PPT 스튜디오',
+    title: '설교 워크스페이스',
     description:
-      '교회학교 설교 원고를 올리면 요약문, 연령별 소그룹 나눔 질문, 카드뉴스, 대본 초안을 정리하고 예배용 16:9 슬라이드를 빠르게 제작합니다.',
+      '교회학교 설교 원고를 올리면 요약문, 부서별 분반 나눔 질문, 카드뉴스, 대본 초안을 정리하고 분반 나눔지를 A4로 바로 인쇄합니다.',
     accessLabel: '무료 가입 · 평생 무료',
     href: '/school/workspace',
     ctaLabel: '워크스페이스 열기',
-    secondaryHref: '/school/ppt-studio',
-    secondaryLabel: 'PPT 스튜디오',
+    secondaryHref: '/school/workspace?tab=groupDiscussion',
+    secondaryLabel: '분반 나눔지 인쇄하기',
   },
   {
     index: '03',
@@ -68,6 +68,15 @@ const DIRECTORY_ITEMS: DirectoryItem[] = [
     ctaLabel: '프로젝트 열기',
     secondaryHref: '/school/projects/new',
     secondaryLabel: '새 프로젝트',
+  },
+  {
+    index: '05',
+    title: '분반 운영팩',
+    description:
+      '주일 출석부 명단은 저장해두고 매주 꺼내 쓰고, 예배 준비 체크리스트와 분반 예배 순서지는 A4 한 장으로 바로 인쇄합니다.',
+    accessLabel: '비로그인 즉시 이용',
+    href: '/school/class-pack',
+    ctaLabel: '운영팩 열기',
   },
 ]
 
@@ -105,7 +114,7 @@ const FAQ_ITEMS = [
   {
     question: '교회학교의 모든 기능은 정말 무료로 사용할 수 있나요?',
     answer:
-      '네. 공지문 작성기, 설교 워크스페이스, PPT 스튜디오, 행사 신청 및 QR 체크인까지 모든 기능을 숨겨진 비용이나 유료 구독 없이 평생 무료로 제공합니다.',
+      '네. 공지문 작성기, 설교 워크스페이스, 행사 신청 및 QR 체크인까지 모든 기능을 숨겨진 비용이나 유료 구독 없이 평생 무료로 제공합니다.',
   },
   {
     question: '공지문 작성기는 로그인 없이도 바로 쓸 수 있나요?',
@@ -160,7 +169,7 @@ export default function SchoolHomePage() {
 
               <p className="text-[15.5px] sm:text-[16.5px] text-[#57534E] leading-[1.78] max-w-lg">
                 매주 반복되는 학부모 공지문, 수련회 모바일 접수와 현장 QR 체크인,
-                예배 슬라이드와 나눔 자료까지. 실무의 짐은 덜어내고 아이들의 이름을
+                분반 나눔지 인쇄까지. 실무의 짐은 덜어내고 아이들의 이름을
                 한 번 더 부르는 일에 집중하세요.
               </p>
 
@@ -189,15 +198,40 @@ export default function SchoolHomePage() {
 
             <div className="lg:col-span-6">
               <figure className="space-y-2.5">
-                <div className="overflow-hidden rounded-md border border-[#E6E2D9] bg-[#F4F1EA]">
-                  <img
-                    src="/images/editorial/school-hero.jpg"
-                    alt="밝은 교실에서 배움의 기쁨을 나누는 다음 세대 사역의 현장"
-                    className="w-full aspect-[4/3] object-cover"
-                  />
+                <div className="rounded-md border border-[#E6E2D9] bg-[#F4F1EA] p-6 sm:p-8">
+                  <div className="space-y-4">
+                    <div className="bg-white border border-[#E6E2D9] rounded-md p-5 shadow-[0_6px_24px_rgba(22,22,20,0.05)]">
+                      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6E2D9] text-[12px] text-[#8C877E]">
+                        <span className="font-medium text-[#161614]">주일 공지 초안</span>
+                        <span>카카오톡 발송용</span>
+                      </div>
+                      <p className="pt-3 text-[13.5px] leading-[1.8] text-[#57534E]">
+                        사랑하는 학부모님께, 이번 주 주일 오전 11시
+                        교회학교 절기 예배가 준비되어 있습니다.
+                        귀한 자녀의 걸음이 은혜의 자리로 향하도록
+                        기도와 격려로 동행해 주세요.
+                      </p>
+                    </div>
+                    <div className="bg-white border border-[#E6E2D9] rounded-md p-5 shadow-[0_6px_24px_rgba(22,22,20,0.05)]">
+                      <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E6E2D9] text-[12px] text-[#8C877E]">
+                        <span className="font-medium text-[#161614]">여름성경학교 접수증</span>
+                        <span>QR CHECK-IN</span>
+                      </div>
+                      <div className="pt-3 flex items-center gap-4">
+                        <div className="p-2.5 bg-[#FAF9F6] border border-[#E6E2D9] rounded-md shrink-0">
+                          <QrCode className="w-14 h-14 text-[#161614]" strokeWidth={1.5} aria-hidden="true" />
+                        </div>
+                        <div className="space-y-1.5 text-[13px] min-w-0">
+                          <p className="font-medium text-[#161614]">김하은 · 초등부 3학년</p>
+                          <p className="text-[#57534E]">보호자 김은혜 집사</p>
+                          <p className="text-[#2F483B] font-medium">체크인 준비 완료</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <figcaption className="flex items-center justify-between text-[12px] text-[#8C877E]">
-                  <span>말씀과 돌봄이 이어지는 다음 세대 사역의 자리</span>
+                  <span>공지문과 접수증이 정리되는 교회학교 준비 책상</span>
                   <span>01 / NEXT GENERATION</span>
                 </figcaption>
               </figure>
@@ -217,7 +251,7 @@ export default function SchoolHomePage() {
                 SCHOOL DIRECTORY
               </p>
               <h2 className="font-editorial text-[1.75rem] sm:text-[2.25rem] font-medium tracking-[-0.02em] leading-[1.3] text-[#161614]">
-                한 팀으로 쓰는 네 가지 교회학교 도구
+                한 팀으로 쓰는 다섯 가지 교회학교 도구
               </h2>
             </div>
             <div className="lg:col-span-5">

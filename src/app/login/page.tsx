@@ -229,7 +229,7 @@ function LoginForm() {
 
               <ul className="divide-y divide-[#E6E2D9] border-y border-[#E6E2D9] text-[13.5px] text-[#57534E]">
                 <li className="py-2.5">모든 사역 도구 100% 영구 무료 제공</li>
-                <li className="py-2.5">설교 연구 · 6종 가공 · 세컨드 브레인 연동</li>
+                <li className="py-2.5">설교 연구 · 5종 가공 · 세컨드 브레인 연동</li>
                 <li className="py-2.5">개인 서재 암호화 보관으로 언제든 이어쓰기</li>
               </ul>
             </div>

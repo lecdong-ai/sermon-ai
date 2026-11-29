@@ -30,9 +30,8 @@ export function shouldShowSiteFooter(pathname: string | null): boolean {
   // 자체 푸터 또는 풀스크린 작업 공간에서는 글로벌 푸터 숨김
   const isQt = pathname.startsWith('/qt')
   const isWorkspace = pathname.startsWith('/workspace')
-  const isPptStudio = pathname.startsWith('/ppt-studio')
   const isDiary = pathname.startsWith('/diary')
-  return !(isQt || isWorkspace || isPptStudio || isDiary)
+  return !(isQt || isWorkspace || isDiary)
 }
 
 export default function SiteHeader() {

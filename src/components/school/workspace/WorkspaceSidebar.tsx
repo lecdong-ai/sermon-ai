@@ -11,7 +11,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'summary', label: '설교 요약', description: '설교 핵심 요약' },
-  { id: 'groupDiscussion', label: '나눔 자료', description: '연령별 나눔 질문' },
+  { id: 'groupDiscussion', label: '분반 나눔지', description: '부서별 나눔 질문·A4 인쇄' },
   { id: 'sermonScript', label: '유튜브 설교대본', description: '유튜브 설교 대본' },
   { id: 'shortsScript', label: '유튜브 쇼츠대본', description: '유튜브 쇼츠 스크립트' },
 ]

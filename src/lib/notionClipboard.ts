@@ -5,7 +5,7 @@
  * 노션에 붙여넣을 때 콜아웃(Callout), 토글, 헤딩, 불릿 리스트, 구분선 등으로 자동 변환됩니다.
  */
 
-import type { Summary, GroupDiscussion, CardNews, PPTData } from '@/types'
+import type { Summary, GroupDiscussion, CardNews } from '@/types'
 import type { ContiSet, ContiItem } from '@/types/conti'
 
 export interface NotionBlockData {
@@ -179,15 +179,20 @@ export function formatGroupDiscussionForNotion(sermonTitle: string, passageText:
   ageGroups.forEach((g) => {
     const mat = gd[g.key]
     if (!mat) return
+    const qList = (label: string, items: string[]) =>
+      items && items.length > 0
+        ? `<div style="font-size: 0.95em; font-weight: 600; color: #374151; margin: 8px 0 4px 0;">${label}</div><ol style="margin: 0; padding-left: 20px; line-height: 1.7;">${items.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>`
+        : ''
     html += `
       <div style="background: #ffffff; border: 1px solid #e5e5e5; border-radius: 6px; padding: 14px 16px; margin-bottom: 14px;">
-        <div style="font-size: 1em; font-weight: 700; color: #2eaadc; margin-bottom: 8px;">${g.icon} ${g.label}: "${esc(mat.customTitle || '')}"</div>
-        <p style="font-size: 0.9em; color: #6b7280; margin: 0 0 10px 0;">🎯 적용 초점: ${esc(mat.targetFocus || '')}</p>
-        <div style="font-size: 0.95em; font-weight: 600; color: #374151; margin-bottom: 4px;">질문 리스트:</div>
-        <ol style="margin: 0; padding-left: 20px; line-height: 1.7;">
-          ${mat.iceBreak ? `<li><strong>[아이스브레이크]</strong> ${esc(mat.iceBreak)}</li>` : ''}
-          ${mat.questions.map((q) => `<li>${esc(q)}</li>`).join('')}
-        </ol>
+        <div style="font-size: 1em; font-weight: 700; color: #2eaadc; margin-bottom: 8px;">${g.icon} ${g.label}</div>
+        <p style="font-size: 0.9em; color: #374151; margin: 0 0 6px 0;">🎯 나눔 목표: ${esc(mat.goal || '')}</p>
+        <p style="font-size: 0.9em; color: #374151; margin: 0 0 6px 0;">💡 핵심 메시지: ${esc(mat.coreMessage || '')}</p>
+        ${qList('아이스브레이크', mat.icebreakers)}
+        ${qList('본문 관찰 질문', mat.observationQuestions)}
+        ${qList('해석/이해 질문', mat.interpretationQuestions)}
+        ${qList('삶 적용 질문', mat.applicationQuestions)}
+        ${qList('기도제목', mat.prayerTopics)}
       </div>
     `
   })
@@ -215,12 +220,15 @@ export function formatGroupDiscussionForNotion(sermonTitle: string, passageText:
   const plain = [
     `제목: ${gd.title}`,
     `본문: ${gd.passage} | 주제: ${gd.topic}`,
-    `\n[전체 나눔 방향]\n` + gd.directionPoints.map((p, i) => `${i + 1}. ${p}`).join('\n'),
+    `\n[전체 나눔 방향]\n` + (gd.directionPoints || []).map((p, i) => `${i + 1}. ${p}`).join('\n'),
     `\n[본문 핵심 요약]\n${gd.summary}`,
     ...ageGroups.map((g) => {
       const mat = gd[g.key]
       if (!mat) return ''
-      return `\n[${g.label} - ${mat.customTitle}]\n초점: ${mat.targetFocus}\n` + mat.questions.map((q, i) => `  ${i + 1}) ${q}`).join('\n')
+      const section = (label: string, items?: string[]) =>
+        items && items.length > 0 ? `${label}\n` + items.map((q, i) => `  ${i + 1}) ${q}`).join('\n') : ''
+      return `\n[${g.label}]\n나눔 목표: ${mat.goal || ''}\n핵심 메시지: ${mat.coreMessage || ''}\n` +
+        [section('아이스브레이크', mat.icebreakers), section('본문 관찰 질문', mat.observationQuestions), section('해석/이해 질문', mat.interpretationQuestions), section('삶 적용 질문', mat.applicationQuestions), section('기도제목', mat.prayerTopics)].filter(Boolean).join('\n')
     }),
     `\n[마무리 질문]\n` + (gd.closingQuestions || []).map((q, i) => `${i + 1}. ${q}`).join('\n'),
     `\n[대표기도문]\n${gd.representativePrayer}`,
@@ -247,20 +255,18 @@ export function formatCardNewsForNotion(sermonTitle: string, cardNews: CardNews)
   `
 
   html += `<div style="display: grid; gap: 12px;">`
-  cardNews.slides.forEach((slide) => {
+  cardNews.slides.forEach((slide, idx) => {
     html += `
       <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px 16px; margin-bottom: 10px;">
-        <div style="font-weight: 700; color: #4f46e5; margin-bottom: 4px;">🎴 [카드 ${slide.pageNumber}] ${esc(slide.title)}</div>
+        <div style="font-weight: 700; color: #4f46e5; margin-bottom: 4px;">🎴 [카드 ${idx + 1}] ${esc(slide.title)}</div>
         <p style="margin: 0 0 6px 0; line-height: 1.6; color: #1f2937;">${esc(slide.content)}</p>
-        ${slide.verse ? `<div style="font-size: 0.85em; color: #6b7280; font-style: italic;">📖 본문: ${esc(slide.verse)}</div>` : ''}
-        ${slide.actionItem ? `<div style="font-size: 0.85em; color: #059669; font-weight: 600; margin-top: 4px;">✓ 적용 포인트: ${esc(slide.actionItem)}</div>` : ''}
       </div>
     `
   })
   html += `</div>`
 
   const plain = cardNews.slides
-    .map((s) => `[카드 ${s.pageNumber}] ${s.title}\n내용: ${s.content}${s.verse ? `\n본문: ${s.verse}` : ''}${s.actionItem ? `\n적용: ${s.actionItem}` : ''}`)
+    .map((s, i) => `[카드 ${i + 1}] ${s.title}\n내용: ${s.content}`)
     .join('\n\n')
 
   return {
@@ -302,43 +308,7 @@ export function formatScriptForNotion(sermonTitle: string, scriptText: string, i
 }
 
 /**
- * 5. PPT 슬라이드 데이터 -> 📚 RESOURCES > 예배 & 강의 PPT 템플릿 보관소
- */
-export function formatPptForNotion(sermonTitle: string, pptData: PPTData): NotionBlockData {
-  const slides = pptData.slides || []
-  let html = `
-    <div style="background: #fdf4ff; border: 1px solid #f0abfc; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px;">
-      <strong>🖥️ 예배/강의 PPT 슬라이드 구성안 (총 ${slides.length}장)</strong>
-    </div>
-    <div style="display: grid; gap: 10px;">
-  `
-
-  slides.forEach((slide) => {
-    html += `
-      <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px 16px; margin-bottom: 8px;">
-        <div style="font-weight: 700; color: #9333ea; margin-bottom: 4px;">Slide ${slide.slideNumber}: ${esc(slide.title)}</div>
-        <div style="font-size: 0.92em; color: #4b5563; line-height: 1.6; white-space: pre-wrap;">${esc(slide.content)}</div>
-      </div>
-    `
-  })
-  html += `</div>`
-
-  const plain = slides
-    .map((s) => `[Slide ${s.slideNumber}] ${s.title}\n${s.content}`)
-    .join('\n\n')
-
-  return {
-    title: sermonTitle ? `[예배 PPT 기획안] ${sermonTitle}` : '예배 PPT 슬라이드 기획안',
-    categoryTag: '📚 RESOURCES',
-    targetDatabase: '예배 & 강의 PPT 템플릿 보관소',
-    summary: `총 ${slides.length}슬라이드 구성안`,
-    contentHtml: html,
-    plainText: plain,
-  }
-}
-
-/**
- * 6. 교회학교 / 사역 공지문 -> 🎯 PROJECTS > 부서 공지 & 발송 관리 DB
+ * 5. 교회학교 / 사역 공지문 -> 🎯 PROJECTS > 부서 공지 & 발송 관리 DB
  */
 export function formatNoticeForNotion(params: {
   title: string

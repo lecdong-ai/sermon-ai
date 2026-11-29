@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     template: '%s | Bunker 목양',
   },
   description: '설교 준비, 공지문 작성, 행사 운영까지 — 목회의 모든 순간을 함께합니다.',
-  keywords: ['설교', '목회', '교회학교', '공지문', '카드뉴스', 'PPT', '행사 관리'],
+  keywords: ['설교', '목회', '교회학교', '공지문', '카드뉴스', '행사 관리'],
   openGraph: {
     title: 'Bunker 목양 - 목회의 모든 순간을 잇다',
     description: '설교 준비, 공지문 작성, 행사 운영까지 — 목회의 모든 순간을 함께합니다.',

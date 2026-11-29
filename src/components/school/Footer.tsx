@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 const SCHOOL_LINKS = [
   { label: '공지문 작성기', href: '/school/notice-writer' },
-  { label: 'PPT 스튜디오', href: '/school/ppt-studio' },
+  { label: '분반 운영팩', href: '/school/class-pack' },
   { label: '행사 관리', href: '/school/events/manage' },
   { label: '설교 워크스페이스', href: '/school/workspace' },
   { label: '설교 프로젝트', href: '/school/projects' },

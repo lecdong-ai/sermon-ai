@@ -25,7 +25,6 @@ interface UploadedSermon {
     cardNews?: any
     sermonScript?: string | null
     shortsScript?: string | null
-    pptData?: any
     hymn_title?: string
     sermon_title?: string
     sermon_passage?: string
@@ -38,7 +37,6 @@ const SERVICES = [
   { key: 'cardNews', label: '카드뉴스' },
   { key: 'sermonScript', label: '설교문' },
   { key: 'shortsScript', label: '유튜브' },
-  { key: 'pptData', label: 'PPT' },
 ]
 
 export default function UploadedSermonsPage() {
@@ -131,7 +129,7 @@ export default function UploadedSermonsPage() {
             업로드된 설교
           </h2>
           <p className="text-[13.5px] text-[#57534E] mt-1">
-            원고를 업로드하고 6종 사역 자료로 가공한 설교 보관함입니다.
+            원고를 업로드하고 5종 사역 자료로 가공한 설교 보관함입니다.
           </p>
         </div>
         <button

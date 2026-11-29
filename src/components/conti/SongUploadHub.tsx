@@ -139,7 +139,7 @@ export default function SongUploadHub({ onClose, onSaved }: Props) {
                   </span>
                 </h3>
                 <p className="text-[12px] text-slate-400 font-medium leading-relaxed">
-                  악보/PPT/가사 캡처 → AI가<br />메타/가사/코드 자동 추출
+                  악보/가사 캡처 → AI가<br />메타/가사/코드 자동 추출
                 </p>
               </button>
 

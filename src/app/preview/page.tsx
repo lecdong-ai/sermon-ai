@@ -187,7 +187,7 @@ export default function PreviewPage() {
             <div className="bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-indigo-500/10 border border-indigo-500/20 rounded-2xl p-8 text-center">
               <Sparkles className="w-8 h-8 text-indigo-400 mx-auto mb-3" />
               <h2 className="text-lg font-bold text-white mb-2">설교의 새로운 차원을 경험하세요</h2>
-              <p className="text-sm text-slate-400 mb-4 max-w-md mx-auto">원고 하나만으로 요약, 소그룹 질문, 카드뉴스, PPT를 5분 만에 생성합니다.</p>
+              <p className="text-sm text-slate-400 mb-4 max-w-md mx-auto">원고 하나만으로 요약, 소그룹 질문, 카드뉴스를 5분 만에 생성합니다.</p>
               <button onClick={() => router.push('/login?redirect=/preview')} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
                 무료로 시작하기
                 <ArrowRight className="w-4 h-4" />

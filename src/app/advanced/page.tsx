@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { 
   Search, Sparkles, BookOpen, FileText, Network, Archive, Settings, 
   Users, Zap, Globe, Star, ArrowRight, BrainCircuit, MessageSquare, 
-  HelpCircle, Presentation, FileCheck, Loader2, X, Play, ShieldAlert,
+  HelpCircle, FileCheck, Loader2, X, Play, ShieldAlert,
   ThumbsUp
 } from 'lucide-react'
 import { getAllArchivedSermons } from '@/lib/advanced/archiveData'
@@ -40,8 +40,6 @@ const getGeneratedContent = (sermon: ArchivedSermon, actionType: string) => {
       return `✨ [스토리텔링 카드뉴스 기획안]\n\n■ 메인 컨셉: 설교 "${t}"의 핵심 임팩트 비주얼 카드화\n\n- [카드 1: 표지]\n  - 타이틀: ${t}\n  - 비주얼: 어두운 배경 속에서 빛이 스며드는 웅장한 아우라 아트\n  - 서브 텍스트: 본문 ${p}\n\n- [카드 2: 문제 제기]\n  - 핵심 구절: ${sermon.introduction.slice(0, 50)}...\n  - 메시지: 우리가 매일 겪는 연약함과 신앙의 도전들\n\n- [카드 3: 해결책 제시]\n  - 텍스트: ${sermon.coreMessage}\n  - 비주얼: 소망의 하늘빛 컬러 그라데이션\n\n- [카드 4: 적용점]\n  - 텍스트: ${sermon.conclusion.slice(0, 60)}...\n\n- [카드 5: 엔딩 페이지]\n  - CTA: 더 깊은 은혜 속으로 (교회 홈페이지 및 유튜브 채널 링크)`;
     case 'shorts':
       return `🎬 [유튜브 쇼츠 60초 스토리보드]\n\n[00:00-00:10] (오프닝 훅)\n- 오디오: "자꾸만 포기하고 싶고 지치는 순간이 있으신가요? 딱 60초만 이 본문을 귀담아 들어보세요."\n- 비주얼: 어둠 속에서 성경이 펴지며 은은하게 불이 켜지는 애니메이션\n\n[00:10-00:35] (본론 요약)\n- 오디오: "오늘 설교 '${t}'에서 전한 핵심입니다. ${sermon.coreMessage.slice(0, 70)}."\n- 비주얼: 자막이 형광 효과와 함께 빠르게 흐름\n\n[00:35-00:50] (실천 제안)\n- 오디오: "더 이상 정죄감과 걱정에 머물지 마세요. 하나님의 사랑은 여러분을 결코 놓지 않습니다."\n- 비주얼: 활짝 웃는 신도의 모습 및 밝은 빛줄기 연출\n\n[00:50-01:00] (클로징)\n- 오디오: "더 많은 설교 말씀과 은혜를 만나시려면 구독과 좋아요를 눌러주세요!"`;
-    case 'ppt':
-      return `📊 [PPT 슬라이드 자동 구성 레이아웃]\n\n■ 템플릿: 테크 다크 오션 (Deep Navy + Indigo Accent)\n\n- [슬라이드 1: 표지]\n  - 타이틀: ${t}\n  - 부제: ${p} | 설교자: ${sermon.preacher}\n\n- [슬라이드 2: 말씀 읽기]\n  - 본문 말씀 구절 요약 텍스트 배치\n\n- [슬라이드 3: 대지 1]\n  - 타이틀: 1. ${sermon.outlineTitles[0] || '하나님의 약속'}\n  - 설명 내용 요약 및 아이콘 배치\n\n- [슬라이드 4: 대지 2]\n  - 타이틀: 2. ${sermon.outlineTitles[1] || '믿음의 반응'}\n  - 설명 내용 요약\n\n- [슬라이드 5: 결론]\n  - 요약 구절: ${sermon.conclusion.slice(0, 80)}`;
     case 'guide':
       return `📖 [소그룹 리더용 토론 가이드]\n\n■ 설교: "${t}" (${p})\n■ 작성자: AI 사역 비서\n\n■ 리더 행동 지침:\n- 시작할 때 어색함을 깨는 5분 아이스브레이크를 진행하세요.\n- 나눔 도중 특정 인원이 독점하지 않도록 경청을 유도하세요.\n\n■ 토론 상세 진행 가이드:\n1. 도입: 본문 ${p}이 쓰인 당시의 시대적/신학적 배경을 짧게 설명해 줍니다.\n2. 핵심 메시지 전달: "${sermon.coreMessage}"\n3. 토의 이끌기:\n   - Q: 설교에서 강조된 "${sermon.outlineTitles[0] || '첫 번째 대지'}"는 우리에게 어떤 일상적 순종을 요구할까요?\n4. 마무리: 각자의 나눔 내용을 기반으로 한 합심 기도 데스크 가이드 제공`;
     default:
@@ -342,14 +340,6 @@ export default function AdvancedDashboardPage() {
                         >
                           <Globe className="w-3 h-3" />
                           <span>쇼츠</span>
-                        </button>
-                        <button
-                          onClick={() => handleAiAction(sermon, 'ppt')}
-                          className="flex items-center justify-center gap-1 py-1.5 rounded-lg bg-white/5 hover:bg-amber-600 text-[10px] text-slate-400 hover:text-white transition-all font-bold"
-                          title="PPT 슬라이드 레이아웃 생성"
-                        >
-                          <Presentation className="w-3 h-3" />
-                          <span>PPT</span>
                         </button>
                         <button
                           onClick={() => handleAiAction(sermon, 'guide')}

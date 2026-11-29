@@ -23,7 +23,7 @@ import MinistrySwitcher, { MINISTRY_TOOLS } from '@/components/dashboard/Ministr
 const NAV_ITEMS = [
   { href: '/school', label: '홈', exact: true },
   { href: '/school/workspace', label: '워크스페이스' },
-  { href: '/school/ppt-studio', label: 'PPT 스튜디오' },
+  { href: '/school/class-pack', label: '분반 운영팩' },
   { href: '/school/notice-writer', label: '공지문 작성기' },
   { href: '/school/events/manage', label: '행사 관리' },
   { href: '/school/pricing', label: '스토어' },

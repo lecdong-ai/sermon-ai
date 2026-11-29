@@ -9,8 +9,6 @@ import {
   LayoutGrid,
   List,
   Plus,
-  Presentation,
-  Sparkles,
   X,
   UploadCloud,
   ArrowLeft,
@@ -37,7 +35,6 @@ const GroupDiscussionSection = dynamic(() => import('@/components/GroupDiscussio
 const CardNewsSection = dynamic(() => import('@/components/CardNewsSection'), { ssr: false })
 const SermonScriptSection = dynamic(() => import('@/components/SermonScriptSection'), { ssr: false })
 const ShortsScriptSection = dynamic(() => import('@/components/ShortsScriptSection'), { ssr: false })
-const PPTSection = dynamic(() => import('@/components/PPTSection'), { ssr: false })
 const WorkspaceSidebar = dynamic(() => import('@/components/WorkspaceSidebar'), { ssr: false })
 
 const TABS = [
@@ -51,10 +48,9 @@ const TABS = [
 const WORKFLOW_PREVIEWS = [
   { icon: FileText, title: '설교 핵심 요약', desc: '주제·대지·적용을 한눈에 정리' },
   { icon: MessageSquare, title: '소그룹 나눔 질문', desc: '구역·셀모임용 연령별 나눔지' },
-  { icon: ImageIcon, title: 'SNS 카드뉴스', desc: '주중 묵상 공유용 슬라이드 기획' },
+  { icon: ImageIcon, title: 'SNS 카드뉴스', desc: '주중 묵상 공유용 카드뉴스' },
   { icon: Mic, title: '유튜브 설교대본', desc: '온라인 설교·영상 메시지 대본' },
   { icon: Smartphone, title: '유튜브 쇼츠대본', desc: '1분 핵심 요약 쇼츠 스크립트' },
-  { icon: Presentation, title: '예배 PPT 스튜디오', desc: '16:9 예배용 슬라이드 자동 제작' },
 ]
 
 type ViewMode = 'tabs' | 'all'
@@ -233,22 +229,6 @@ function WorkspacePage() {
     } catch {}
   }
 
-  const handleDownloadPPT = async () => {
-    if (!sermonId) return
-    try {
-      const res = await fetch(`/api/ppt/${sermonId}`)
-      if (!res.ok) throw new Error('PPT 생성 실패')
-      const blob = await res.blob()
-      const link = document.createElement('a')
-      link.href = URL.createObjectURL(blob)
-      link.download = `sermon-${sermonId}.pptx`
-      link.click()
-      URL.revokeObjectURL(link.href)
-    } catch (err: any) {
-      setToast({ visible: true, message: err.message || 'PPT 다운로드 실패', type: 'error' })
-    }
-  }
-
   const handleUploadSuccess = (newSermonId: string) => {
     setShowUploadModal(false)
     router.push(`/workspace?id=${newSermonId}`)
@@ -272,7 +252,7 @@ function WorkspacePage() {
               새 설교 원고 업로드
             </h2>
             <p className="text-[12.5px] text-[#57534E] mt-0.5 break-keep">
-              PDF, TXT, DOCX 파일을 업로드하면 6종 사역 콘텐츠를 자동 구성합니다.
+              PDF, TXT, DOCX 파일을 업로드하면 5종 사역 콘텐츠를 자동 구성합니다.
             </p>
           </div>
           <button
@@ -357,14 +337,14 @@ function WorkspacePage() {
         <div className="max-w-3xl mx-auto">
           <div className="bg-white border border-[#E6E2D9] rounded-md p-6 sm:p-10 shadow-[0_2px_12px_rgba(22,22,20,0.03)] text-center">
             <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#8C877E] mb-3">
-              SERMON STUDIO · 6-IN-1 WORKSPACE
+              SERMON STUDIO · 5-IN-1 WORKSPACE
             </p>
 
             <h1 className="font-editorial text-[22px] sm:text-[28px] font-medium text-[#161614] tracking-[-0.02em]">
               설교 원고 하나로 사역 자료를 완성하세요
             </h1>
             <p className="text-[14.5px] sm:text-[15.5px] text-[#57534E] mt-3 max-w-xl mx-auto leading-[1.75]">
-              설교 원고(PDF · DOCX · TXT)를 올리시면 요약, 소그룹 나눔 질문, 카드뉴스, 유튜브 대본, 쇼츠, 예배 PPT까지 한 공간에서 정리하고 노션으로 바로 복사할 수 있습니다.
+              설교 원고(PDF · DOCX · TXT)를 올리시면 요약, 소그룹 나눔 질문, 카드뉴스, 유튜브 대본, 쇼츠까지 한 공간에서 정리하고 노션으로 바로 복사할 수 있습니다.
             </p>
 
             <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -383,17 +363,10 @@ function WorkspacePage() {
                 <FolderOpen className="w-4 h-4 text-[#2F483B]" aria-hidden="true" />
                 업로드된 설교 열기
               </Link>
-              <Link
-                href="/ppt-studio"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-white hover:bg-[#F4F1EA] text-[#57534E] hover:text-[#161614] border border-[#E6E2D9] px-5 py-3 text-[14.5px] font-medium transition-colors"
-              >
-                <Sparkles className="w-4 h-4 text-[#2F483B]" aria-hidden="true" />
-                AI PPT 스튜디오
-              </Link>
             </div>
           </div>
 
-          {/* 6-in-1 Workflow Overview */}
+          {/* 5-in-1 Workflow Overview */}
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {WORKFLOW_PREVIEWS.map((item) => {
               const Icon = item.icon
@@ -464,8 +437,6 @@ function WorkspacePage() {
         return result.sermonScript ? <SermonScriptSection data={result.sermonScript} /> : null
       case 'shortsScript':
         return result.shortsScript ? <ShortsScriptSection data={result.shortsScript} /> : null
-      case 'pptData':
-        return result.pptData ? <PPTSection data={result.pptData} sermonId={sermonId || ''} /> : null
       default:
         return null
     }
@@ -481,7 +452,6 @@ function WorkspacePage() {
           activeTab={activeTab}
           onTabChange={setActiveTab}
           onShare={handleShare}
-          onDownloadPPT={handleDownloadPPT}
           open={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
         />
@@ -535,14 +505,6 @@ function WorkspacePage() {
               {/* 액션 버튼 바 */}
               <div className="mt-5 pt-4 border-t border-[#E6E2D9] flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    href={`/ppt-studio${sermonId ? `?id=${sermonId}` : ''}`}
-                    className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-[#2F483B] hover:bg-[#253A2F] text-white text-[13px] font-medium transition-colors"
-                    title="AI PPT 스튜디오에서 예배용 슬라이드 제작"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>AI PPT 만들기</span>
-                  </Link>
                   <button
                     type="button"
                     onClick={() => setShowUploadModal(true)}

@@ -765,7 +765,21 @@ export default function BiblePage() {
                     </div>
                   </div>
                 ) : (
-                  <ContextInfoCard before={data.contextInfo.before} after={data.contextInfo.after} />
+                  <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 overflow-hidden">
+                    <div className="px-5 py-3 border-b border-white/5 bg-white/[0.02]">
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">문맥</span>
+                    </div>
+                    <div className="p-5 space-y-4 text-[13px] leading-relaxed text-slate-300">
+                      <div>
+                        <p className="text-[11px] font-bold text-slate-500 mb-1">직전 문맥</p>
+                        <p>{data.contextInfo.before}</p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-bold text-slate-500 mb-1">이후 문맥</p>
+                        <p>{data.contextInfo.after}</p>
+                      </div>
+                    </div>
+                  </div>
                 )}
 
                 <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 overflow-hidden">

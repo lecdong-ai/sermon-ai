@@ -247,8 +247,8 @@ export default function MyPage() {
       index: '02',
       href: '/workspace',
       title: '설교 워크스페이스',
-      desc: '설교 원고를 요약·소그룹 나눔·카드뉴스·PPT·유튜브 대본으로 가공',
-      meta: '6종 자동 가공',
+      desc: '설교 원고를 요약·소그룹 나눔·카드뉴스·설교 대본·쇼츠 대본으로 가공',
+      meta: '5종 자동 가공',
       cta: '작업하기',
     },
     {
@@ -269,14 +269,6 @@ export default function MyPage() {
     },
     {
       index: '05',
-      href: '/school/pptx',
-      title: 'PPT 스튜디오',
-      desc: '예배 및 교육용 프레젠테이션 슬라이드 제작 및 다운로드',
-      meta: '템플릿 무제한',
-      cta: '제작하기',
-    },
-    {
-      index: '06',
       href: '/school/events/manage',
       title: '교회학교 행사 관리',
       desc: '모바일 참가 신청 링크 생성, 출석 체크인 및 명단 관리',
@@ -284,7 +276,7 @@ export default function MyPage() {
       cta: '관리하기',
     },
     {
-      index: '07',
+      index: '06',
       href: '/qt',
       title: '매일 큐티 아카이브',
       desc: '세대별(유치·초등·청소년) 큐티 나눔 자료 및 묵상 서재',
@@ -292,7 +284,7 @@ export default function MyPage() {
       cta: '묵상하기',
     },
     {
-      index: '08',
+      index: '07',
       href: '/notion',
       title: '사역자 세컨드 브레인',
       desc: 'PARA 기반 노션 템플릿과 실시간으로 연동되는 전용 웹 스튜디오',
@@ -300,7 +292,7 @@ export default function MyPage() {
       cta: '바로가기',
     },
     {
-      index: '09',
+      index: '08',
       href: '/advanced/notes',
       title: '통찰 노트',
       desc: '묵상 아이디어, 성경 구절 스크랩 및 사역 메모 보관함',

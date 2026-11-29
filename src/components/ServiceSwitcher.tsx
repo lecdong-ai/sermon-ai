@@ -70,7 +70,7 @@ export const SERVICE_SWITCHER_ITEMS: ServiceItem[] = [
   {
     id: 'workspace',
     label: '설교 워크스페이스',
-    description: '설교 원고 1초 업로드 · 6종 자동 가공',
+    description: '설교 원고 1초 업로드 · 5종 자동 가공',
     href: '/workspace',
     icon: FileText,
     accentDark: 'bg-sky-500/15 text-sky-300 border-sky-400/20',
@@ -79,7 +79,7 @@ export const SERVICE_SWITCHER_ITEMS: ServiceItem[] = [
   {
     id: 'conti',
     label: '예배 콘티',
-    description: '찬양 콘티 구성 · 악보 · 예배 PPT',
+    description: '찬양 콘티 구성 · 악보 · 곡 관리',
     href: '/conti',
     icon: Music2,
     accentDark: 'bg-violet-500/15 text-violet-300 border-violet-400/20',

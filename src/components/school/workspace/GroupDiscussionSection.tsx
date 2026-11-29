@@ -3,24 +3,22 @@
 import { useState, useRef, useCallback } from 'react'
 import SectionCard from './SectionCard'
 import {
-  ChevronDown, Users, BookMarked, Heart, Sparkles, School,
+  ChevronDown, Users, Heart, School,
   Target, MessageCircle, Lightbulb, HeartHandshake, BookOpen, Star, Cross,
   FileDown
 } from 'lucide-react'
 import type { GroupDiscussion, AgeGroupMaterial } from '@/types/school/workspace'
 
 const AGE_GROUPS: {
-  key: keyof Pick<GroupDiscussion, 'teens' | 'twentiesThirties' | 'forties' | 'fiftiesSixties' | 'seventiesPlus'>
+  key: keyof Pick<GroupDiscussion, 'preschool' | 'elementary' | 'youth'>
   icon: typeof Users
   label: string
   color: string
   desc: string
 }[] = [
-    { key: 'teens', icon: School, label: '청소년', color: 'bg-[#eae7e2] text-[#8d7a5b]', desc: '10대 청소년' },
-    { key: 'twentiesThirties', icon: Users, label: '20~30대', color: 'bg-[#eae7e2] text-[#8d7a5b]', desc: '청년 세대' },
-    { key: 'forties', icon: Sparkles, label: '40대', color: 'bg-[#eae7e2] text-[#8d7a5b]', desc: '중년 세대' },
-    { key: 'fiftiesSixties', icon: BookMarked, label: '50~60대', color: 'bg-[#eae7e2] text-[#8d7a5b]', desc: '장년 세대' },
-    { key: 'seventiesPlus', icon: Heart, label: '70대 이상', color: 'bg-[#eae7e2] text-[#8d7a5b]', desc: '시니어 세대' },
+    { key: 'preschool', icon: Heart, label: '유치부', color: 'bg-[#eae7e2] text-[#8d7a5b]', desc: '4~7세 · 놀이와 반복' },
+    { key: 'elementary', icon: School, label: '초등부', color: 'bg-[#eae7e2] text-[#8d7a5b]', desc: '8~12세 · 관찰과 실천' },
+    { key: 'youth', icon: Users, label: '청소년부', color: 'bg-[#eae7e2] text-[#8d7a5b]', desc: '13~19세 · 정체성과 적용' },
   ]
 
 const GD_PAGE_CSS = `*{box-sizing:border-box;margin:0;padding:0}
@@ -62,12 +60,15 @@ function olHtml(items: string[]): string {
 }
 
 function buildGdChunks(data: GroupDiscussion, ageKey: string, passageText?: string): string[] {
-  const ageLabels: Record<string, string> = { teens: '청소년', twentiesThirties: '20~30대', forties: '40대', fiftiesSixties: '50~60대', seventiesPlus: '70대 이상' }
-  const g = data[ageKey as keyof GroupDiscussion] as AgeGroupMaterial
+  const ageLabels: Record<string, string> = { preschool: '유치부', elementary: '초등부', youth: '청소년부' }
+  // 구데이터 호환: 청소년부는 기존 teens 데이터를 그대로 사용
+  const g = (data[ageKey as keyof GroupDiscussion] as AgeGroupMaterial | undefined)
+    ?? (ageKey === 'youth' ? (data as unknown as Record<string, AgeGroupMaterial | undefined>)['teens'] : undefined)
+  if (!g) return []
   const chunks: string[] = []
 
   chunks.push('<div style="text-align:center;padding-bottom:12px;border-bottom:3px solid #1a56db;margin-bottom:16px;">' +
-    '<h1 style="font-size:24px;font-weight:800;color:#1a2a3a;margin:0 0 2px 0;">소그룹 나눔 교안</h1>' +
+    '<h1 style="font-size:24px;font-weight:800;color:#1a2a3a;margin:0 0 2px 0;">주일학교 분반 나눔지</h1>' +
     '<p style="font-size:13px;color:#1a56db;font-weight:600;margin:3px 0 0 0;">' + ageLabels[ageKey] + '</p></div>')
 
   chunks.push('<table style="width:100%;border-collapse:collapse;margin-bottom:16px;">' +
@@ -92,7 +93,7 @@ function buildGdChunks(data: GroupDiscussion, ageKey: string, passageText?: stri
   chunks.push('<div class="section-h2">전체 나눔 방향</div>' +
     '<ul style="margin:0 0 10px 0;padding-left:16px;">' + pointsHtml + '</ul>')
 
-  chunks.push('<div class="section-h2">' + ageLabels[ageKey] + ' 나눔 자료</div>')
+  chunks.push('<div class="section-h2">' + ageLabels[ageKey] + ' 분반 나눔지</div>')
 
   chunks.push('<div class="section-h3">나눔 목표</div>' +
     '<div class="hl-box"><p>' + esc(g.goal) + '</p></div>')
@@ -239,6 +240,7 @@ export default function GroupDiscussionSection({ data, passageText }: Props) {
       if (!container) return
 
       const chunks = buildGdChunks(data, ageKey, passageText)
+      if (chunks.length === 0) return
 
       // Distribute chunks into pages by height
       const pageHtmls: string[] = []
@@ -277,7 +279,7 @@ export default function GroupDiscussionSection({ data, passageText }: Props) {
       }
 
       const label = AGE_GROUPS.find(g => g.key === ageKey)?.label || ageKey
-      pdf.save(label + '-소그룹-나눔-교안.pdf')
+      pdf.save(label + '-분반-나눔지.pdf')
     } catch (err) {
       console.error('PDF generation failed:', err)
       alert('PDF 생성 중 오류가 발생했습니다.')
@@ -288,7 +290,7 @@ export default function GroupDiscussionSection({ data, passageText }: Props) {
 
   return (
     <SectionCard
-      title="소그룹 나눔 자료"
+      title="분반 나눔지"
       emoji="💬"
     >
       {/* 기본 정보 */}
@@ -332,23 +334,29 @@ export default function GroupDiscussionSection({ data, passageText }: Props) {
         </ul>
       </div>
 
-      {/* 연령별 나눔 자료 */}
+      {/* 부서별 분반 나눔지 */}
       <div className="space-y-3 mb-5">
         <p className="font-bold text-[14px] text-[#2c2a29] flex items-center gap-1.5">
           <Users className="w-4 h-4 text-[#8d7a5b]" />
-          연령별 소그룹 나눔 자료
+          부서별 분반 나눔지
         </p>
-        {AGE_GROUPS.map((group, i) => (
-          <AgeGroupCard
-            key={group.key}
-            group={group}
-            material={data[group.key]}
-            index={i}
-            showPdfButton={true}
-            onDownloadPdf={() => handleDownloadPdf(group.key)}
-            pdfLoading={!!pdfLoading['pdf_' + group.key]}
-          />
-        ))}
+        {AGE_GROUPS.map((group, i) => {
+          // 구데이터 호환: 청소년부는 기존 teens 데이터를 그대로 사용
+          const material = data[group.key]
+            ?? (group.key === 'youth' ? (data as unknown as Record<string, AgeGroupMaterial | undefined>)['teens'] : undefined)
+          if (!material) return null
+          return (
+            <AgeGroupCard
+              key={group.key}
+              group={group}
+              material={material}
+              index={i}
+              showPdfButton={true}
+              onDownloadPdf={() => handleDownloadPdf(group.key)}
+              pdfLoading={!!pdfLoading['pdf_' + group.key]}
+            />
+          )
+        })}
       </div>
 
       {/* 공통 마무리 */}

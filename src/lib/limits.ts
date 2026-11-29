@@ -4,7 +4,7 @@ export type ActionType = 'ai_analysis' | 'manual_sermon' | 'project' | 'youtube'
 export type Tier = 'general' | 'supporter'
 
 const ACTION_LABELS: Record<ActionType, string> = {
-  ai_analysis: 'AI 분석 6종',
+  ai_analysis: 'AI 분석 5종',
   manual_sermon: '새 설교 등록',
   project: '말씀 연구실',
   youtube: '유튜브 연구소',

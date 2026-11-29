@@ -18,7 +18,7 @@ export default function EmptyWorkspace({ onUpload }: Props) {
       <p className="text-[14px] text-[#57534E] mb-6 leading-relaxed max-w-md mx-auto">
         설교 원고를 업로드하면 4가지 콘텐츠를 자동으로 정리해 드립니다.
         <br />
-        요약 · 나눔 자료 · 설교 대본 · 쇼츠 대본
+        요약 · 분반 나눔지 · 설교 대본 · 쇼츠 대본
       </p>
       <button
         type="button"

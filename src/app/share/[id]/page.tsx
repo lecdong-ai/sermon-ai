@@ -242,7 +242,7 @@ export default function SharePage() {
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
           <p className="text-[13px] text-[#57534E] mt-3.5">
-            워크스페이스에 방문하시면 대본 전체 복사 및 예배 PPT를 즉시 다운로드하실 수 있습니다.
+            워크스페이스에 방문하시면 대본 전체 복사 등 모든 콘텐츠를 확인하실 수 있습니다.
           </p>
         </footer>
 

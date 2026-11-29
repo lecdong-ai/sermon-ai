@@ -39,7 +39,7 @@ export default memo(function Header() {
     {
       id: 'sermon',
       label: '설교 연구',
-      description: '설교 원고 분석 · 6종 자동 가공',
+      description: '설교 원고 분석 · 5종 자동 가공',
       href: user ? '/dashboard' : '/workspace',
       match: (p) =>
         p.startsWith('/workspace') ||
@@ -50,7 +50,7 @@ export default memo(function Header() {
     {
       id: 'conti',
       label: '예배 콘티',
-      description: '찬양 콘티 구성 · 악보 · PPT',
+      description: '찬양 콘티 구성 · 악보 · 곡 관리',
       href: '/conti',
       match: (p) => p.startsWith('/conti'),
     },
