@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useParams, useRouter } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import type { ContiSet, ContiItem, MusicKey } from '@/types/conti'
 import { WORSHIP_TYPE_META } from '@/types/conti'
 import { KEY_DISPLAY } from '@/lib/conti/keyTheory'
@@ -9,7 +9,7 @@ import {
   getMockShareContiId, loadMockContiDetail, loadMockContiList, seedMockShareTokens,
 } from '@/lib/conti/mockStorage'
 import { SAMPLE_CONTIS, SAMPLE_CONTI_ITEMS, getSampleSongById } from '@/lib/conti/samples'
-import { Music, Clock, Calendar, ArrowLeft, AlertCircle, Printer, ExternalLink } from 'lucide-react'
+import { Music, Clock, Calendar, ArrowLeft, AlertCircle, Printer } from 'lucide-react'
 import Link from 'next/link'
 
 function formatDate(iso: string | null): string {
@@ -33,7 +33,6 @@ function formatTime(sec: number): string {
 
 export default function SharedContiPage() {
   const params = useParams<{ token: string }>()
-  const router = useRouter()
   const token = params?.token || ''
 
   const [conti, setConti] = useState<ContiSet | null>(null)
@@ -110,10 +109,10 @@ export default function SharedContiPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#050814] flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-10 h-10 mx-auto mb-3 rounded-full border-2 border-indigo-500/30 border-t-indigo-500 animate-spin" />
-          <p className="text-[12px] text-slate-500 font-medium">콘티를 불러오는 중...</p>
+      <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-4">
+        <div className="bg-white border border-[#E6E2D9] rounded-md p-8 text-center max-w-xs w-full">
+          <div className="w-9 h-9 mx-auto mb-3 rounded-full border-2 border-[#E6E2D9] border-t-[#161614] animate-spin" />
+          <p className="text-[13.5px] text-[#57534E] font-medium">콘티를 불러오는 중...</p>
         </div>
       </div>
     )
@@ -121,22 +120,23 @@ export default function SharedContiPage() {
 
   if (notFound || !conti) {
     return (
-      <div className="min-h-screen bg-[#050814] flex items-center justify-center px-4">
-        <div className="text-center max-w-md">
-          <div className="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto mb-4">
-            <AlertCircle className="w-8 h-8 text-rose-400" />
+      <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center px-4 break-keep">
+        <div className="bg-white border border-[#E6E2D9] rounded-md p-8 text-center max-w-md w-full shadow-[0_2px_10px_rgba(22,22,20,0.04)]">
+          <div className="w-12 h-12 rounded-md bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto mb-4">
+            <AlertCircle className="w-6 h-6 text-rose-700" aria-hidden="true" />
           </div>
-          <h1 className="text-[18px] font-extrabold text-white mb-2">콘티를 찾을 수 없습니다</h1>
-          <p className="text-[12px] text-slate-400 font-medium leading-relaxed">
-            공유 링크가 만료되었거나, 비공개로 전환되었거나,<br />
+          <h1 className="font-editorial text-[19px] font-medium text-[#161614] mb-2">콘티를 찾을 수 없습니다</h1>
+          <p className="text-[13.5px] text-[#57534E] leading-relaxed">
+            공유 링크가 만료되었거나, 비공개로 전환되었거나,
+            <br />
             존재하지 않는 콘티입니다.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 mt-5 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[12px] font-bold text-slate-200 hover:bg-white/10 transition-colors"
+            className="inline-flex items-center gap-1.5 mt-5 px-4 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-[13px] font-medium text-white transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Bunker 목양으로 이동
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Bunker 목양으로 이동</span>
           </Link>
         </div>
       </div>
@@ -150,158 +150,151 @@ export default function SharedContiPage() {
     : 0
 
   return (
-    <div className="min-h-screen bg-[#050814] text-slate-200">
-      {/* 배경 글로우 */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-indigo-500/5 blur-[120px]" />
-      </div>
-
-      <div className="relative max-w-3xl mx-auto px-5 py-8 space-y-6">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#161614] break-keep">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
         {/* 상단: 작은 헤더 */}
-        <div className="flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-white transition-colors">
-            <ArrowLeft className="w-3 h-3" />
-            Bunker 목양
+        <div className="flex items-center justify-between print:hidden">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#57534E] hover:text-[#161614] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Bunker 목양</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] text-slate-500 font-medium hidden sm:block">
+          <div className="flex items-center gap-3">
+            <span className="text-[12px] text-[#8C877E] hidden sm:block tabular-nums">
               {formatDate(conti.date)}
             </span>
             <button
+              type="button"
               onClick={() => window.print()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300 hover:bg-white/10 transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-white border border-[#E6E2D9] text-[12.5px] font-medium text-[#161614] hover:bg-[#F4F1EA] transition-colors"
             >
-              <Printer className="w-3 h-3" />
-              인쇄
+              <Printer className="w-3.5 h-3.5 text-[#57534E]" aria-hidden="true" />
+              <span>인쇄</span>
             </button>
           </div>
         </div>
 
-        {/* 메인: 콘티 카드 */}
-        <div className="rounded-3xl bg-gradient-to-br from-white/[0.05] to-white/[0.02] border border-white/10 overflow-hidden shadow-2xl">
+        {/* 메인: 인쇄용 종이 시트 */}
+        <article className="rounded-md bg-white border border-[#E6E2D9] overflow-hidden shadow-[0_6px_24px_rgba(22,22,20,0.04)] print:shadow-none print:border-0">
           {/* 표지 */}
-          <div className="px-8 py-10 border-b border-white/5 text-center">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-3">
-              <Music className="w-3 h-3 text-indigo-300" />
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-300">
+          <header className="px-6 sm:px-10 py-8 sm:py-10 border-b border-[#E6E2D9] text-center bg-[#FAF9F6]/60">
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white border border-[#E6E2D9] text-[11px] font-medium uppercase tracking-[0.12em] text-[#8C877E]">
+                <Music className="w-3 h-3 text-[#2F483B]" aria-hidden="true" />
                 예배 콘티
               </span>
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 mb-3">
-              <span className={`text-[11px] px-2 py-0.5 rounded font-bold ${
-                WORSHIP_TYPE_META[conti.worship_type].color === 'amber' ? 'bg-amber-500/15 text-amber-300' :
-                WORSHIP_TYPE_META[conti.worship_type].color === 'emerald' ? 'bg-emerald-500/15 text-emerald-300' :
-                WORSHIP_TYPE_META[conti.worship_type].color === 'rose' ? 'bg-rose-500/15 text-rose-300' :
-                'bg-indigo-500/15 text-indigo-300'
-              }`}>
+              <span className="text-[11px] px-2.5 py-0.5 rounded-md font-medium border bg-[#2F483B]/10 text-[#2F483B] border-[#2F483B]/20">
                 {WORSHIP_TYPE_META[conti.worship_type].label}
               </span>
             </div>
 
-            <h1 className="text-[28px] sm:text-[32px] font-extrabold text-white tracking-tight leading-tight">
+            <h1 className="font-editorial text-[24px] sm:text-[30px] font-medium text-[#161614] tracking-[-0.02em] leading-tight">
               {conti.title}
             </h1>
 
-            <div className="flex items-center justify-center gap-3 mt-3 text-[12px] text-slate-400 font-medium">
-              <span className="flex items-center gap-1">
-                <Calendar className="w-3 h-3" />
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-3.5 text-[13px] text-[#57534E] tabular-nums">
+              <span className="flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-[#8C877E]" aria-hidden="true" />
                 {formatDate(conti.date)}
               </span>
-              <span className="text-slate-700">·</span>
+              <span className="text-[#CFC9BD]">·</span>
               <span>{items.length}곡</span>
               {totalDuration > 0 && (
                 <>
-                  <span className="text-slate-700">·</span>
+                  <span className="text-[#CFC9BD]">·</span>
                   <span className="flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
+                    <Clock className="w-3.5 h-3.5 text-[#8C877E]" aria-hidden="true" />
                     {formatTime(totalDuration)}
                   </span>
                 </>
               )}
               {avgBpm > 0 && (
                 <>
-                  <span className="text-slate-700">·</span>
-                  <span>♩{avgBpm}</span>
+                  <span className="text-[#CFC9BD]">·</span>
+                  <span>♩ {avgBpm}</span>
                 </>
               )}
             </div>
 
             {conti.memo && (
-              <div className="mt-5 max-w-md mx-auto px-4 py-3 rounded-xl bg-amber-500/[0.05] border border-amber-500/15">
-                <p className="text-[11px] text-amber-100/90 font-medium leading-relaxed whitespace-pre-wrap">
+              <div className="mt-5 max-w-md mx-auto px-4 py-3 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] text-left">
+                <p className="text-[12.5px] text-[#57534E] leading-relaxed whitespace-pre-wrap">
                   {conti.memo}
                 </p>
               </div>
             )}
-          </div>
+          </header>
 
           {/* 곡 리스트 */}
-          <div className="px-6 py-5">
-            <h2 className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-3">
-              곡 순서
+          <div className="px-6 sm:px-8 py-6">
+            <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#8C877E] pb-3 mb-4 border-b border-[#E6E2D9]">
+              SETLIST · 곡 순서
             </h2>
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[#E6E2D9]">
               {items.map((it, idx) => {
                 const k = getEffectiveKey(it)
                 const bpm = it.bpm_override ?? it.song?.bpm
                 const lyrics = (it.song?.lyrics || '').split('\n').filter((l) => l.trim())
                 return (
-                  <div key={it.id} className="rounded-xl bg-white/[0.03] border border-white/5 p-4">
-                    <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-full bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-[12px] font-extrabold text-indigo-300 flex-shrink-0">
-                        {idx + 1}
+                  <div key={it.id} className="py-5 first:pt-1 last:pb-1">
+                    <div className="flex items-start gap-3.5">
+                      <div className="font-editorial w-7 h-7 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center text-[12.5px] font-semibold text-[#161614] shrink-0 tabular-nums mt-0.5">
+                        {String(idx + 1).padStart(2, '0')}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="text-[14px] font-extrabold text-white">
-                          {it.song?.title || '(삭제된 곡)'}
-                        </h3>
-                        {it.song?.artist && (
-                          <p className="text-[11px] text-slate-400 font-medium mt-0.5">
-                            {it.song.artist}
-                          </p>
-                        )}
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="font-editorial text-[16px] font-semibold text-[#161614]">
+                            {it.song?.title || '(삭제된 곡)'}
+                          </h3>
+                          {it.song?.artist && (
+                            <p className="text-[12.5px] text-[#57534E]">
+                              {it.song.artist}
+                            </p>
+                          )}
+                        </div>
 
-                        <div className="flex items-center gap-1.5 mt-2 flex-wrap">
+                        <div className="flex items-center gap-2 mt-2 flex-wrap">
                           {k && (
-                            <span className="text-[10px] font-extrabold text-white px-1.5 py-0.5 rounded bg-white/5 border border-white/10">
+                            <span className="text-[11.5px] font-semibold text-[#161614] px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E6E2D9]">
                               {KEY_DISPLAY[k] || k}
                             </span>
                           )}
                           {bpm && (
-                            <span className="text-[10px] text-slate-300 font-bold">♩ {bpm}</span>
+                            <span className="text-[12px] text-[#57534E] font-medium tabular-nums">♩ {bpm}</span>
                           )}
                           {it.song?.duration_sec && (
-                            <span className="text-[10px] text-slate-500 font-medium">
+                            <span className="text-[12px] text-[#8C877E] tabular-nums">
                               {formatTime(it.song.duration_sec)}
                             </span>
                           )}
                           {it.song?.tags && it.song.tags.length > 0 && (
-                            <span className="text-[9px] text-slate-500 font-medium ml-auto">
+                            <span className="text-[11.5px] text-[#8C877E] ml-auto">
                               {it.song.tags.slice(0, 3).map((t) => `#${t}`).join(' ')}
                             </span>
                           )}
                         </div>
 
                         {it.transition_memo && (
-                          <div className="mt-2.5 px-3 py-2 rounded-lg bg-yellow-500/10 border-l-2 border-yellow-400 text-[10px] text-yellow-100 font-medium">
-                            <strong className="text-yellow-300">전환:</strong> {it.transition_memo}
+                          <div className="mt-3 px-3.5 py-2 rounded-md bg-[#FAF9F6] border-l-2 border-[#2F483B] text-[12.5px] text-[#161614]">
+                            <strong className="text-[#2F483B] font-semibold">전환:</strong> {it.transition_memo}
                           </div>
                         )}
 
                         {it.memo && (
-                          <div className="mt-1.5 px-3 py-2 rounded-lg bg-blue-500/10 border-l-2 border-blue-400 text-[10px] text-blue-100 font-medium">
-                            <strong className="text-blue-300">메모:</strong> {it.memo}
+                          <div className="mt-2 px-3.5 py-2 rounded-md bg-[#F4F1EA] border-l-2 border-[#8C877E] text-[12.5px] text-[#57534E]">
+                            <strong className="text-[#161614] font-semibold">메모:</strong> {it.memo}
                           </div>
                         )}
 
                         {lyrics.length > 0 && (
                           <details className="mt-3 group">
-                            <summary className="cursor-pointer text-[10px] font-bold text-slate-400 hover:text-slate-200 list-none flex items-center gap-1">
-                              <span className="group-open:rotate-90 transition-transform">▸</span>
-                              가사 보기
+                            <summary className="cursor-pointer text-[12px] font-medium text-[#57534E] hover:text-[#161614] list-none flex items-center gap-1 select-none">
+                              <span className="group-open:rotate-90 transition-transform inline-block">▸</span>
+                              <span>가사 보기</span>
                             </summary>
-                            <div className="mt-2 px-3 py-2.5 rounded-lg bg-black/30 text-[12px] text-slate-200 leading-relaxed whitespace-pre-wrap font-medium">
+                            <div className="mt-2 px-4 py-3 rounded-md bg-[#FAF9F6] border border-[#E6E2D9] text-[13px] text-[#161614] leading-[1.8] whitespace-pre-wrap">
                               {lyrics.map((line, i) => (
                                 <div key={i}>{line}</div>
                               ))}
@@ -317,21 +310,21 @@ export default function SharedContiPage() {
           </div>
 
           {/* 푸터 */}
-          <div className="px-6 py-4 border-t border-white/5 bg-white/[0.02] text-center">
-            <p className="text-[10px] text-slate-500 font-medium">
-              🎵 <strong className="text-slate-300">Bunker 목양</strong>으로 만든 콘티입니다
+          <footer className="px-6 py-4 border-t border-[#E6E2D9] bg-[#FAF9F6] text-center">
+            <p className="text-[12px] text-[#57534E]">
+              <strong className="font-semibold text-[#161614]">Bunker 목양</strong>으로 준비한 예배 콘티입니다
             </p>
-            <p className="text-[9px] text-slate-600 font-medium mt-1">
+            <p className="text-[11px] text-[#8C877E] mt-0.5 tabular-nums">
               {new Date().toLocaleString('ko-KR')}
             </p>
-          </div>
-        </div>
+          </footer>
+        </article>
 
         {/* 인쇄 안내 (인쇄 시 숨김) */}
-        <div className="rounded-xl bg-white/[0.03] border border-white/5 p-3.5 flex items-start gap-2.5 print:hidden">
-          <Printer className="w-3.5 h-3.5 text-slate-400 flex-shrink-0 mt-0.5" />
-          <p className="text-[10px] text-slate-400 font-medium leading-relaxed">
-            인쇄 버튼을 누르면 곡 정보 + 가사가 한 장에 깔끔하게 출력됩니다. 찬양팀은 종이로 받아 연습할 수 있어요.
+        <div className="rounded-md bg-[#F4F1EA] border border-[#E6E2D9] p-4 flex items-start gap-2.5 print:hidden">
+          <Printer className="w-4 h-4 text-[#2F483B] shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="text-[12.5px] text-[#57534E] leading-relaxed">
+            인쇄 버튼을 누르면 곡 순서와 가사가 A4 용지 비율로 깔끔하게 출력되어 찬양팀과 바로 나누실 수 있습니다.
           </p>
         </div>
       </div>

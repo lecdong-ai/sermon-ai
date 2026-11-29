@@ -2,16 +2,17 @@
 
 import { useState, useCallback, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { BookOpen, Sparkles, AlertCircle, X, Plus } from 'lucide-react'
+import Link from 'next/link'
+import { Sparkles, AlertCircle, X, Plus, ArrowLeft } from 'lucide-react'
 import type { StudyGuideInput } from '@/types'
 
 export default function NewStudyGuidePage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-gradient-to-b from-[#f8f9fc] to-white flex items-center justify-center">
-        <div className="relative w-10 h-10">
-          <div className="absolute inset-0 rounded-full border-2 border-[#e5e8eb]" />
-          <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-primary-500 animate-spin" />
+      <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center">
+        <div className="relative w-9 h-9">
+          <div className="absolute inset-0 rounded-full border-2 border-[#E6E2D9]" />
+          <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#161614] animate-spin" />
         </div>
       </div>
     }>
@@ -123,83 +124,96 @@ function NewStudyGuideForm() {
   }, [canSubmit, title, passage, sermonText, ageGroup, atmosphere, emphasis, avoid, router])
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f8f9fc] to-white">
-      <div className="max-w-4xl mx-auto px-4 py-10">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-blue-600 flex items-center justify-center shadow-sm">
-            <BookOpen className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <h1 className="text-[22px] font-extrabold text-[#191f28]">소그룹 리더가이드 생성</h1>
-            <p className="text-[14px] text-[#8b95a1] mt-0.5">설교 원고를 입력하면 AI가 나눔 교재를 만들어드립니다</p>
-          </div>
+    <div className="min-h-screen bg-[#FAF9F6] text-[#161614] break-keep">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <div className="pb-6 mb-8 border-b border-[#E6E2D9]">
+          <Link
+            href="/study-guide"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#57534E] hover:text-[#161614] mb-3 transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>리더가이드 목록으로</span>
+          </Link>
+          <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+            CREATE LEADER GUIDE
+          </p>
+          <h1 className="font-editorial text-[1.6rem] sm:text-[1.9rem] font-medium tracking-[-0.02em] text-[#161614] mt-1">
+            소그룹 리더가이드 생성
+          </h1>
+          <p className="text-[14px] text-[#57534E] mt-1">
+            설교 원고를 입력하면 질문 의도와 예상 응답이 담긴 나눔 교재를 구성합니다.
+          </p>
         </div>
 
         {error && (
-          <div className="mb-6 flex items-center gap-2.5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-[14px]">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            {error}
+          <div className="mb-6 flex items-center gap-2.5 p-4 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-[14px]">
+            <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{error}</span>
           </div>
         )}
 
-        <div className="space-y-5">
+        <div className="space-y-6">
           {/* 필수 입력 */}
-          <div className="p-6 rounded-xl bg-white border border-[#e5e8eb]">
-            <p className="text-[13px] font-bold text-[#8b95a1] mb-4 tracking-wide">필수 정보</p>
+          <section className="p-6 sm:p-8 rounded-md bg-white border border-[#E6E2D9]">
+            <p className="text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#8C877E] pb-3 mb-5 border-b border-[#E6E2D9]">
+              필수 정보
+            </p>
             <div className="space-y-4">
               <div>
-                <label className="block text-[14px] font-bold text-[#191f28] mb-1.5">설교 제목</label>
+                <label className="block text-[13.5px] font-semibold text-[#161614] mb-1.5">설교 제목</label>
                 <input
                   value={title}
                   onChange={e => setTitle(e.target.value)}
                   placeholder="예: 은혜로 말미암은 구원"
-                  className="w-full px-4 py-3 rounded-xl border border-[#e5e8eb] text-[14px] text-[#191f28] bg-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E2D9] text-[14px] text-[#161614] bg-[#FAF9F6] placeholder:text-[#8C877E] outline-none focus:bg-white focus:border-[#161614] transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-[14px] font-bold text-[#191f28] mb-1.5">성경본문</label>
+                <label className="block text-[13.5px] font-semibold text-[#161614] mb-1.5">성경본문</label>
                 <input
                   value={passage}
                   onChange={e => setPassage(e.target.value)}
                   placeholder="예: 에베소서 2:1-10"
-                  className="w-full px-4 py-3 rounded-xl border border-[#e5e8eb] text-[14px] text-[#191f28] bg-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E2D9] text-[14px] text-[#161614] bg-[#FAF9F6] placeholder:text-[#8C877E] outline-none focus:bg-white focus:border-[#161614] transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-[14px] font-bold text-[#191f28] mb-1.5">설교원고</label>
+                <label className="block text-[13.5px] font-semibold text-[#161614] mb-1.5">설교원고</label>
                 <textarea
                   value={sermonText}
                   onChange={e => setSermonText(e.target.value)}
                   placeholder="설교 원고 전문을 입력해주세요 (최소 100자 이상)"
                   rows={10}
-                  className="w-full px-4 py-3 rounded-xl border border-[#e5e8eb] text-[14px] text-[#191f28] bg-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all resize-y leading-[1.8]"
+                  className="w-full px-3.5 py-3 rounded-md border border-[#E6E2D9] text-[14px] text-[#161614] bg-[#FAF9F6] placeholder:text-[#8C877E] outline-none focus:bg-white focus:border-[#161614] transition-colors resize-y leading-[1.8]"
                 />
-                <p className="text-[12px] text-[#8b95a1] mt-1.5">
+                <p className="text-[12px] text-[#8C877E] mt-1.5 tabular-nums">
                   {prefilling ? (
-                    <span className="text-primary-500">설교 데이터를 불러오는 중...</span>
+                    <span className="text-[#2F483B] font-medium">설교 데이터를 불러오는 중...</span>
                   ) : (
                     <>
                       {sermonText.length.toLocaleString()}자
                       {sermonText.trim().length > 0 && sermonText.trim().length < 100 && (
-                        <span className="text-red-500 ml-2">최소 100자 이상 필요합니다</span>
+                        <span className="text-rose-700 ml-2">최소 100자 이상 필요합니다</span>
                       )}
                     </>
                   )}
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* 선택 입력 */}
-          <div className="p-6 rounded-xl bg-white border border-[#e5e8eb]">
-            <p className="text-[13px] font-bold text-[#8b95a1] mb-4 tracking-wide">선택 설정</p>
+          <section className="p-6 sm:p-8 rounded-md bg-white border border-[#E6E2D9]">
+            <p className="text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#8C877E] pb-3 mb-5 border-b border-[#E6E2D9]">
+              선택 설정
+            </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-[14px] font-bold text-[#191f28] mb-1.5">대상 연령층</label>
+                <label className="block text-[13.5px] font-semibold text-[#161614] mb-1.5">대상 연령층</label>
                 <select
                   value={ageGroup}
                   onChange={e => setAgeGroup(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#e5e8eb] text-[14px] text-[#191f28] bg-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E2D9] text-[14px] text-[#161614] bg-[#FAF9F6] outline-none focus:bg-white focus:border-[#161614] transition-colors"
                 >
                   {AGE_GROUPS.map(g => (
                     <option key={g.value} value={g.value}>{g.label}</option>
@@ -207,11 +221,11 @@ function NewStudyGuideForm() {
                 </select>
               </div>
               <div>
-                <label className="block text-[14px] font-bold text-[#191f28] mb-1.5">모임 분위기</label>
+                <label className="block text-[13.5px] font-semibold text-[#161614] mb-1.5">모임 분위기</label>
                 <select
                   value={atmosphere}
                   onChange={e => setAtmosphere(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-[#e5e8eb] text-[14px] text-[#191f28] bg-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E6E2D9] text-[14px] text-[#161614] bg-[#FAF9F6] outline-none focus:bg-white focus:border-[#161614] transition-colors"
                 >
                   {ATMOSPHERES.map(a => (
                     <option key={a.value} value={a.value}>{a.label}</option>
@@ -221,7 +235,7 @@ function NewStudyGuideForm() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
               <div>
-                <label className="block text-[14px] font-bold text-[#191f28] mb-1.5">강조 포인트 (최대 3개)</label>
+                <label className="block text-[13.5px] font-semibold text-[#161614] mb-1.5">강조 포인트 (최대 3개)</label>
                 <div className="flex gap-2">
                   <input
                     value={emphasisInput}
@@ -233,12 +247,14 @@ function NewStudyGuideForm() {
                       }
                     }}
                     placeholder="입력 후 Enter"
-                    className="flex-1 px-4 py-3 rounded-xl border border-[#e5e8eb] text-[14px] text-[#191f28] bg-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+                    className="flex-1 px-3.5 py-2.5 rounded-md border border-[#E6E2D9] text-[14px] text-[#161614] bg-[#FAF9F6] placeholder:text-[#8C877E] outline-none focus:bg-white focus:border-[#161614] transition-colors"
                   />
                   <button
+                    type="button"
                     onClick={() => addTag(emphasis, setEmphasis, emphasisInput, setEmphasisInput, 3)}
                     disabled={emphasis.length >= 3 || !emphasisInput.trim()}
-                    className="px-3 py-3 rounded-xl bg-primary-50 text-primary-600 border border-primary-200 hover:bg-primary-100 transition-colors disabled:opacity-40"
+                    aria-label="강조 포인트 추가"
+                    className="px-3 py-2.5 rounded-md bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] hover:bg-[#EAE5DA] transition-colors disabled:opacity-40"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -246,9 +262,9 @@ function NewStudyGuideForm() {
                 {emphasis.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {emphasis.map((tag, i) => (
-                      <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary-50 text-primary-700 text-[12px] font-medium border border-primary-200">
+                      <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#2F483B]/10 text-[#2F483B] text-[12px] font-medium border border-[#2F483B]/20">
                         {tag}
-                        <button onClick={() => removeTag(emphasis, setEmphasis, i)} className="hover:text-red-500">
+                        <button type="button" onClick={() => removeTag(emphasis, setEmphasis, i)} className="hover:text-[#161614]">
                           <X className="w-3 h-3" />
                         </button>
                       </span>
@@ -257,7 +273,7 @@ function NewStudyGuideForm() {
                 )}
               </div>
               <div>
-                <label className="block text-[14px] font-bold text-[#191f28] mb-1.5">피하고 싶은 방향 (최대 2개)</label>
+                <label className="block text-[13.5px] font-semibold text-[#161614] mb-1.5">피하고 싶은 방향 (최대 2개)</label>
                 <div className="flex gap-2">
                   <input
                     value={avoidInput}
@@ -269,12 +285,14 @@ function NewStudyGuideForm() {
                       }
                     }}
                     placeholder="입력 후 Enter"
-                    className="flex-1 px-4 py-3 rounded-xl border border-[#e5e8eb] text-[14px] text-[#191f28] bg-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+                    className="flex-1 px-3.5 py-2.5 rounded-md border border-[#E6E2D9] text-[14px] text-[#161614] bg-[#FAF9F6] placeholder:text-[#8C877E] outline-none focus:bg-white focus:border-[#161614] transition-colors"
                   />
                   <button
+                    type="button"
                     onClick={() => addTag(avoid, setAvoid, avoidInput, setAvoidInput, 2)}
                     disabled={avoid.length >= 2 || !avoidInput.trim()}
-                    className="px-3 py-3 rounded-xl bg-red-50 text-red-600 border border-red-200 hover:bg-red-100 transition-colors disabled:opacity-40"
+                    aria-label="피하고 싶은 방향 추가"
+                    className="px-3 py-2.5 rounded-md bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] hover:bg-[#EAE5DA] transition-colors disabled:opacity-40"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -282,9 +300,9 @@ function NewStudyGuideForm() {
                 {avoid.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {avoid.map((tag, i) => (
-                      <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-[12px] font-medium border border-red-200">
+                      <span key={i} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 text-rose-800 text-[12px] font-medium border border-rose-200">
                         {tag}
-                        <button onClick={() => removeTag(avoid, setAvoid, i)} className="hover:text-red-500">
+                        <button type="button" onClick={() => removeTag(avoid, setAvoid, i)} className="hover:text-rose-950">
                           <X className="w-3 h-3" />
                         </button>
                       </span>
@@ -293,24 +311,25 @@ function NewStudyGuideForm() {
                 )}
               </div>
             </div>
-          </div>
+          </section>
 
           {/* 생성 버튼 */}
           <div className="flex justify-end">
             <button
+              type="button"
               onClick={handleSubmit}
               disabled={!canSubmit}
-              className="flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-primary-500 to-blue-600 text-white text-[15px] font-bold shadow-md hover:shadow-lg hover:from-primary-600 hover:to-blue-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-7 py-3 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[14.5px] font-medium transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
                   <div className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                  생성 중...
+                  <span>생성 중...</span>
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4" />
-                  리더가이드 생성하기
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  <span>리더가이드 생성하기</span>
                 </>
               )}
             </button>

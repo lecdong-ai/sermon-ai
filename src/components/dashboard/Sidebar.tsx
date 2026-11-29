@@ -106,22 +106,22 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
   }
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#0F1629] border-r border-white/10 text-[#F8F6F1]">
+    <div className="flex flex-col h-full bg-[#F4F1EA] border-r border-[#E6E2D9] text-[#161614]">
       {/* Brand Header */}
-      <div className="px-4 py-4 border-b border-white/10 flex items-center justify-between gap-2">
+      <div className="px-4 py-4 border-b border-[#E6E2D9] flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => handleNavigate('/dashboard')}
           className="flex items-center gap-2.5 text-left group min-w-0"
         >
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#3B5BDB] to-[#4F46E5] flex items-center justify-center shadow-sm ring-1 ring-white/15 shrink-0">
-            <BookOpen className="w-4 h-4 text-[#F8F6F1]" />
+          <div className="w-8 h-8 rounded-md bg-[#161614] flex items-center justify-center shrink-0">
+            <BookOpen className="w-4 h-4 text-white" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-[15px] font-bold tracking-tight text-[#F8F6F1] group-hover:text-[#F5B942] transition-colors truncate">
+            <h1 className="font-editorial text-[15px] font-semibold tracking-[-0.015em] text-[#161614] group-hover:text-[#2F483B] transition-colors truncate">
               설교 대시보드
             </h1>
-            <p className="text-[11px] text-slate-400 leading-snug truncate break-keep">
+            <p className="text-[11px] text-[#8C877E] leading-snug truncate break-keep">
               목회 지식 지도 · 아카이브
             </p>
           </div>
@@ -132,7 +132,7 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
             type="button"
             onClick={onClose}
             aria-label="사이드바 닫기"
-            className="lg:hidden w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors shrink-0"
+            className="lg:hidden w-9 h-9 rounded-md flex items-center justify-center text-[#57534E] hover:text-[#161614] hover:bg-white border border-transparent hover:border-[#E6E2D9] transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -142,10 +142,10 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
       <UsagePanel />
 
       {/* Main Navigation */}
-      <nav className="flex-1 px-3 py-4 overflow-y-auto space-y-5 scrollbar-thin" aria-label="대시보드 메뉴">
+      <nav className="flex-1 px-3 py-4 overflow-y-auto space-y-5" aria-label="대시보드 메뉴">
         {MENU_GROUPS.map((group) => (
           <div key={group.id}>
-            <p className="px-3 mb-1.5 text-[11px] font-semibold tracking-wider text-slate-400/80 uppercase break-keep">
+            <p className="px-3 mb-1.5 text-[11px] font-medium tracking-[0.1em] text-[#8C877E] uppercase break-keep">
               {group.title}
             </p>
             <div className="space-y-0.5">
@@ -157,19 +157,20 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
                     key={menu.key}
                     type="button"
                     onClick={() => handleNavigate(menu.href)}
-                    className={`relative w-full text-left px-3 py-2.5 rounded-xl text-[13.5px] font-medium flex items-center gap-3 transition-all duration-150 break-keep ${
+                    className={`relative w-full text-left px-3 py-2.5 rounded-md text-[13.5px] flex items-center gap-3 transition-colors break-keep ${
                       active
-                        ? 'bg-[#151D33] text-[#F8F6F1] font-semibold ring-1 ring-white/10 shadow-sm'
-                        : 'text-slate-300/80 hover:bg-white/[0.04] hover:text-[#F8F6F1]'
+                        ? 'bg-white text-[#161614] font-semibold border border-[#E6E2D9] shadow-[0_1px_2px_rgba(22,22,20,0.03)]'
+                        : 'text-[#57534E] font-medium hover:bg-[#EAE5DA]/70 hover:text-[#161614] border border-transparent'
                     }`}
                   >
                     {active && (
-                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-[#F5B942]" />
+                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-sm bg-[#2F483B]" />
                     )}
                     <Icon
                       className={`w-4 h-4 shrink-0 transition-colors ${
-                        active ? 'text-[#F5B942]' : 'text-slate-400'
+                        active ? 'text-[#2F483B]' : 'text-[#8C877E]'
                       }`}
+                      aria-hidden="true"
                     />
                     <span className="truncate">{menu.label}</span>
                   </button>
@@ -180,23 +181,24 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
         ))}
 
         {isAdmin && (
-          <div className="pt-3 border-t border-white/10">
-            <p className="px-3 mb-1.5 text-[11px] font-semibold tracking-wider text-slate-400/80 uppercase">
+          <div className="pt-3 border-t border-[#E6E2D9]">
+            <p className="px-3 mb-1.5 text-[11px] font-medium tracking-[0.1em] text-[#8C877E] uppercase">
               관리자
             </p>
             <button
               type="button"
               onClick={() => handleNavigate('/admin')}
-              className={`relative w-full text-left px-3 py-2.5 rounded-xl text-[13.5px] font-medium flex items-center gap-3 transition-all ${
+              className={`relative w-full text-left px-3 py-2.5 rounded-md text-[13.5px] flex items-center gap-3 transition-colors ${
                 pathname?.startsWith('/admin')
-                  ? 'bg-[#151D33] text-[#F8F6F1] font-semibold ring-1 ring-white/10'
-                  : 'text-slate-300/80 hover:bg-white/[0.04] hover:text-[#F8F6F1]'
+                  ? 'bg-white text-[#161614] font-semibold border border-[#E6E2D9]'
+                  : 'text-[#57534E] font-medium hover:bg-[#EAE5DA]/70 hover:text-[#161614] border border-transparent'
               }`}
             >
               <ShieldCheck
                 className={`w-4 h-4 shrink-0 ${
-                  pathname?.startsWith('/admin') ? 'text-[#F5B942]' : 'text-slate-400'
+                  pathname?.startsWith('/admin') ? 'text-[#2F483B]' : 'text-[#8C877E]'
                 }`}
+                aria-hidden="true"
               />
               <span>관리자 패널</span>
             </button>
@@ -204,8 +206,8 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
         )}
 
         {/* Mobile cross-service quick switcher */}
-        <div className="pt-4 border-t border-white/10 lg:hidden">
-          <p className="px-3 mb-2 text-[11px] font-semibold tracking-wider text-[#F5B942]/90 uppercase">
+        <div className="pt-4 border-t border-[#E6E2D9] lg:hidden">
+          <p className="px-3 mb-2 text-[11px] font-medium tracking-[0.1em] text-[#8C877E] uppercase">
             Bunker 목양 다른 도구
           </p>
           <div className="grid grid-cols-2 gap-1.5 px-1">
@@ -216,9 +218,9 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
                   key={tool.id}
                   href={tool.href}
                   onClick={() => onClose?.()}
-                  className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] text-[12px] font-medium text-slate-200 transition-colors break-keep"
+                  className="flex items-center gap-2 px-2.5 py-2 rounded-md bg-white hover:bg-[#FAF9F6] border border-[#E6E2D9] text-[12px] font-medium text-[#161614] transition-colors break-keep"
                 >
-                  <Icon className="w-3.5 h-3.5 text-[#F5B942] shrink-0" />
+                  <Icon className="w-3.5 h-3.5 text-[#2F483B] shrink-0" aria-hidden="true" />
                   <span className="truncate">{tool.shortLabel}</span>
                 </Link>
               )
@@ -228,13 +230,13 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
       </nav>
 
       {/* Footer */}
-      <div className="px-3 py-3 border-t border-white/10 bg-[#0B1020]/50">
+      <div className="px-3 py-3 border-t border-[#E6E2D9] bg-[#F4F1EA]">
         <Link
           href="/"
           onClick={() => onClose?.()}
-          className="w-full px-3 py-2.5 text-[12.5px] font-medium text-slate-300 hover:text-[#F8F6F1] hover:bg-white/[0.05] rounded-xl transition-colors flex items-center gap-2 group"
+          className="w-full px-3 py-2 text-[12.5px] font-medium text-[#57534E] hover:text-[#161614] hover:bg-white rounded-md transition-colors flex items-center gap-2 group"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#F5B942] group-hover:-translate-x-0.5 transition-all" />
+          <ArrowLeft className="w-3.5 h-3.5 text-[#8C877E] group-hover:text-[#161614] group-hover:-translate-x-0.5 transition-all" />
           <span>Bunker 목양 홈</span>
         </Link>
       </div>
@@ -252,11 +254,11 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#161614]/35 backdrop-blur-[2px]"
             onClick={onClose}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-72 max-w-[85vw] h-full shadow-2xl">
+          <aside className="relative z-10 w-72 max-w-[85vw] h-full shadow-xl border-r border-[#E6E2D9]">
             {sidebarContent}
           </aside>
         </div>
