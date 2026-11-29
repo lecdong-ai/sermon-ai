@@ -1,8 +1,7 @@
 'use client'
 
 import { Suspense, useEffect, useState, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import {
   AlertCircle,
@@ -11,7 +10,9 @@ import {
   LayoutGrid,
   List,
   Upload,
-  Sparkles,
+  Presentation,
+  ChevronLeft,
+  Share2,
 } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import ResultTabs from '@/components/school/workspace/ResultTabs'
@@ -29,28 +30,27 @@ const ShortsScriptSection = dynamic(() => import('@/components/school/workspace/
 const WorkspaceSidebar = dynamic(() => import('@/components/school/workspace/WorkspaceSidebar'), { ssr: false })
 
 const TABS = [
-  { id: 'summary', label: '📄 요약' },
-  { id: 'groupDiscussion', label: '💬 나눔' },
-  { id: 'cardNews', label: '🎴 카드뉴스' },
-  { id: 'sermonScript', label: '🎙️ 설교대본' },
-  { id: 'shortsScript', label: '📱 쇼츠대본' },
+  { id: 'summary', label: '설교 요약' },
+  { id: 'groupDiscussion', label: '나눔 자료' },
+  { id: 'cardNews', label: '카드뉴스' },
+  { id: 'sermonScript', label: '설교대본' },
+  { id: 'shortsScript', label: '쇼츠대본' },
 ]
 
 type ViewMode = 'tabs' | 'all'
 
 export default function Page() {
   return (
-    <Suspense fallback={
-      <div className="flex items-center justify-center min-h-[70vh] bg-[#fbfaf7]">
-        <div className="bg-white border border-[#e4e2dd] p-8 rounded-xl text-center max-w-xs w-full shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <div className="relative w-10 h-10 mx-auto mb-4">
-            <div className="absolute inset-0 rounded-full border-2 border-[#e4e2dd]" />
-            <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#8d7a5b] animate-spin" />
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center min-h-[70vh] bg-[#FAF9F6]">
+          <div className="bg-white border border-[#E6E2D9] p-8 rounded-md text-center max-w-xs w-full">
+            <div className="w-8 h-8 mx-auto mb-3 rounded-full border-2 border-[#E6E2D9] border-t-[#161614] animate-spin" />
+            <p className="text-[13.5px] font-medium text-[#57534E]">워크스페이스 준비 중...</p>
           </div>
-          <p className="text-[14px] font-medium text-[#8a8580]">워크스페이스 준비 중...</p>
         </div>
-      </div>
-    }>
+      }
+    >
       <WorkspacePage />
     </Suspense>
   )
@@ -98,7 +98,6 @@ function WorkspacePage() {
 
   const loadSermon = useCallback(async () => {
     if (!sermonId) {
-      // sermonId가 없으면 대시보드 모드 (목록 + 통계)
       setLoading(false)
       setError(null)
       setSermon(null)
@@ -152,9 +151,9 @@ function WorkspacePage() {
         throw new Error(data.error || '생성 실패')
       }
       const { success, ...newResult } = data
-      setSermon((prev) => prev ? { ...prev, result: { ...prev.result, ...newResult } } : prev)
+      setSermon((prev) => (prev ? { ...prev, result: { ...prev.result, ...newResult } } : prev))
       setGenerationStates((prev) => ({ ...prev, [item]: { status: 'done' } }))
-      setToast({ visible: true, message: '분석 완료!', type: 'success' })
+      setToast({ visible: true, message: '정리가 완료되었습니다.', type: 'success' })
     } catch (err: any) {
       setGenerationStates((prev) => ({
         ...prev,
@@ -177,7 +176,7 @@ function WorkspacePage() {
         return
       }
       if (kakaoLoaded && (window as any).Kakao?.Share) {
-        (window as any).Kakao.Share.sendDefault({
+        ;(window as any).Kakao.Share.sendDefault({
           objectType: 'feed',
           content: {
             title: sermon?.title || '설교 콘텐츠',
@@ -189,7 +188,7 @@ function WorkspacePage() {
         return
       }
       await navigator.clipboard.writeText(url)
-      setToast({ visible: true, message: '링크가 복사되었습니다!', type: 'success' })
+      setToast({ visible: true, message: '링크가 복사되었습니다.', type: 'success' })
     } catch {}
   }
 
@@ -198,13 +197,10 @@ function WorkspacePage() {
     router.push(`/school/workspace?id=${newSermonId}`)
   }
 
-  // 대시보드 모드: sermonId가 없을 때 목록 + 통계 페이지 표시
   if (!sermonId) {
     return (
       <>
-        <WorkspaceDashboard
-          onUpload={() => setShowUploadModal(true)}
-        />
+        <WorkspaceDashboard onUpload={() => setShowUploadModal(true)} />
         <Toast
           message={toast.message}
           type={toast.type}
@@ -220,16 +216,12 @@ function WorkspacePage() {
     )
   }
 
-  // 작업 모드: sermonId가 있을 때 로딩/에러/워크스페이스 표시
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[70vh] bg-[#fbfaf7]">
-        <div className="bg-white border border-[#e4e2dd] p-8 rounded-xl text-center max-w-xs w-full shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-          <div className="relative w-10 h-10 mx-auto mb-4">
-            <div className="absolute inset-0 rounded-full border-2 border-[#e4e2dd]" />
-            <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#8d7a5b] animate-spin" />
-          </div>
-          <p className="text-[14px] font-medium text-[#8a8580]">콘텐츠를 불러오는 중...</p>
+      <div className="flex items-center justify-center min-h-[70vh] bg-[#FAF9F6]">
+        <div className="bg-white border border-[#E6E2D9] p-8 rounded-md text-center max-w-xs w-full">
+          <div className="w-8 h-8 mx-auto mb-3 rounded-full border-2 border-[#E6E2D9] border-t-[#161614] animate-spin" />
+          <p className="text-[13.5px] font-medium text-[#57534E]">콘텐츠를 불러오는 중...</p>
         </div>
       </div>
     )
@@ -237,33 +229,39 @@ function WorkspacePage() {
 
   if (error) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-16 text-center">
-        <div className="bg-white border border-[#e4e2dd] p-8 md:p-10 rounded-2xl shadow-xl">
-          <div className="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center mx-auto mb-5 shadow-sm">
-            <AlertCircle className="w-7 h-7 text-rose-500 animate-pulse" />
+      <div className="max-w-lg mx-auto px-5 py-16 text-center">
+        <div className="bg-white border border-[#E6E2D9] p-8 sm:p-10 rounded-md space-y-5">
+          <div className="w-12 h-12 rounded-md bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-center mx-auto">
+            <AlertCircle className="w-6 h-6 text-[#991B1B]" />
           </div>
-          <h2 className="font-extrabold text-[20px] text-slate-800 mb-2">설교를 불러올 수 없습니다</h2>
-          <p className="text-[15px] text-slate-500 mb-6 leading-relaxed">{error}</p>
-          <div className="flex items-center justify-center gap-3">
+          <div className="space-y-1.5">
+            <h2 className="font-editorial text-[1.25rem] font-semibold text-[#161614]">
+              설교를 불러올 수 없습니다
+            </h2>
+            <p className="text-[14px] text-[#57534E] leading-relaxed">{error}</p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <button
+              type="button"
               onClick={() => router.push('/school/workspace')}
-              className="inline-flex items-center gap-2 rounded-xl bg-white border border-[#e4e2dd] text-[#4a4744] px-5 py-3 text-[14px] font-bold hover:bg-[#fbfaf7] transition-all"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-md bg-white border border-[#E6E2D9] text-[#161614] px-4 py-2 text-[13.5px] font-medium hover:bg-[#F4F1EA] transition-colors"
             >
               목록으로
             </button>
             <button
+              type="button"
               onClick={loadSermon}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-3 text-[15px] font-bold hover:from-blue-700 hover:to-indigo-700 active:scale-[0.98] transition-all duration-200 shadow-md shadow-blue-500/10"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-md bg-[#161614] text-white px-5 py-2 text-[13.5px] font-medium hover:bg-[#2C2C28] transition-colors"
             >
               <RefreshCw className="w-4 h-4" />
-              다시 불러오기
+              <span>다시 불러오기</span>
             </button>
             <Link
               href="/school/ppt-studio"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-navy-700 to-navy-500 text-white px-6 py-3 text-[15px] font-bold hover:from-navy-800 hover:to-navy-600 active:scale-[0.98] transition-all duration-200 shadow-button"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-md border border-[#E6E2D9] bg-[#F4F1EA] text-[#161614] px-4 py-2 text-[13.5px] font-medium hover:bg-[#E6E2D9]/60 transition-colors"
             >
-              <Sparkles className="w-4 h-4" />
-              AI PPT 만들기
+              <Presentation className="w-4 h-4" />
+              <span>PPT 스튜디오</span>
             </Link>
           </div>
         </div>
@@ -272,12 +270,9 @@ function WorkspacePage() {
   }
 
   if (!sermon) {
-    // sermonId가 있지만 설교를 불러오지 못한 경우 → 대시보드로 폴백
     return (
       <>
-        <WorkspaceDashboard
-          onUpload={() => setShowUploadModal(true)}
-        />
+        <WorkspaceDashboard onUpload={() => setShowUploadModal(true)} />
         <Toast
           message={toast.message}
           type={toast.type}
@@ -303,7 +298,7 @@ function WorkspacePage() {
       return (
         <GenerateButton
           itemId={tabId as GenerationItem}
-          label={TABS.find((t) => t.id === tabId)?.label.replace(/^[^\s]+\s/, '') || ''}
+          label={TABS.find((t) => t.id === tabId)?.label || ''}
           status={status}
           error={state?.error}
           onGenerate={handleGenerate}
@@ -316,7 +311,12 @@ function WorkspacePage() {
       case 'summary':
         return result.summary ? <SummarySection data={result.summary} /> : null
       case 'groupDiscussion':
-        return result.groupDiscussion ? <GroupDiscussionSection data={result.groupDiscussion} passageText={result.summary?.passage_text || ''} /> : null
+        return result.groupDiscussion ? (
+          <GroupDiscussionSection
+            data={result.groupDiscussion}
+            passageText={result.summary?.passage_text || ''}
+          />
+        ) : null
       case 'cardNews':
         return result.cardNews ? <CardNewsSection data={result.cardNews} /> : null
       case 'sermonScript':
@@ -329,132 +329,128 @@ function WorkspacePage() {
   }
 
   return (
-    <div className="flex justify-center min-h-[calc(100vh-4rem)] relative bg-[#fbfaf7]">
-      <div className="flex w-full max-w-7xl z-10">
-      {/* 사이드바 */}
-      <WorkspaceSidebar
-        sermon={sermon}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        open={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-      />
+    <div className="flex justify-center min-h-[calc(100vh-4.5rem)] relative bg-[#FAF9F6] text-[#161614] break-keep">
+      <div className="flex w-full max-w-7xl">
+        <WorkspaceSidebar
+          sermon={sermon}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          open={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+        />
 
-      {/* 메인 컨텐츠 */}
-      <div className="flex-1 min-w-0">
-        <div className="max-w-4xl mx-auto px-4 py-8">
-          {/* 상단 헤더 */}
-          <div className="flex items-center gap-4 mb-8 p-6 bg-white border border-[#e4e2dd] rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
-            {/* 워크스페이스 홈으로 */}
-            <button
-              onClick={() => router.push('/school/workspace')}
-              className="w-10 h-10 rounded-lg bg-white border border-[#e4e2dd] flex items-center justify-center hover:bg-[#fbfaf7] active:scale-95 transition-all duration-200 shrink-0"
-              title="워크스페이스 홈"
-            >
-              <svg className="w-5 h-5 text-[#4a4744]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            {/* 모바일 햄버거 */}
-            <button
-              onClick={() => setSidebarOpen(true)}
-              className="w-10 h-10 rounded-lg bg-white border border-[#e4e2dd] flex items-center justify-center hover:bg-[#fbfaf7] active:scale-95 transition-all duration-200 lg:hidden"
-            >
-              <Menu className="w-5 h-5 text-[#4a4744]" />
-            </button>
+        <div className="flex-1 min-w-0">
+          <div className="max-w-4xl mx-auto px-5 py-8">
+            {/* 상단 헤더 */}
+            <div className="flex items-start sm:items-center gap-3.5 mb-8 p-5 sm:p-6 bg-white border border-[#E6E2D9] rounded-md">
+              <button
+                type="button"
+                onClick={() => router.push('/school/workspace')}
+                className="w-11 h-11 rounded-md bg-white border border-[#E6E2D9] flex items-center justify-center hover:bg-[#FAF9F6] transition-colors shrink-0"
+                title="워크스페이스 목록"
+                aria-label="워크스페이스 목록으로"
+              >
+                <ChevronLeft className="w-5 h-5 text-[#161614]" />
+              </button>
 
-            <div className="flex-1 min-w-0">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div>
-                  <h1 className="text-lg sm:text-xl font-bold text-[#2c2a29] truncate tracking-tight">
-                    {sermon.title || '설교 워크스페이스'}
-                  </h1>
-                  {sermon.passage && (
-                    <p className="text-[13px] font-medium text-[#8a8580] mt-1 select-all">{sermon.passage}</p>
-                  )}
-                </div>
-                <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                  <Link
-                    href={`/school/ppt-studio${sermonId ? `?id=${sermonId}` : ''}`}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-gradient-to-r from-navy-700 to-navy-500 text-white text-[13px] font-bold hover:from-navy-800 hover:to-navy-600 active:scale-[0.98] transition-all duration-200 shadow-button"
-                    title="GPT-5.5 + gpt-image-1로 전문가급 PPT 제작"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    <span className="hidden sm:inline">AI PPT 만들기</span>
-                    <span className="sm:hidden">PPT</span>
-                  </Link>
-                  <button
-                    onClick={handleShare}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-[#e4e2dd] text-[#4a4744] text-[13px] font-medium hover:bg-[#fbfaf7] active:scale-[0.98] transition-all duration-200"
-                  >
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                    </svg>
-                    <span>공유</span>
-                  </button>
-                  <button
-                    onClick={() => setShowUploadModal(true)}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#8d7a5b] text-white text-[13px] font-medium hover:bg-[#7a694e] active:scale-[0.98] transition-all duration-200"
-                  >
-                    <Upload className="w-4 h-4" />
-                    <span>설교원고 업로드</span>
-                  </button>
-                  <button
-                    onClick={() => setViewMode(viewMode === 'tabs' ? 'all' : 'tabs')}
-                    className="w-9 h-9 rounded-lg bg-white border border-[#e4e2dd] hover:bg-[#fbfaf7] flex items-center justify-center active:scale-95 transition-all duration-200"
-                    title={viewMode === 'tabs' ? '전체 보기' : '탭으로 보기'}
-                  >
-                    {viewMode === 'tabs' ? (
-                      <LayoutGrid className="w-4 h-4 text-[#8a8580]" />
-                    ) : (
-                      <List className="w-4 h-4 text-[#8a8580]" />
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                className="w-11 h-11 rounded-md bg-white border border-[#E6E2D9] flex items-center justify-center hover:bg-[#FAF9F6] transition-colors lg:hidden shrink-0"
+                aria-label="사이드바 열기"
+              >
+                <Menu className="w-5 h-5 text-[#161614]" />
+              </button>
+
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="min-w-0">
+                    <h1 className="font-editorial text-[1.25rem] sm:text-[1.45rem] font-semibold text-[#161614] truncate">
+                      {sermon.title || '설교 워크스페이스'}
+                    </h1>
+                    {sermon.passage && (
+                      <p className="text-[13px] text-[#57534E] mt-1 select-all">{sermon.passage}</p>
                     )}
-                  </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <Link
+                      href={`/school/ppt-studio${sermonId ? `?id=${sermonId}` : ''}`}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-md border border-[#E6E2D9] bg-[#F4F1EA] hover:bg-[#E6E2D9]/60 text-[#161614] text-[13px] font-medium transition-colors"
+                    >
+                      <Presentation className="w-4 h-4 text-[#2F483B]" />
+                      <span className="hidden sm:inline">PPT 만들기</span>
+                      <span className="sm:hidden">PPT</span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-md bg-white border border-[#E6E2D9] text-[#161614] text-[13px] font-medium hover:bg-[#FAF9F6] transition-colors"
+                    >
+                      <Share2 className="w-4 h-4 text-[#57534E]" />
+                      <span>공유</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowUploadModal(true)}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13px] font-medium transition-colors"
+                    >
+                      <Upload className="w-4 h-4" />
+                      <span>원고 업로드</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setViewMode(viewMode === 'tabs' ? 'all' : 'tabs')}
+                      className="w-11 h-11 rounded-md bg-white border border-[#E6E2D9] hover:bg-[#FAF9F6] flex items-center justify-center transition-colors"
+                      title={viewMode === 'tabs' ? '전체 보기' : '탭으로 보기'}
+                      aria-label={viewMode === 'tabs' ? '전체 보기' : '탭으로 보기'}
+                    >
+                      {viewMode === 'tabs' ? (
+                        <LayoutGrid className="w-4 h-4 text-[#57534E]" />
+                      ) : (
+                        <List className="w-4 h-4 text-[#57534E]" />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* 탭 */}
-          {viewMode === 'tabs' && (
-            <div className="mb-6">
-              <ResultTabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} />
-            </div>
-          )}
-
-          {/* 컨텐츠 */}
-          <div>
-            {viewMode === 'tabs' ? (
-              <div key={activeTab}>
-                {renderSection(activeTab)}
-              </div>
-            ) : (
-              <div className="space-y-6">
-                {TABS.map((tab) => (
-                  <div key={tab.id}>
-                    {renderSection(tab.id)}
-                  </div>
-                ))}
+            {viewMode === 'tabs' && (
+              <div className="mb-6">
+                <ResultTabs tabs={TABS} activeTab={activeTab} onChange={setActiveTab} />
               </div>
             )}
+
+            <div>
+              {viewMode === 'tabs' ? (
+                <div key={activeTab}>{renderSection(activeTab)}</div>
+              ) : (
+                <div className="space-y-6">
+                  {TABS.map((tab) => (
+                    <div key={tab.id}>{renderSection(tab.id)}</div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* 토스트 */}
-      <Toast
-        message={toast.message}
-        type={toast.type}
-        visible={toast.visible}
-        onClose={() => setToast((prev) => ({ ...prev, visible: false }))}
-      />
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          visible={toast.visible}
+          onClose={() => setToast((prev) => ({ ...prev, visible: false }))}
+        />
 
-      {/* 업로드 모달 */}
-      <UploadModal
-        showUploadModal={showUploadModal}
-        setShowUploadModal={setShowUploadModal}
-        handleUploadSuccess={handleUploadSuccess}
-      />
+        <UploadModal
+          showUploadModal={showUploadModal}
+          setShowUploadModal={setShowUploadModal}
+          handleUploadSuccess={handleUploadSuccess}
+        />
       </div>
     </div>
   )

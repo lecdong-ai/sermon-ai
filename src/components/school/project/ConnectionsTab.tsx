@@ -67,9 +67,9 @@ interface ConnectionAnalysis {
 }
 
 const SEVERITY_META: Record<Severity, { color: string; bg: string; border: string; dot: string; label: string; order: number }> = {
-  critical: { color: 'text-red-300', bg: 'bg-red-500/10', border: 'border-red-500/30', dot: 'bg-red-400', label: '즉시 보완', order: 0 },
-  recommended: { color: 'text-amber-300', bg: 'bg-amber-500/10', border: 'border-amber-500/30', dot: 'bg-amber-400', label: '권장', order: 1 },
-  optional: { color: 'text-slate-400', bg: 'bg-white/5', border: 'border-white/10', dot: 'bg-slate-500', label: '참고', order: 2 },
+  critical: { color: 'text-[#991B1B]', bg: 'bg-red-500/10', border: 'border-red-500/30', dot: 'bg-red-400', label: '즉시 보완', order: 0 },
+  recommended: { color: 'text-[#854D0E]', bg: 'bg-amber-500/10', border: 'border-amber-500/30', dot: 'bg-amber-400', label: '권장', order: 1 },
+  optional: { color: 'text-[#57534E]', bg: 'bg-[#FAF9F6]', border: 'border-[#E6E2D9]', dot: 'bg-slate-500', label: '참고', order: 2 },
 }
 
 function getSectionRole(label: string): SectionRole {
@@ -98,10 +98,10 @@ function calcSectionScore(role: SectionRole, s: SectionAnalysis, greekWords: Gre
 }
 
 const SCORE_COLORS = {
-  strong: { bg: 'bg-emerald-500/10 border-emerald-500/20', dot: 'bg-emerald-400', text: 'text-emerald-300', label: '강력' },
-  ok: { bg: 'bg-blue-500/10 border-blue-500/20', dot: 'bg-blue-400', text: 'text-blue-300', label: '양호' },
-  weak: { bg: 'bg-amber-500/10 border-amber-500/20', dot: 'bg-amber-400', text: 'text-amber-300', label: '미흡' },
-  empty: { bg: 'bg-white/5 border-white/5', dot: 'bg-slate-600', text: 'text-slate-500', label: '없음' },
+  strong: { bg: 'bg-emerald-500/10 border-emerald-500/20', dot: 'bg-emerald-400', text: 'text-[#2F483B]', label: '강력' },
+  ok: { bg: 'bg-blue-500/10 border-blue-500/20', dot: 'bg-blue-400', text: 'text-[#1E40AF]', label: '양호' },
+  weak: { bg: 'bg-amber-500/10 border-amber-500/20', dot: 'bg-amber-400', text: 'text-[#854D0E]', label: '미흡' },
+  empty: { bg: 'bg-[#FAF9F6] border-[#E6E2D9]', dot: 'bg-slate-600', text: 'text-[#8C877E]', label: '없음' },
 }
 
 export default function ConnectionsTab({ project }: Props) {
@@ -414,20 +414,20 @@ export default function ConnectionsTab({ project }: Props) {
 
       {/* ─── 헤더: 전체 리포트 요약 ─── */}
       {hasAnyData ? (
-        <div className="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 rounded-xl p-6">
+        <div className="bg-[#F4F1EA] border border-[#E6E2D9] rounded-xl p-6">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <div className="text-[10px] font-semibold text-indigo-400 uppercase tracking-widest mb-1">설교 연결 분석 리포트</div>
-              <h2 className="text-lg font-bold text-white">{project.title}</h2>
+              <div className="text-[10px] font-semibold text-[#2F483B] uppercase tracking-widest mb-1">설교 연결 분석 리포트</div>
+              <h2 className="text-lg font-bold text-[#161614]">{project.title}</h2>
             </div>
             <div className="text-right">
               <div className={`text-2xl font-bold ${
                 analysis.overallScore >= 80 ? 'text-emerald-400' :
-                analysis.overallScore >= 50 ? 'text-amber-400' : 'text-red-400'
+                analysis.overallScore >= 50 ? 'text-[#854D0E]' : 'text-[#991B1B]'
               }`}>
                 {analysis.overallScore}%
               </div>
-              <div className="text-[10px] text-slate-500">연결 완성도</div>
+              <div className="text-[10px] text-[#8C877E]">연결 완성도</div>
             </div>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -460,30 +460,30 @@ export default function ConnectionsTab({ project }: Props) {
           </div>
         </div>
       ) : (
-        <div className="bg-white/5 border border-white/10 rounded-xl p-10 text-center">
-          <p className="text-sm text-slate-500 font-medium">분석할 데이터가 없습니다</p>
-          <p className="text-[11px] text-slate-600 mt-1">성경 연구, 설교 준비, 설교 작성 탭에서 먼저 작업해주세요</p>
+        <div className="bg-[#FAF9F6] border border-[#E6E2D9] rounded-xl p-10 text-center">
+          <p className="text-sm text-[#8C877E] font-medium">분석할 데이터가 없습니다</p>
+          <p className="text-[11px] text-[#8C877E] mt-1">성경 연구, 설교 준비, 설교 작성 탭에서 먼저 작업해주세요</p>
         </div>
       )}
 
       {/* ─── 대지 연결 매트릭스 ─── */}
       {analysis.sections.length > 0 && (
-        <div className="bg-[#04060f]/60 rounded-xl border border-white/5 p-5">
+        <div className="bg-white rounded-xl border border-[#E6E2D9] p-5">
           <div className="flex items-center justify-between mb-4">
-            <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest">대지 연결 매트릭스</div>
-            <span className="text-[10px] text-slate-600">각 섹션이 원어·예화·참고자료와 연결된 정도</span>
+            <div className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest">대지 연결 매트릭스</div>
+            <span className="text-[10px] text-[#8C877E]">각 섹션이 원어·예화·참고자료와 연결된 정도</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-[11px]">
               <thead>
-                <tr className="border-b border-white/5">
-                  <th className="text-left py-2 pr-4 text-slate-500 font-medium">섹션</th>
-                  <th className="text-center py-2 px-2 text-slate-500 font-medium min-w-[60px]">분량</th>
-                  <th className="text-center py-2 px-2 text-slate-500 font-medium min-w-[60px]">원어</th>
-                  <th className="text-center py-2 px-2 text-slate-500 font-medium min-w-[60px]">예화</th>
-                  <th className="text-center py-2 px-2 text-slate-500 font-medium min-w-[60px]">참고</th>
-                  <th className="text-center py-2 px-2 text-slate-500 font-medium min-w-[60px]">적용</th>
-                  <th className="text-center py-2 pl-2 text-slate-500 font-medium min-w-[60px]">평가</th>
+                <tr className="border-b border-[#E6E2D9]">
+                  <th className="text-left py-2 pr-4 text-[#8C877E] font-medium">섹션</th>
+                  <th className="text-center py-2 px-2 text-[#8C877E] font-medium min-w-[60px]">분량</th>
+                  <th className="text-center py-2 px-2 text-[#8C877E] font-medium min-w-[60px]">원어</th>
+                  <th className="text-center py-2 px-2 text-[#8C877E] font-medium min-w-[60px]">예화</th>
+                  <th className="text-center py-2 px-2 text-[#8C877E] font-medium min-w-[60px]">참고</th>
+                  <th className="text-center py-2 px-2 text-[#8C877E] font-medium min-w-[60px]">적용</th>
+                  <th className="text-center py-2 pl-2 text-[#8C877E] font-medium min-w-[60px]">평가</th>
                 </tr>
               </thead>
               <tbody>
@@ -494,47 +494,47 @@ export default function ConnectionsTab({ project }: Props) {
                   return (
                     <tr
                       key={s.id}
-                      className={`border-b border-white/5 hover:bg-white/[0.02] cursor-pointer transition-colors ${
-                        selectedSection === s.id ? 'bg-indigo-500/5' : ''
+                      className={`border-b border-[#E6E2D9] hover:bg-[#FAF9F6] cursor-pointer transition-colors ${
+                        selectedSection === s.id ? 'bg-[#F4F1EA]' : ''
                       }`}
                       onClick={() => {
                         setSelectedSection(selectedSection === s.id ? null : s.id)
-                        router.push(`/projects/${project.id}?tab=manuscript`)
+                        router.push(`/school/projects/${project.id}?tab=manuscript`)
                       }}
                     >
                       <td className="py-3 pr-4">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-medium text-white">{s.label}</span>
+                          <span className="text-xs font-medium text-[#161614]">{s.label}</span>
                           {s.hasPassage && (
-                            <span className="text-[9px] text-indigo-400 bg-indigo-500/10 px-1 py-0.5 rounded">본문</span>
+                            <span className="text-[9px] text-[#2F483B] bg-[#F4F1EA] px-1 py-0.5 rounded">본문</span>
                           )}
                         </div>
                         {s.wordCount === 0 && (
-                          <span className="text-[10px] text-slate-600">작성 전</span>
+                          <span className="text-[10px] text-[#8C877E]">작성 전</span>
                         )}
                       </td>
-                      <td className="text-center py-3 px-2 text-slate-400">{s.wordCount > 0 ? `${s.wordCount}자` : '—'}</td>
+                      <td className="text-center py-3 px-2 text-[#57534E]">{s.wordCount > 0 ? `${s.wordCount}자` : '—'}</td>
                       <td className="text-center py-3 px-2">
                         {greekTotal > 0 ? (
-                          <span className={greekFound > 0 ? 'text-emerald-400' : 'text-slate-600'}>
+                          <span className={greekFound > 0 ? 'text-emerald-400' : 'text-[#8C877E]'}>
                             {greekFound}/{greekTotal}
                           </span>
-                        ) : <span className="text-slate-600">—</span>}
+                        ) : <span className="text-[#8C877E]">—</span>}
                       </td>
                       <td className="text-center py-3 px-2">
-                        <span className={s.illustrationCount > 0 ? 'text-emerald-400' : 'text-slate-600'}>
+                        <span className={s.illustrationCount > 0 ? 'text-emerald-400' : 'text-[#8C877E]'}>
                           {s.illustrationCount > 0 ? `${s.illustrationCount}개` : '—'}
                         </span>
                       </td>
                       <td className="text-center py-3 px-2">
-                        <span className={s.referenceCount > 0 ? 'text-emerald-400' : 'text-slate-600'}>
+                        <span className={s.referenceCount > 0 ? 'text-emerald-400' : 'text-[#8C877E]'}>
                           {s.referenceCount > 0 ? `${s.referenceCount}개` : '—'}
                         </span>
                       </td>
                       <td className="text-center py-3 px-2">
                         {s.connectedApp
                           ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 mx-auto" />
-                          : <span className="text-slate-600">—</span>
+                          : <span className="text-[#8C877E]">—</span>
                         }
                       </td>
                       <td className="text-center py-3 pl-2">
@@ -554,10 +554,10 @@ export default function ConnectionsTab({ project }: Props) {
 
       {/* ─── 원어 사용 맵 ─── */}
       {allGreek.length > 0 && (
-        <div className="bg-[#04060f]/60 rounded-xl border border-white/5 p-5">
+        <div className="bg-white rounded-xl border border-[#E6E2D9] p-5">
           <div className="flex items-center justify-between mb-3">
-            <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest">원어 사용 맵</div>
-            <span className="text-[10px] text-slate-600">
+            <div className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest">원어 사용 맵</div>
+            <span className="text-[10px] text-[#8C877E]">
               {analysis.greekUsages.filter(g => g.used).length}/{allGreek.length} 사용됨
             </span>
           </div>
@@ -568,18 +568,18 @@ export default function ConnectionsTab({ project }: Props) {
                 className={`rounded-xl border p-3 transition-all ${
                   g.used
                     ? 'bg-emerald-500/5 border-emerald-500/20'
-                    : 'bg-white/5 border-white/10 opacity-60'
+                    : 'bg-[#FAF9F6] border-[#E6E2D9] opacity-60'
                 }`}
               >
                 <div className="flex items-center gap-2 mb-1">
                   <span className={`w-1.5 h-1.5 rounded-full ${g.used ? 'bg-emerald-400' : 'bg-slate-600'}`} />
-                  <span className="text-sm font-greek text-white">{g.greek}</span>
-                  <span className="text-[10px] text-slate-400 font-medium">{g.word}</span>
+                  <span className="text-sm font-greek text-[#161614]">{g.greek}</span>
+                  <span className="text-[10px] text-[#57534E] font-medium">{g.word}</span>
                   {!g.used && (
-                    <span className="ml-auto text-[9px] text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded font-bold">미사용</span>
+                    <span className="ml-auto text-[9px] text-[#854D0E] bg-amber-500/10 px-1.5 py-0.5 rounded font-bold">미사용</span>
                   )}
                 </div>
-                <p className="text-[10px] text-slate-400 leading-relaxed mb-1">{g.meaning}</p>
+                <p className="text-[10px] text-[#57534E] leading-relaxed mb-1">{g.meaning}</p>
                 {g.usedInSections.length > 0 && (
                   <div className="flex flex-wrap gap-1">
                     {g.usedInSections.map(label => (
@@ -597,14 +597,14 @@ export default function ConnectionsTab({ project }: Props) {
 
       {/* ─── 연결 네트워크 그래프 ─── */}
       {hasAnyData && (
-        <div className="bg-[#04060f]/60 rounded-xl border border-white/5 p-5">
+        <div className="bg-white rounded-xl border border-[#E6E2D9] p-5">
           <div className="flex items-center justify-between mb-3">
-            <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest">연결 네트워크</div>
+            <div className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-widest">연결 네트워크</div>
             <div className="flex items-center gap-3">
               {Object.keys(dragPositions).length > 0 && (
                 <button
                   onClick={() => setDragPositions({})}
-                  className="text-[10px] text-indigo-400 hover:text-indigo-300 transition-colors"
+                  className="text-[10px] text-[#2F483B] hover:text-[#2F483B] transition-colors"
                 >
                   위치 초기화
                 </button>
@@ -612,15 +612,15 @@ export default function ConnectionsTab({ project }: Props) {
               {pinnedNode && (
                 <button
                   onClick={() => setPinnedNode(null)}
-                  className="text-[10px] text-amber-400 hover:text-amber-300 transition-colors"
+                  className="text-[10px] text-[#854D0E] hover:text-[#854D0E] transition-colors"
                 >
                   선택 해제
                 </button>
               )}
-              <span className="text-[10px] text-slate-600">드래그로 이동 · 클릭으로 연결 고정</span>
+              <span className="text-[10px] text-[#8C877E]">드래그로 이동 · 클릭으로 연결 고정</span>
             </div>
           </div>
-          <div className="relative h-[400px] bg-[#04060f]/60 rounded-xl overflow-hidden border border-white/5">
+          <div className="relative h-[400px] bg-white rounded-xl overflow-hidden border border-[#E6E2D9]">
             <svg ref={svgRef} viewBox="0 0 600 400" className="w-full h-full select-none"
               onClick={() => pinnedNode && setPinnedNode(null)}
               style={{ cursor: isDragging ? 'grabbing' : 'default' }}>
@@ -632,15 +632,15 @@ export default function ConnectionsTab({ project }: Props) {
                 activeNode={activeNode}
                 onHover={(id) => { if (!dragStateRef.current) setHoveredNode(id) }}
                 onPin={setPinnedNode}
-                onSectionClick={(sectionId) => router.push(`/projects/${project.id}?tab=manuscript&section=${sectionId}`)}
+                onSectionClick={(sectionId) => router.push(`/school/projects/${project.id}?tab=manuscript&section=${sectionId}`)}
                 dragPositions={dragPositions}
                 wasDraggingRef={wasDraggingRef}
                 dragStateRef={dragStateRef}
                 svgRef={svgRef}
               />
             </svg>
-            <div className="absolute bottom-3 left-4 flex gap-4 text-[10px] text-slate-500">
-              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-indigo-500" />섹션</span>
+            <div className="absolute bottom-3 left-4 flex gap-4 text-[10px] text-[#8C877E]">
+              <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#F4F1EA]" />섹션</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-500" />원어</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-amber-500" />예화</span>
               <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-blue-500" />참고</span>
@@ -655,23 +655,23 @@ export default function ConnectionsTab({ project }: Props) {
         const groups: Record<Severity, typeof sorted> = { critical: [], recommended: [], optional: [] }
         sorted.forEach(w => groups[w.severity].push(w))
         return (
-          <div className="bg-[#04060f]/60 rounded-xl border border-white/5 p-5">
+          <div className="bg-white rounded-xl border border-[#E6E2D9] p-5">
             <div className="flex items-center gap-2 mb-4">
-              <AlertCircle className="w-4 h-4 text-amber-400" />
-              <div className="text-[10px] font-semibold text-amber-400 uppercase tracking-widest">개선 포인트</div>
+              <AlertCircle className="w-4 h-4 text-[#854D0E]" />
+              <div className="text-[10px] font-semibold text-[#854D0E] uppercase tracking-widest">개선 포인트</div>
               <div className="ml-auto flex items-center gap-2 text-[10px]">
                 {groups.critical.length > 0 && (
-                  <span className="flex items-center gap-1 text-red-300">
+                  <span className="flex items-center gap-1 text-[#991B1B]">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-400" />{groups.critical.length}
                   </span>
                 )}
                 {groups.recommended.length > 0 && (
-                  <span className="flex items-center gap-1 text-amber-300">
+                  <span className="flex items-center gap-1 text-[#854D0E]">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />{groups.recommended.length}
                   </span>
                 )}
                 {groups.optional.length > 0 && (
-                  <span className="flex items-center gap-1 text-slate-400">
+                  <span className="flex items-center gap-1 text-[#57534E]">
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-500" />{groups.optional.length}
                   </span>
                 )}
@@ -698,7 +698,7 @@ export default function ConnectionsTab({ project }: Props) {
                           {w.targetNodeId && (
                             <button
                               onClick={() => setPinnedNode(w.targetNodeId!)}
-                              className="text-[9px] text-slate-500 hover:text-indigo-300 transition-colors"
+                              className="text-[9px] text-[#8C877E] hover:text-[#2F483B] transition-colors"
                             >
                               연결 보기 →
                             </button>
@@ -707,20 +707,20 @@ export default function ConnectionsTab({ project }: Props) {
                             <button
                               onClick={() => {
                                 const url = w.link!.sectionId
-                                  ? `/projects/${project.id}?tab=${w.link!.tab}&section=${w.link!.sectionId}`
-                                  : `/projects/${project.id}?tab=${w.link!.tab}`
+                                  ? `/school/projects/${project.id}?tab=${w.link!.tab}&section=${w.link!.sectionId}`
+                                  : `/school/projects/${project.id}?tab=${w.link!.tab}`
                                 router.push(url)
                               }}
-                              className="text-[9px] text-slate-500 hover:text-indigo-300 transition-colors ml-auto"
+                              className="text-[9px] text-[#8C877E] hover:text-[#2F483B] transition-colors ml-auto"
                             >
                               이동 →
                             </button>
                           )}
                         </div>
-                        <p className="text-[10px] text-slate-400 leading-relaxed mt-1">{w.detail}</p>
+                        <p className="text-[10px] text-[#57534E] leading-relaxed mt-1">{w.detail}</p>
                         <div className="mt-2 flex items-start gap-1.5 bg-black/30 rounded-lg px-2.5 py-1.5">
-                          <CheckCircle2 className="w-3 h-3 text-indigo-400 mt-0.5 shrink-0" />
-                          <p className="text-[10px] text-indigo-200/80 leading-relaxed"><span className="font-semibold text-indigo-300">1분 개선:</span> {w.action}</p>
+                          <CheckCircle2 className="w-3 h-3 text-[#2F483B] mt-0.5 shrink-0" />
+                          <p className="text-[10px] text-[#2F483B]/80 leading-relaxed"><span className="font-semibold text-[#2F483B]">1분 개선:</span> {w.action}</p>
                         </div>
                       </div>
                     </div>
@@ -735,14 +735,14 @@ export default function ConnectionsTab({ project }: Props) {
       {/* ─── 하단 네비게이션 ─── */}
       <div className="flex items-center gap-3 pb-8 pt-2">
         <button
-          onClick={() => router.push(`/projects/${project.id}?tab=manuscript`)}
-          className="text-sm border border-white/5 hover:border-indigo-500/30 text-slate-200 hover:text-indigo-400 px-5 py-2.5 rounded-xl transition-colors"
+          onClick={() => router.push(`/school/projects/${project.id}?tab=manuscript`)}
+          className="text-sm border border-[#E6E2D9] hover:border-[#E6E2D9] text-[#161614] hover:text-[#2F483B] px-5 py-2.5 rounded-xl transition-colors"
         >
           ← 설교 작성
         </button>
         <button
-          onClick={() => router.push(`/projects/${project.id}?tab=versions`)}
-          className="text-sm bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl transition-colors font-medium"
+          onClick={() => router.push(`/school/projects/${project.id}?tab=versions`)}
+          className="text-sm bg-[#161614] hover:bg-[#2C2C28] text-white px-5 py-2.5 rounded-xl transition-colors font-medium"
         >
           버전 기록 →
         </button>
@@ -755,9 +755,9 @@ export default function ConnectionsTab({ project }: Props) {
 
 function StatBox({ value, label, ok }: { value: string; label: string; ok: boolean }) {
   return (
-    <div className="bg-[#04060f]/60 rounded-xl border border-white/5 p-3">
-      <div className={`text-lg font-bold ${ok ? 'text-emerald-400' : 'text-slate-300'}`}>{value}</div>
-      <div className="text-[10px] text-slate-500 mt-0.5">{label}</div>
+    <div className="bg-white rounded-xl border border-[#E6E2D9] p-3">
+      <div className={`text-lg font-bold ${ok ? 'text-emerald-400' : 'text-[#57534E]'}`}>{value}</div>
+      <div className="text-[10px] text-[#8C877E] mt-0.5">{label}</div>
     </div>
   )
 }

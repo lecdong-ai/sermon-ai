@@ -9,31 +9,41 @@ interface Props {
   handleUploadSuccess: (sermonId: string) => void
 }
 
-export default function UploadModal({ showUploadModal, setShowUploadModal, handleUploadSuccess }: Props) {
+export default function UploadModal({
+  showUploadModal,
+  setShowUploadModal,
+  handleUploadSuccess,
+}: Props) {
   if (!showUploadModal) return null
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#161614]/45 px-4"
       onClick={() => setShowUploadModal(false)}
     >
       <div
-        className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden"
-        onClick={e => e.stopPropagation()}
+        className="w-full max-w-2xl bg-white rounded-md border border-[#E6E2D9] shadow-[0_20px_50px_rgba(22,22,20,0.16)] overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E6E2D9] bg-[#FAF9F6]">
           <div>
-            <h2 className="text-base font-bold text-gray-900">새 설교 원고 업로드</h2>
-            <p className="text-xs text-gray-400 mt-0.5">PDF, TXT, DOCX 파일을 업로드하면 AI가 4개 서비스를 생성합니다</p>
+            <h2 className="font-editorial text-[1.1rem] font-semibold text-[#161614]">
+              새 설교 원고 업로드
+            </h2>
+            <p className="text-[12.5px] text-[#57534E] mt-0.5">
+              PDF, TXT, DOCX 파일을 업로드하면 요약·나눔·대본을 함께 정리합니다
+            </p>
           </div>
           <button
+            type="button"
             onClick={() => setShowUploadModal(false)}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="w-10 h-10 rounded-md text-[#57534E] hover:text-[#161614] hover:bg-[#F4F1EA] flex items-center justify-center transition-colors"
+            aria-label="닫기"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-4">
+        <div className="p-5">
           <FileUpload onSuccess={handleUploadSuccess} />
         </div>
       </div>

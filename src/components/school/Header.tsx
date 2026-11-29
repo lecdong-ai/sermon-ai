@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation'
 import {
   Menu,
   X,
-  GraduationCap,
   LogOut,
   User as UserIcon,
   LayoutDashboard,
@@ -16,6 +15,7 @@ import {
   BookMarked,
   Home,
   ChevronDown,
+  ArrowUpRight,
 } from 'lucide-react'
 import { useAuth } from '@/components/AuthProvider'
 import MinistrySwitcher, { MINISTRY_TOOLS } from '@/components/dashboard/MinistrySwitcher'
@@ -33,8 +33,16 @@ export default function Header() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
   const { isLoggedIn, user, logout } = useAuth()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     setMobileOpen(false)
@@ -42,14 +50,17 @@ export default function Header() {
   }, [pathname])
 
   useEffect(() => {
-    if (!dropdownOpen) return
+    if (!dropdownOpen && !mobileOpen) return
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setDropdownOpen(false)
       }
     }
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDropdownOpen(false)
+      if (e.key === 'Escape') {
+        setDropdownOpen(false)
+        setMobileOpen(false)
+      }
     }
     document.addEventListener('mousedown', handleClickOutside)
     document.addEventListener('keydown', handleKeyDown)
@@ -57,7 +68,16 @@ export default function Header() {
       document.removeEventListener('mousedown', handleClickOutside)
       document.removeEventListener('keydown', handleKeyDown)
     }
-  }, [dropdownOpen])
+  }, [dropdownOpen, mobileOpen])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [mobileOpen])
 
   const handleLogout = async () => {
     setDropdownOpen(false)
@@ -71,59 +91,72 @@ export default function Header() {
     return pathname === href || pathname.startsWith(`${href}/`)
   }
 
-  const displayName = user?.user_metadata?.name || user?.email?.split('@')[0] || '사역자'
+  const displayName =
+    (user?.user_metadata?.name as string | undefined) ||
+    (user?.user_metadata?.full_name as string | undefined) ||
+    user?.email?.split('@')[0] ||
+    '사역자'
+
+  const avatarInitial = displayName.trim().charAt(0).toUpperCase() || 'B'
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E6E0D6] shadow-[0_1px_2px_rgba(26,29,36,0.03)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-3">
-          {/* Left: School Brand + Cross-service Switcher */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <Link href="/school" className="flex items-center gap-2.5 group shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3B5BDB] to-[#2B46B8] flex items-center justify-center shadow-xs group-hover:shadow-sm transition-shadow">
-                <GraduationCap className="w-5 h-5 text-white" />
-              </div>
-              <div className="hidden sm:block leading-tight">
-                <span className="block text-[14px] font-bold text-[#1A1D24] tracking-tight">
-                  교회학교
-                </span>
-                <span className="block text-[10.5px] font-medium text-[#525866]">
-                  Bunker 목양
-                </span>
-              </div>
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-[#161614] focus:text-white focus:text-sm focus:font-medium focus:shadow-sm"
+      >
+        본문으로 바로가기
+      </a>
+
+      <header
+        className={`fixed top-0 left-0 right-0 z-[60] bg-white/95 backdrop-blur-sm border-b border-[#E6E2D9] text-[#161614] transition-shadow duration-200 ${
+          scrolled ? 'shadow-[0_1px_12px_rgba(22,22,20,0.05)]' : ''
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+          {/* Left: Serif Wordmark + Service Switcher */}
+          <div className="flex items-center gap-3 min-w-0">
+            <Link
+              href="/school"
+              className="shrink-0 py-1 rounded-sm focus-visible:outline-none"
+            >
+              <span className="font-editorial text-[19px] font-semibold tracking-[-0.02em] text-[#161614] whitespace-nowrap">
+                Bunker 교회학교
+              </span>
             </Link>
 
-            <span className="hidden sm:block w-px h-5 bg-[#E6E0D6]" aria-hidden="true" />
+            <span className="hidden sm:block w-px h-4 bg-[#E6E2D9]" aria-hidden="true" />
 
             <MinistrySwitcher variant="light" currentService="school" compact />
           </div>
 
-          {/* Center: Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="교회학교 메뉴">
+          {/* Center: Text-only Underlined Nav Links */}
+          <nav
+            className="hidden lg:flex items-center justify-center gap-6 flex-1 min-w-0"
+            aria-label="교회학교 메뉴"
+          >
             {NAV_ITEMS.map((item) => {
               const active = isNavActive(item.href, item.exact)
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative px-3.5 py-2 text-[13.5px] rounded-xl whitespace-nowrap break-keep transition-all duration-150 ${
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative py-1.5 text-[14px] whitespace-nowrap break-keep border-b-[1.5px] transition-colors duration-150 ${
                     active
-                      ? 'bg-[#FAF8F4] text-[#1A1D24] font-semibold ring-1 ring-[#E6E0D6]'
-                      : 'text-[#525866] font-medium hover:text-[#1A1D24] hover:bg-[#FAF8F4]/80'
+                      ? 'border-[#161614] text-[#161614] font-medium'
+                      : 'border-transparent text-[#57534E] font-normal hover:text-[#161614]'
                   }`}
                 >
                   {item.label}
-                  {active && (
-                    <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full bg-[#3B5BDB]" />
-                  )}
                 </Link>
               )
             })}
           </nav>
 
           {/* Right: Desktop User / Auth + Mobile Menu Button */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden lg:flex items-center gap-2">
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="hidden lg:flex items-center gap-3">
               {isLoggedIn ? (
                 <div className="relative" ref={dropdownRef}>
                   <button
@@ -131,87 +164,101 @@ export default function Header() {
                     onClick={() => setDropdownOpen((v) => !v)}
                     aria-expanded={dropdownOpen}
                     aria-haspopup="menu"
-                    className="inline-flex items-center gap-2 h-9 px-3 rounded-xl bg-[#FAF8F4] hover:bg-[#F3EFE8] border border-[#E6E0D6] text-[13px] font-semibold text-[#1A1D24] transition-colors"
+                    aria-label="내 계정 메뉴"
+                    className="inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1.5 min-h-[40px] rounded-md border border-[#E6E2D9] bg-white hover:bg-[#FAF9F6] text-[#161614] transition-colors"
                   >
-                    <UserIcon className="w-4 h-4 text-[#3B5BDB]" />
-                    <span className="max-w-[110px] truncate">{displayName}님</span>
+                    <span className="w-6 h-6 rounded-sm bg-[#161614] text-[#FAF9F6] flex items-center justify-center text-[11px] font-semibold shrink-0">
+                      {avatarInitial}
+                    </span>
+                    <span className="text-[13.5px] font-medium max-w-[104px] truncate">
+                      {displayName}
+                    </span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-[#525866] transition-transform ${
+                      className={`w-3.5 h-3.5 text-[#57534E] transition-transform duration-150 ${
                         dropdownOpen ? 'rotate-180' : ''
                       }`}
+                      aria-hidden="true"
                     />
                   </button>
 
                   {dropdownOpen && (
                     <div
                       role="menu"
-                      className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-xl shadow-slate-900/10 border border-[#E6E0D6] py-2 z-50"
+                      aria-label="계정 메뉴"
+                      className="absolute right-0 top-full mt-2 w-64 rounded-md border border-[#E6E2D9] bg-white text-[#161614] shadow-[0_12px_32px_rgba(22,22,20,0.08)] py-2 z-[70]"
                     >
-                      <div className="px-4 py-2.5 border-b border-[#E6E0D6] mb-1">
-                        <p className="text-[11.5px] text-[#525866] font-medium">{displayName}님</p>
-                        <p className="text-[12.5px] font-semibold text-[#1A1D24] truncate mt-0.5">
+                      <div className="px-4 py-3 border-b border-[#E6E2D9] mb-1">
+                        <p className="text-[14px] font-semibold truncate">{displayName}</p>
+                        <p className="text-[12px] text-[#8C877E] truncate mt-0.5">
                           {user?.email}
                         </p>
                       </div>
 
                       <div className="px-1.5 space-y-0.5">
                         <Link
-                          href="/dashboard"
+                          href="/mypage"
+                          role="menuitem"
                           onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#1A1D24] hover:bg-[#FAF8F4] transition-colors"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13.5px] font-medium text-[#161614] hover:bg-[#FAF9F6] transition-colors"
                         >
-                          <LayoutDashboard className="w-4 h-4 text-[#3B5BDB]" />
+                          <UserIcon className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
+                          마이페이지
+                        </Link>
+                        <Link
+                          href="/dashboard"
+                          role="menuitem"
+                          onClick={() => setDropdownOpen(false)}
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13.5px] font-medium text-[#161614] hover:bg-[#FAF9F6] transition-colors"
+                        >
+                          <LayoutDashboard className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
                           설교 대시보드
                         </Link>
                         <Link
                           href="/advanced/bible"
+                          role="menuitem"
                           onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#1A1D24] hover:bg-[#FAF8F4] transition-colors"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13.5px] font-medium text-[#161614] hover:bg-[#FAF9F6] transition-colors"
                         >
-                          <ScrollText className="w-4 h-4 text-[#D97706]" />
+                          <ScrollText className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
                           말씀 연구실
                         </Link>
                         <Link
                           href="/conti"
+                          role="menuitem"
                           onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#1A1D24] hover:bg-[#FAF8F4] transition-colors"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13.5px] font-medium text-[#161614] hover:bg-[#FAF9F6] transition-colors"
                         >
-                          <Music2 className="w-4 h-4 text-[#3B5BDB]" />
+                          <Music2 className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
                           예배 콘티
                         </Link>
                         <Link
                           href="/qt"
+                          role="menuitem"
                           onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#1A1D24] hover:bg-[#FAF8F4] transition-colors"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13.5px] font-medium text-[#161614] hover:bg-[#FAF9F6] transition-colors"
                         >
-                          <BookMarked className="w-4 h-4 text-emerald-600" />
+                          <BookMarked className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
                           매일 큐티
                         </Link>
                         <Link
                           href="/support"
+                          role="menuitem"
                           onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#1A1D24] hover:bg-[#FAF8F4] transition-colors"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13.5px] font-medium text-[#161614] hover:bg-[#FAF9F6] transition-colors"
                         >
-                          <Heart className="w-4 h-4 text-rose-500" />
+                          <Heart className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
                           후원 안내
                         </Link>
                       </div>
 
-                      <div className="border-t border-[#E6E0D6] mt-1.5 pt-1.5 px-1.5 space-y-0.5">
-                        <Link
-                          href="/mypage"
-                          onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium text-[#1A1D24] hover:bg-[#FAF8F4] transition-colors"
-                        >
-                          <UserIcon className="w-4 h-4 text-[#525866]" />
-                          마이페이지
-                        </Link>
+                      <div className="border-t border-[#E6E2D9] mt-1.5 pt-1.5 px-1.5">
                         <button
                           type="button"
+                          role="menuitem"
                           onClick={handleLogout}
-                          className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-rose-600 hover:bg-rose-50 transition-colors"
+                          className="flex items-center gap-2.5 w-full px-3 py-2 rounded-md text-[13.5px] font-medium text-[#991B1B] hover:bg-[#FEF2F2] transition-colors"
                         >
-                          <LogOut className="w-4 h-4" />
+                          <LogOut className="w-4 h-4" aria-hidden="true" />
                           로그아웃
                         </button>
                       </div>
@@ -221,124 +268,155 @@ export default function Header() {
               ) : (
                 <Link
                   href="/login?redirect=/school"
-                  className="inline-flex items-center h-9 px-4 rounded-xl bg-[#3B5BDB] hover:bg-[#324FC7] text-white text-[13px] font-semibold transition-colors shadow-xs"
+                  className="inline-flex items-center justify-center px-4 py-2 min-h-[40px] rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13.5px] font-medium whitespace-nowrap transition-colors"
                 >
                   로그인
                 </Link>
               )}
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Menu Button (44x44px) */}
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden w-11 h-11 rounded-xl flex items-center justify-center text-[#1A1D24] hover:bg-[#FAF8F4] border border-transparent hover:border-[#E6E0D6] transition-colors"
-              aria-label={mobileOpen ? '메뉴 닫기' : '메뉴 열기'}
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-[#E6E2D9] bg-white text-[#161614] hover:bg-[#FAF9F6] transition-colors"
+              aria-label={mobileOpen ? '메뉴 닫기' : '전체 메뉴 열기'}
               aria-expanded={mobileOpen}
+              aria-controls="school-mobile-drawer"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Slide-down Drawer */}
+      {/* Mobile Editorial Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E6E0D6] shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
-          <nav className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1" aria-label="모바일 교회학교 메뉴">
-            <p className="px-3 pb-1 text-[11px] font-bold text-[#525866] uppercase tracking-wider">
-              교회학교 메뉴
-            </p>
-            {NAV_ITEMS.map((item) => {
-              const active = isNavActive(item.href, item.exact)
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`px-3.5 py-3 text-[15px] rounded-xl transition-colors break-keep ${
-                    active
-                      ? 'bg-[#FAF8F4] text-[#3B5BDB] font-bold ring-1 ring-[#E6E0D6]'
-                      : 'text-[#1A1D24] font-medium hover:bg-[#FAF8F4]'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
+        <div className="lg:hidden fixed inset-0 top-[72px] z-[55]">
+          <div
+            className="absolute inset-0 bg-[#161614]/30 animate-fade-in"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
 
-            <hr className="my-3 border-[#E6E0D6]" />
-
-            <div className="flex items-center justify-between px-3 pb-1.5">
-              <p className="text-[11px] font-bold text-[#D97706] uppercase tracking-wider">
-                Bunker 목양 다른 도구
-              </p>
-              <Link
-                href="/"
-                onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#525866] hover:text-[#1A1D24]"
-              >
-                <Home className="w-3.5 h-3.5" />
-                홈으로
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {MINISTRY_TOOLS.filter((t) => t.id !== 'school').map((tool) => {
-                const Icon = tool.icon
-                return (
-                  <Link
-                    key={tool.id}
-                    href={tool.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#F3EFE8] border border-[#E6E0D6] text-[13px] font-semibold text-[#1A1D24] transition-colors break-keep"
-                  >
-                    <Icon className="w-4 h-4 text-[#3B5BDB] shrink-0" />
-                    <span className="truncate">{tool.shortLabel}</span>
-                  </Link>
-                )
-              })}
-            </div>
-
-            <hr className="my-3 border-[#E6E0D6]" />
-
-            {isLoggedIn ? (
-              <div className="space-y-1">
-                <Link
-                  href="/mypage"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between px-3.5 py-3 rounded-xl bg-[#FAF8F4] border border-[#E6E0D6]"
-                >
-                  <div className="min-w-0">
-                    <span className="block text-[14px] font-bold text-[#1A1D24] truncate">
-                      마이페이지 ({displayName}님)
-                    </span>
-                    <span className="block text-[12px] text-[#525866] truncate mt-0.5">
-                      {user?.email}
-                    </span>
-                  </div>
-                  <UserIcon className="w-4 h-4 text-[#525866] shrink-0" />
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="w-full text-left px-3.5 py-3 text-[14px] font-semibold text-rose-600 rounded-xl hover:bg-rose-50 flex items-center gap-2 transition-colors"
-                >
-                  <LogOut className="w-4 h-4" />
-                  로그아웃
-                </button>
+          <nav
+            id="school-mobile-drawer"
+            aria-label="모바일 교회학교 메뉴"
+            className="relative max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-white border-b border-[#E6E2D9] text-[#161614] shadow-lg"
+          >
+            <div className="max-w-7xl mx-auto px-5 py-5 space-y-5">
+              <div>
+                <p className="mb-2 text-[11px] font-medium tracking-[0.12em] uppercase text-[#8C877E]">
+                  CHURCH SCHOOL DIRECTORY
+                </p>
+                <div className="divide-y divide-[#E6E2D9] border-y border-[#E6E2D9]">
+                  {NAV_ITEMS.map((item) => {
+                    const active = isNavActive(item.href, item.exact)
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={active ? 'page' : undefined}
+                        className="flex items-center justify-between gap-4 py-3.5 min-h-[48px] break-keep hover:bg-[#FAF9F6] px-1 transition-colors"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className={`text-[15px] ${active ? 'font-semibold text-[#161614]' : 'font-medium text-[#161614]'}`}>
+                            {item.label}
+                          </span>
+                          {active && (
+                            <span className="text-[11px] font-medium text-[#2F483B]">
+                              · 현재 위치
+                            </span>
+                          )}
+                        </div>
+                        <ArrowUpRight className="w-4 h-4 text-[#8C877E] shrink-0" aria-hidden="true" />
+                      </Link>
+                    )
+                  })}
+                </div>
               </div>
-            ) : (
-              <Link
-                href="/login?redirect=/school"
-                onClick={() => setMobileOpen(false)}
-                className="w-full py-3 rounded-xl bg-[#3B5BDB] hover:bg-[#324FC7] text-white text-center text-[15px] font-semibold transition-colors"
-              >
-                로그인하고 시작하기
-              </Link>
-            )}
+
+              <div>
+                <div className="flex items-center justify-between mb-2.5">
+                  <p className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#8C877E]">
+                    BUNKER 목양 다른 도구
+                  </p>
+                  <Link
+                    href="/"
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center gap-1 min-h-[36px] text-[12.5px] font-medium text-[#57534E] hover:text-[#161614]"
+                  >
+                    <Home className="w-3.5 h-3.5" aria-hidden="true" />
+                    홈으로
+                  </Link>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {MINISTRY_TOOLS.filter((t) => t.id !== 'school').map((tool) => {
+                    const Icon = tool.icon
+                    return (
+                      <Link
+                        key={tool.id}
+                        href={tool.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center gap-2.5 px-3 min-h-[44px] rounded-md bg-[#FAF9F6] hover:bg-[#F4F1EA] border border-[#E6E2D9] text-[13px] font-medium text-[#161614] transition-colors break-keep"
+                      >
+                        <Icon className="w-4 h-4 text-[#57534E] shrink-0" aria-hidden="true" />
+                        <span className="truncate">{tool.shortLabel}</span>
+                      </Link>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <div>
+                {isLoggedIn ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-md bg-[#FAF9F6] border border-[#E6E2D9]">
+                      <div className="min-w-0">
+                        <p className="text-[14px] font-semibold truncate text-[#161614]">{displayName}</p>
+                        <p className="text-[12px] text-[#57534E] truncate">{user?.email}</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2">
+                      <Link
+                        href="/mypage"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center justify-center min-h-[44px] px-3 rounded-md border border-[#E6E2D9] bg-white text-[13px] font-medium text-[#161614] hover:bg-[#FAF9F6] transition-colors"
+                      >
+                        마이페이지
+                      </Link>
+                      <Link
+                        href="/support"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center justify-center min-h-[44px] px-3 rounded-md border border-[#E6E2D9] bg-white text-[13px] font-medium text-[#161614] hover:bg-[#FAF9F6] transition-colors"
+                      >
+                        후원
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="flex items-center justify-center min-h-[44px] px-3 rounded-md border border-[#E6E2D9] bg-white text-[13px] font-medium text-[#991B1B] hover:bg-[#FEF2F2] transition-colors"
+                      >
+                        로그아웃
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    href="/login?redirect=/school"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-center min-h-[48px] w-full px-4 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[14.5px] font-medium transition-colors"
+                  >
+                    로그인 / 시작하기
+                  </Link>
+                )}
+              </div>
+            </div>
           </nav>
         </div>
       )}
-    </header>
+    </>
   )
 }

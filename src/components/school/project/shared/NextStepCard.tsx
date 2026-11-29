@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { ArrowRight } from 'lucide-react'
 
 export interface NextStepAction {
   label: string
@@ -21,28 +22,27 @@ export default function NextStepCard({
   const router = useRouter()
 
   return (
-    <div className="bg-[#04060f]/60 rounded-xl border border-white/5 p-4">
+    <div className="bg-[#F4F1EA] rounded-md border border-[#E6E2D9] p-4">
       <div className="flex items-start gap-3">
-        <div className="w-8 h-8 rounded-full bg-indigo-500/10 flex items-center justify-center shrink-0">
-          <svg className="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
+        <div className="w-8 h-8 rounded-md bg-white border border-[#E6E2D9] flex items-center justify-center shrink-0">
+          <ArrowRight className="w-4 h-4 text-[#2F483B]" />
         </div>
         <div className="flex-1 min-w-0">
-          <h4 className="text-xs font-bold text-white">{title}</h4>
-          <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">{description}</p>
-          <div className="flex items-center gap-2 mt-2">
+          <h4 className="text-[13.5px] font-semibold text-[#161614]">{title}</h4>
+          <p className="text-[12.5px] text-[#57534E] mt-0.5 leading-relaxed">{description}</p>
+          <div className="flex flex-wrap items-center gap-2 mt-3">
             {actions.map((action, i) => (
               <button
                 key={i}
+                type="button"
                 onClick={() => {
                   if (action.onClick) action.onClick()
                   else if (action.href) router.push(action.href)
                 }}
                 className={
                   action.primary
-                    ? 'text-[11px] bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-3 py-1.5 rounded-xl transition-colors'
-                    : 'text-[11px] text-slate-400 hover:text-indigo-400 font-medium px-3 py-1.5 rounded-xl hover:bg-indigo-500/10 transition-colors border border-white/5'
+                    ? 'min-h-[38px] text-[12.5px] bg-[#161614] hover:bg-[#2C2C28] text-white font-medium px-3.5 py-1.5 rounded-md transition-colors'
+                    : 'min-h-[38px] text-[12.5px] text-[#161614] bg-white hover:bg-[#FAF9F6] font-medium px-3.5 py-1.5 rounded-md transition-colors border border-[#E6E2D9]'
                 }
               >
                 {action.label}
