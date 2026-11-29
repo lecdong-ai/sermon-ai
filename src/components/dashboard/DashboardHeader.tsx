@@ -86,7 +86,7 @@ export default function DashboardHeader({ onOpenMobileMenu }: DashboardHeaderPro
   const isMemberSupporter = plan === 'pro' || isSupporter
 
   return (
-    <header className="h-14 border-b border-white/10 bg-[#0F1629]/95 backdrop-blur-md flex items-center justify-between gap-2 px-3 sm:px-6 shrink-0 relative z-20">
+    <header className="h-14 border-b border-[#E6E2D9] bg-white flex items-center justify-between gap-2 px-3 sm:px-6 shrink-0 relative z-20">
       {/* Left: Mobile drawer trigger + Service Switcher + Page context */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         {onOpenMobileMenu && (
@@ -94,17 +94,17 @@ export default function DashboardHeader({ onOpenMobileMenu }: DashboardHeaderPro
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="대시보드 메뉴 열기"
-            className="lg:hidden w-10 h-10 -ml-1 rounded-xl flex items-center justify-center text-slate-300 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors shrink-0"
+            className="lg:hidden w-10 h-10 -ml-1 rounded-md flex items-center justify-center text-[#57534E] hover:text-[#161614] hover:bg-[#F4F1EA] transition-colors shrink-0"
           >
             <Menu className="w-5 h-5" />
           </button>
         )}
 
-        <MinistrySwitcher variant="dark" currentService="dashboard" compact />
+        <MinistrySwitcher variant="light" currentService="dashboard" compact />
 
         <div className="hidden md:flex items-center gap-2 text-[13px] min-w-0">
-          <span className="text-white/20">/</span>
-          <span className="font-medium text-slate-300 truncate break-keep">{pageTitle}</span>
+          <span className="text-[#CFC9BD]">/</span>
+          <span className="font-medium text-[#57534E] truncate break-keep">{pageTitle}</span>
         </div>
       </div>
 
@@ -112,21 +112,21 @@ export default function DashboardHeader({ onOpenMobileMenu }: DashboardHeaderPro
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         <Link
           href="/sermon/new"
-          className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#3B5BDB] hover:bg-[#324FC7] text-[#F8F6F1] text-[12.5px] font-semibold transition-colors shadow-sm"
+          className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13px] font-medium transition-colors"
         >
-          <Plus className="w-3.5 h-3.5" />
+          <Plus className="w-3.5 h-3.5" aria-hidden="true" />
           <span>새 설교</span>
         </Link>
 
         {user && plan && (
           <span
-            className={`hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-semibold ${
+            className={`hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11.5px] font-medium border ${
               isMemberSupporter
-                ? 'bg-[#F5B942]/15 text-[#F5B942] border border-[#F5B942]/25'
-                : 'bg-white/[0.05] text-slate-400 border border-white/10'
+                ? 'bg-[#2F483B]/10 text-[#2F483B] border-[#2F483B]/20'
+                : 'bg-[#F4F1EA] text-[#57534E] border-[#E6E2D9]'
             }`}
           >
-            {isMemberSupporter && <Crown className="w-3 h-3" />}
+            {isMemberSupporter && <Crown className="w-3 h-3" aria-hidden="true" />}
             {isMemberSupporter ? '사역 동참자' : '무료 이용 중'}
           </span>
         )}
@@ -139,12 +139,12 @@ export default function DashboardHeader({ onOpenMobileMenu }: DashboardHeaderPro
               onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
               aria-haspopup="menu"
-              className="flex items-center gap-2 h-9 px-2 sm:px-2.5 rounded-xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-colors"
+              className="flex items-center gap-2 h-9 px-2 sm:px-2.5 rounded-md border border-[#E6E2D9] bg-[#FAF9F6] hover:bg-[#F4F1EA] transition-colors"
             >
-              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#3B5BDB] to-[#6366F1] flex items-center justify-center shadow-sm">
-                <User className="w-3.5 h-3.5 text-white" />
+              <div className="w-6 h-6 rounded-full bg-[#161614] flex items-center justify-center">
+                <User className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               </div>
-              <span className="text-[13px] font-semibold text-[#F8F6F1] max-w-[100px] truncate hidden sm:inline">
+              <span className="text-[13px] font-medium text-[#161614] max-w-[100px] truncate hidden sm:inline">
                 {displayName}
               </span>
             </button>
@@ -155,20 +155,20 @@ export default function DashboardHeader({ onOpenMobileMenu }: DashboardHeaderPro
                 {menuPos && (
                   <div
                     role="menu"
-                    className="fixed z-50 w-60 bg-[#151D33] rounded-2xl shadow-2xl shadow-black/50 border border-white/10 py-2 text-[#F8F6F1]"
+                    className="fixed z-50 w-60 bg-white rounded-md shadow-[0_10px_30px_rgba(22,22,20,0.08)] border border-[#E6E2D9] py-2 text-[#161614]"
                     style={{ top: menuPos.top, right: menuPos.right }}
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <div className="px-4 py-2.5 border-b border-white/10 mb-1.5">
-                      <p className="text-[11px] text-slate-400 font-medium">로그인 계정</p>
-                      <p className="text-[13px] font-semibold text-[#F8F6F1] truncate mt-0.5">{user.email}</p>
+                    <div className="px-4 py-2.5 border-b border-[#E6E2D9] mb-1.5">
+                      <p className="text-[11px] text-[#8C877E] font-medium">로그인 계정</p>
+                      <p className="text-[13px] font-semibold text-[#161614] truncate mt-0.5">{user.email}</p>
                       {plan && (
                         <div className="mt-1.5">
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold ${
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-medium border ${
                               isMemberSupporter
-                                ? 'bg-[#F5B942]/15 text-[#F5B942]'
-                                : 'bg-white/[0.06] text-slate-400'
+                                ? 'bg-[#2F483B]/10 text-[#2F483B] border-[#2F483B]/20'
+                                : 'bg-[#F4F1EA] text-[#57534E] border-[#E6E2D9]'
                             }`}
                           >
                             {isMemberSupporter ? '사역 동참자' : '무료 회원'}
@@ -181,44 +181,44 @@ export default function DashboardHeader({ onOpenMobileMenu }: DashboardHeaderPro
                       <button
                         type="button"
                         onClick={() => { setMenuOpen(false); router.push('/mypage') }}
-                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors"
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-md text-[13px] font-medium text-[#57534E] hover:text-[#161614] hover:bg-[#F4F1EA] transition-colors"
                       >
-                        <User className="w-4 h-4 text-[#F5B942]" />
+                        <User className="w-4 h-4 text-[#2F483B]" aria-hidden="true" />
                         마이페이지
                       </button>
                       <button
                         type="button"
                         onClick={() => { setMenuOpen(false); router.push('/dashboard') }}
-                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors"
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-md text-[13px] font-medium text-[#57534E] hover:text-[#161614] hover:bg-[#F4F1EA] transition-colors"
                       >
-                        <LayoutDashboard className="w-4 h-4 text-indigo-400" />
+                        <LayoutDashboard className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
                         대시보드 홈
                       </button>
                       <button
                         type="button"
                         onClick={() => { setMenuOpen(false); router.push('/advanced/bible') }}
-                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors"
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-md text-[13px] font-medium text-[#57534E] hover:text-[#161614] hover:bg-[#F4F1EA] transition-colors"
                       >
-                        <ScrollText className="w-4 h-4 text-sky-400" />
+                        <ScrollText className="w-4 h-4 text-[#57534E]" aria-hidden="true" />
                         말씀 연구실
                       </button>
                       <button
                         type="button"
                         onClick={() => { setMenuOpen(false); router.push('/') }}
-                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-slate-200 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors"
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-md text-[13px] font-medium text-[#57534E] hover:text-[#161614] hover:bg-[#F4F1EA] transition-colors"
                       >
-                        <Home className="w-4 h-4 text-slate-400" />
+                        <Home className="w-4 h-4 text-[#8C877E]" aria-hidden="true" />
                         Bunker 목양 홈
                       </button>
                     </div>
 
-                    <div className="border-t border-white/10 mt-1.5 pt-1.5 px-1.5">
+                    <div className="border-t border-[#E6E2D9] mt-1.5 pt-1.5 px-1.5">
                       <button
                         type="button"
                         onClick={handleSignOut}
-                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-[13px] font-medium text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors"
+                        className="flex items-center gap-2.5 w-full px-3 py-2 rounded-md text-[13px] font-medium text-rose-700 hover:bg-rose-50 transition-colors"
                       >
-                        <LogOut className="w-4 h-4" />
+                        <LogOut className="w-4 h-4" aria-hidden="true" />
                         로그아웃
                       </button>
                     </div>
@@ -231,7 +231,7 @@ export default function DashboardHeader({ onOpenMobileMenu }: DashboardHeaderPro
         ) : (
           <Link
             href="/login"
-            className="inline-flex items-center h-9 px-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-[#F8F6F1] text-[13px] font-semibold border border-white/10 transition-colors"
+            className="inline-flex items-center h-9 px-3.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13px] font-medium transition-colors"
           >
             로그인
           </Link>

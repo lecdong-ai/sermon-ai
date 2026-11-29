@@ -62,15 +62,15 @@ function SuggestionCard({ item, onPick }: { item: SuggestionItem; onPick: (value
     <button
       type="button"
       onClick={() => onPick(item.value)}
-      className="group w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/40 hover:bg-indigo-500/10 hover:shadow-lg hover:shadow-indigo-500/20"
+      className="group w-full rounded-md border border-[#E6E2D9] bg-[#FAF9F6] px-4 py-3 text-left transition-colors hover:border-[#2F483B] hover:bg-white"
     >
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-indigo-500/30 bg-indigo-500/15 text-indigo-300 transition-colors group-hover:border-indigo-400 group-hover:text-indigo-200">
-          <Check className="h-3.5 w-3.5" />
+        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#2F483B]/30 bg-[#2F483B]/10 text-[#2F483B]">
+          <Check className="h-3 w-3" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <span className="block text-[14px] font-bold text-white">{item.value}</span>
-          <span className="mt-1 block text-[12px] leading-relaxed text-slate-400">{item.reason}</span>
+          <span className="font-editorial block text-[14.5px] font-semibold text-[#161614]">{item.value}</span>
+          <span className="mt-1 block text-[12.5px] leading-relaxed text-[#57534E]">{item.reason}</span>
         </div>
       </div>
     </button>
@@ -185,53 +185,55 @@ export default function NewSermonPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#050814]">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute left-[-8%] top-[-12%] h-[520px] w-[520px] rounded-full bg-gradient-to-br from-indigo-500/20 via-blue-500/10 to-transparent blur-3xl" />
-        <div className="absolute bottom-[-10%] right-[-6%] h-[540px] w-[540px] rounded-full bg-gradient-to-tr from-purple-500/15 via-indigo-500/8 to-transparent blur-3xl" />
-      </div>
-
-      <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
-        <div className="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#161614] break-keep">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
+        <div className="grid gap-8 lg:grid-cols-[1.06fr_0.94fr] lg:items-start">
+          {/* Left Editorial Overview */}
           <div className="space-y-6">
-            <section className="glass-dark rounded-[32px] p-6 sm:p-8 lg:p-10 border border-white/10">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/15 px-3.5 py-1.5 text-[12px] font-bold text-indigo-300">
-                <BookOpen className="h-3.5 w-3.5" />
-                설교 생성
-              </div>
+            <section className="bg-white rounded-md p-6 sm:p-8 lg:p-10 border border-[#E6E2D9]">
+              <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#8C877E] mb-3">
+                NEW SERMON STUDIO
+              </p>
 
               <div className="max-w-2xl">
-                <h1 className="text-balance font-outfit text-[clamp(1.7rem,4vw,3rem)] font-extrabold leading-[1.15] text-white">
-목회자의 묵상과 말씀 준비를 돕는
-          <br /><span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">지혜로운 설교 파트너</span>
+                <h1 className="font-editorial text-[clamp(1.6rem,3.4vw,2.5rem)] font-medium leading-[1.25] tracking-[-0.02em] text-[#161614]">
+                  목회자의 묵상과 말씀 준비를 돕는
+                  <br />
+                  <span className="text-[#2F483B]">단정한 설교 노트</span>
                 </h1>
-                <p className="mt-4 max-w-xl text-[15px] leading-7 text-slate-400 sm:text-[16px] font-medium">
-                  제목과 성경 본문, 설교 날짜만 정리하면 바로 설교 워크스페이스로 이어집니다.
-                  막막한 시작 대신, 집중할 수 있는 출발점을 만들어 드립니다.
+                <p className="mt-4 max-w-xl text-[15px] leading-[1.75] text-[#57534E]">
+                  제목과 성경 본문, 설교 날짜만 정리하면 바로 설교 작성 워크스페이스로 이어집니다.
+                  막막한 시작 대신, 말씀에 집중할 수 있는 출발점을 만들어 드립니다.
                 </p>
               </div>
 
-              <div className="mt-8 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                  <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">
-                    <Sparkles className="h-5 w-5" />
+              <div className="mt-8 grid gap-4 sm:grid-cols-3 pt-6 border-t border-[#E6E2D9]">
+                <div>
+                  <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-md bg-[#F4F1EA] border border-[#E6E2D9] text-[#2F483B]">
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <p className="text-[14px] font-bold text-white">AI 추천</p>
-                  <p className="mt-1 text-[13px] leading-6 text-slate-400 font-medium">본문 기반 제목 추천, 제목 기반 본문 추천을 바로 사용할 수 있습니다.</p>
+                  <p className="font-editorial text-[14.5px] font-semibold text-[#161614]">AI 추천</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#57534E]">
+                    본문 기반 제목 추천, 제목 기반 본문 추천을 바로 사용할 수 있습니다.
+                  </p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                  <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
-                    <CalendarDays className="h-5 w-5" />
+                <div>
+                  <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-md bg-[#F4F1EA] border border-[#E6E2D9] text-[#2F483B]">
+                    <CalendarDays className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <p className="text-[14px] font-bold text-white">주일 기본값</p>
-                  <p className="mt-1 text-[13px] leading-6 text-slate-400 font-medium">다가오는 주일 날짜가 자동으로 채워져 다음 설교 준비에 바로 들어갈 수 있습니다.</p>
+                  <p className="font-editorial text-[14.5px] font-semibold text-[#161614]">주일 기본값</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#57534E]">
+                    다가오는 주일 날짜가 자동으로 채워져 다음 설교 준비에 바로 들어갈 수 있습니다.
+                  </p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                  <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-purple-500/15 text-purple-300 border border-purple-500/20">
-                    <Layers3 className="h-5 w-5" />
+                <div>
+                  <div className="mb-2.5 flex h-9 w-9 items-center justify-center rounded-md bg-[#F4F1EA] border border-[#E6E2D9] text-[#2F483B]">
+                    <Layers3 className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <p className="text-[14px] font-bold text-white">즉시 워크스페이스</p>
-                  <p className="mt-1 text-[13px] leading-6 text-slate-400 font-medium">생성 후 곧바로 본문 관찰, 개요 작성, 원고 정리 단계로 이동합니다.</p>
+                  <p className="font-editorial text-[14.5px] font-semibold text-[#161614]">즉시 워크스페이스</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#57534E]">
+                    생성 후 곧바로 본문 관찰, 개요 작성, 원고 정리 단계로 이동합니다.
+                  </p>
                 </div>
               </div>
             </section>
@@ -242,33 +244,35 @@ export default function NewSermonPage() {
                 return (
                   <div
                     key={step.title}
-                    className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5 backdrop-blur"
+                    className="rounded-md border border-[#E6E2D9] bg-white p-5"
                   >
-                    <div className="mb-4 flex items-center justify-between">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/20">
-                        <Icon className="h-5 w-5" />
+                    <div className="mb-3.5 flex items-center justify-between">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-md bg-[#F4F1EA] border border-[#E6E2D9] text-[#161614]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
-                      <span className="text-[12px] font-extrabold tracking-[0.14em] text-slate-500">STEP {index + 1}</span>
+                      <span className="text-[11px] font-medium tracking-[0.14em] text-[#8C877E]">
+                        STEP 0{index + 1}
+                      </span>
                     </div>
-                    <p className="text-[16px] font-bold text-white">{step.title}</p>
-                    <p className="mt-2 text-[13px] leading-6 text-slate-400 font-medium">{step.desc}</p>
+                    <p className="font-editorial text-[15px] font-semibold text-[#161614]">{step.title}</p>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[#57534E]">{step.desc}</p>
                   </div>
                 )
               })}
             </section>
 
-            <section className="rounded-[28px] border border-indigo-500/20 bg-gradient-to-br from-indigo-500/10 via-white/[0.02] to-purple-500/5 p-6">
+            <section className="rounded-md border border-[#E6E2D9] bg-[#F4F1EA] p-6">
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">
-                  <Lightbulb className="h-5 w-5" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-white border border-[#E6E2D9] text-[#2F483B]">
+                  <Lightbulb className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[16px] font-extrabold text-white">입력을 더 잘 시작하는 방법</p>
-                  <div className="mt-3 space-y-2">
+                  <p className="font-editorial text-[15.5px] font-semibold text-[#161614]">입력을 더 잘 시작하는 방법</p>
+                  <div className="mt-2.5 space-y-2">
                     {BENEFITS.map((item) => (
-                      <div key={item} className="flex items-start gap-2.5 text-[13px] text-slate-300">
-                        <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-indigo-400" />
-                        <span className="leading-6 font-medium">{item}</span>
+                      <div key={item} className="flex items-start gap-2.5 text-[13.5px] text-[#57534E]">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F483B]" />
+                        <span className="leading-relaxed">{item}</span>
                       </div>
                     ))}
                   </div>
@@ -277,34 +281,39 @@ export default function NewSermonPage() {
             </section>
           </div>
 
-          <section className="lg:sticky lg:top-4">
-            <div className="glass-dark rounded-[32px] border border-white/10 p-5 shadow-2xl shadow-indigo-500/10 sm:p-7">
-              <div className="mb-6 flex items-start justify-between gap-4">
+          {/* Right Sticky Form Sheet */}
+          <section className="lg:sticky lg:top-6">
+            <form
+              onSubmit={handleSubmit}
+              className="bg-white rounded-md border border-[#E6E2D9] p-6 shadow-[0_6px_24px_rgba(22,22,20,0.04)] sm:p-8"
+            >
+              <div className="mb-6 flex items-start justify-between gap-4 pb-5 border-b border-[#E6E2D9]">
                 <div>
-                  <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/15 px-3 py-1 text-[12px] font-bold text-indigo-300">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    설교 시작 정보 입력
-                  </div>
-                  <h2 className="text-[24px] font-extrabold tracking-tight text-white">새 설교 준비</h2>
-                  <p className="mt-2 text-[14px] leading-6 text-slate-400 font-medium">
-                    필수 정보만 입력하면 바로 설교 워크스페이스가 생성됩니다.
+                  <p className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#8C877E] mb-1.5">
+                    SERMON BRIEF
+                  </p>
+                  <h2 className="font-editorial text-[22px] font-medium tracking-[-0.02em] text-[#161614]">
+                    새 설교 준비
+                  </h2>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#57534E]">
+                    필수 정보만 입력하면 바로 설교 작성 스튜디오가 열립니다.
                   </p>
                 </div>
-                <div className="hidden h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-500/30 sm:flex">
-                  <BookOpen className="h-5 w-5" />
+                <div className="hidden h-10 w-10 items-center justify-center rounded-md bg-[#F4F1EA] border border-[#E6E2D9] text-[#161614] sm:flex shrink-0">
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
                 </div>
               </div>
 
               <div className="space-y-5">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div>
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <label className="text-[14px] font-bold text-white">설교 제목 *</label>
+                    <label className="text-[13.5px] font-semibold text-[#161614]">설교 제목 *</label>
                     {passage.trim() && (
                       <button
                         type="button"
                         onClick={() => handleSuggest('title')}
                         disabled={suggesting !== null}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-[12px] font-bold text-indigo-300 transition-colors hover:bg-indigo-500/25 disabled:opacity-50 border border-indigo-500/20"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[#2F483B]/10 px-2.5 py-1 text-[12px] font-medium text-[#2F483B] transition-colors hover:bg-[#2F483B]/15 disabled:opacity-50 border border-[#2F483B]/20"
                       >
                         {suggesting === 'title' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                         AI 제목 추천
@@ -316,18 +325,18 @@ export default function NewSermonPage() {
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="예: 은혜는 무너진 마음을 다시 세웁니다"
                     autoFocus
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] text-white placeholder:text-slate-500 focus:border-indigo-500/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 font-medium"
+                    className="w-full rounded-md border border-[#E6E2D9] bg-[#FAF9F6] px-3.5 py-2.5 text-[14.5px] text-[#161614] placeholder:text-[#8C877E] focus:border-[#161614] focus:bg-white focus:outline-none transition-colors"
                   />
                   {recentTitles.length > 0 && (
-                    <div className="mt-3">
-                      <p className="mb-1.5 text-[11px] font-bold text-slate-500">최근 입력한 제목</p>
-                      <div className="flex flex-wrap gap-2">
+                    <div className="mt-2.5">
+                      <p className="mb-1.5 text-[11px] font-medium text-[#8C877E]">최근 입력한 제목</p>
+                      <div className="flex flex-wrap gap-1.5">
                         {recentTitles.map((item) => (
                           <button
                             key={item}
                             type="button"
                             onClick={() => setTitle(item)}
-                            className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[12px] font-medium text-slate-300 transition-colors hover:border-indigo-500/30 hover:bg-indigo-500/10 hover:text-indigo-300"
+                            className="rounded-md border border-[#E6E2D9] bg-[#FAF9F6] px-2.5 py-1 text-[12px] font-medium text-[#57534E] transition-colors hover:border-[#161614]/40 hover:bg-[#F4F1EA] hover:text-[#161614]"
                           >
                             {item}
                           </button>
@@ -336,13 +345,13 @@ export default function NewSermonPage() {
                     </div>
                   )}
                   {recentTitles.length === 0 && !loadingRecent && (
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {QUICK_TITLES.map((item) => (
                         <button
                           key={item}
                           type="button"
                           onClick={() => setTitle(item)}
-                          className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[12px] font-medium text-slate-300 transition-colors hover:border-indigo-500/30 hover:bg-indigo-500/10 hover:text-indigo-300"
+                          className="rounded-md border border-[#E6E2D9] bg-[#FAF9F6] px-2.5 py-1 text-[12px] font-medium text-[#57534E] transition-colors hover:border-[#161614]/40 hover:bg-[#F4F1EA] hover:text-[#161614]"
                         >
                           {item}
                         </button>
@@ -358,15 +367,15 @@ export default function NewSermonPage() {
                   )}
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="pt-4 border-t border-[#E6E2D9]">
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <label className="text-[14px] font-bold text-white">성경 본문 *</label>
+                    <label className="text-[13.5px] font-semibold text-[#161614]">성경 본문 *</label>
                     {title.trim() && (
                       <button
                         type="button"
                         onClick={() => handleSuggest('passage')}
                         disabled={suggesting !== null}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/15 px-3 py-1 text-[12px] font-bold text-indigo-300 transition-colors hover:bg-indigo-500/25 disabled:opacity-50 border border-indigo-500/20"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[#2F483B]/10 px-2.5 py-1 text-[12px] font-medium text-[#2F483B] transition-colors hover:bg-[#2F483B]/15 disabled:opacity-50 border border-[#2F483B]/20"
                       >
                         {suggesting === 'passage' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                         AI 본문 추천
@@ -377,18 +386,18 @@ export default function NewSermonPage() {
                     value={passage}
                     onChange={(e) => setPassage(e.target.value)}
                     placeholder="예: 마태복음 11:28-30"
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] text-white placeholder:text-slate-500 focus:border-indigo-500/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 font-medium"
+                    className="w-full rounded-md border border-[#E6E2D9] bg-[#FAF9F6] px-3.5 py-2.5 text-[14.5px] text-[#161614] placeholder:text-[#8C877E] focus:border-[#161614] focus:bg-white focus:outline-none transition-colors"
                   />
                   {recentPassages.length > 0 && (
-                    <div className="mt-3">
-                      <p className="mb-1.5 text-[11px] font-semibold text-slate-400">최근 입력한 본문</p>
-                      <div className="flex flex-wrap gap-2">
+                    <div className="mt-2.5">
+                      <p className="mb-1.5 text-[11px] font-medium text-[#8C877E]">최근 입력한 본문</p>
+                      <div className="flex flex-wrap gap-1.5">
                         {recentPassages.map((item) => (
                           <button
                             key={item}
                             type="button"
                             onClick={() => setPassage(item)}
-                            className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[12px] font-medium text-slate-300 transition-colors hover:border-indigo-500/30 hover:bg-indigo-500/10 hover:text-indigo-300"
+                            className="rounded-md border border-[#E6E2D9] bg-[#FAF9F6] px-2.5 py-1 text-[12px] font-medium text-[#57534E] transition-colors hover:border-[#161614]/40 hover:bg-[#F4F1EA] hover:text-[#161614]"
                           >
                             {item}
                           </button>
@@ -397,13 +406,13 @@ export default function NewSermonPage() {
                     </div>
                   )}
                   {recentPassages.length === 0 && !loadingRecent && (
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {QUICK_PASSAGES.map((item) => (
                         <button
                           key={item}
                           type="button"
                           onClick={() => setPassage(item)}
-                          className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[12px] font-medium text-slate-300 transition-colors hover:border-indigo-500/30 hover:bg-indigo-500/10 hover:text-indigo-300"
+                          className="rounded-md border border-[#E6E2D9] bg-[#FAF9F6] px-2.5 py-1 text-[12px] font-medium text-[#57534E] transition-colors hover:border-[#161614]/40 hover:bg-[#F4F1EA] hover:text-[#161614]"
                         >
                           {item}
                         </button>
@@ -419,35 +428,35 @@ export default function NewSermonPage() {
                   )}
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                  <label className="mb-2 flex items-center gap-2 text-[14px] font-bold text-white">
-                    <CalendarDays className="h-4 w-4 text-indigo-300" />
+                <div className="pt-4 border-t border-[#E6E2D9]">
+                  <label className="mb-2 flex items-center gap-2 text-[13.5px] font-semibold text-[#161614]">
+                    <CalendarDays className="h-4 w-4 text-[#2F483B]" aria-hidden="true" />
                     설교 날짜
                   </label>
                   <input
                     type="date"
                     value={sermonDate}
                     onChange={(e) => setSermonDate(e.target.value)}
-                    className="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-[15px] text-white focus:border-indigo-500/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 font-medium scheme-dark"
+                    className="w-full rounded-md border border-[#E6E2D9] bg-[#FAF9F6] px-3.5 py-2.5 text-[14.5px] text-[#161614] focus:border-[#161614] focus:bg-white focus:outline-none transition-colors"
                   />
-                  <p className="mt-2 text-[12px] text-slate-500 font-medium">기본값은 다음 주일로 자동 설정됩니다.</p>
+                  <p className="mt-1.5 text-[12px] text-[#8C877E]">기본값은 다음 주일로 자동 설정됩니다.</p>
                 </div>
 
                 {error && (
-                  <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] font-medium text-red-300">
+                  <div className="rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-[13px] font-medium text-rose-800">
                     {error}
                   </div>
                 )}
 
-                <div className="rounded-2xl border border-indigo-500/20 bg-gradient-to-r from-indigo-500/10 to-purple-500/5 p-4">
-                  <p className="text-[13px] font-bold text-white">생성 후 바로 열리는 항목</p>
-                  <div className="mt-2 grid gap-2 text-[12px] text-slate-400 sm:grid-cols-2 font-medium">
+                <div className="rounded-md border border-[#E6E2D9] bg-[#F4F1EA] p-4">
+                  <p className="text-[12.5px] font-semibold text-[#161614]">생성 후 바로 열리는 항목</p>
+                  <div className="mt-2 grid gap-2 text-[12.5px] text-[#57534E] sm:grid-cols-2">
                     <div className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#2F483B]" />
                       본문 관찰과 핵심 메시지 정리
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#2F483B]" />
                       개요와 적용 포인트 작성
                     </div>
                   </div>
@@ -455,6 +464,7 @@ export default function NewSermonPage() {
 
                 <button
                   type="button"
+                  disabled={saving}
                   onClick={() => {
                     const params = new URLSearchParams()
                     if (title) params.set('title', title)
@@ -462,14 +472,14 @@ export default function NewSermonPage() {
                     if (sermonDate) params.set('date', sermonDate)
                     router.push(`/dashboard/sermons/new?${params.toString()}`)
                   }}
-                  className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 px-5 py-4 text-[15px] font-extrabold text-white shadow-lg shadow-indigo-500/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/40"
+                  className="group flex w-full items-center justify-center gap-2 rounded-md bg-[#161614] hover:bg-[#2C2C28] px-5 py-3.5 text-[14.5px] font-medium text-white transition-colors disabled:opacity-50"
                 >
-                  <BookOpen className="h-4 w-4" />
-                  새 설교 시작하기
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  <span>새 설교 시작하기</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </button>
               </div>
-            </div>
+            </form>
           </section>
         </div>
       </div>

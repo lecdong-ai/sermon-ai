@@ -55,90 +55,110 @@ export default function StudyGuideListPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#f8f9fc] to-white">
-      <div className="max-w-4xl mx-auto px-4 py-10">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#161614] break-keep">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
         {/* 헤더 */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-blue-600 flex items-center justify-center shadow-sm">
-              <BookOpen className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <h1 className="text-[22px] font-extrabold text-[#191f28]">소그룹 리더가이드</h1>
-              <p className="text-[14px] text-[#8b95a1] mt-0.5">생성한 나눔 교재를 관리합니다</p>
-            </div>
+        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#E6E2D9]">
+          <div>
+            <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+              SMALL GROUP GUIDE
+            </p>
+            <h1 className="font-editorial text-[1.6rem] sm:text-[1.9rem] font-medium tracking-[-0.02em] text-[#161614] mt-1">
+              소그룹 리더가이드
+            </h1>
+            <p className="text-[14px] text-[#57534E] mt-1">
+              설교를 바탕으로 구역·셀 모임용 나눔 교재를 정리하고 관리합니다.
+            </p>
           </div>
           <button
+            type="button"
             onClick={openSermonPicker}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-primary-500 to-blue-600 text-white text-[14px] font-bold shadow-md hover:shadow-lg transition-all duration-200"
+            className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13.5px] font-medium transition-colors shrink-0"
           >
-            <Sparkles className="w-4 h-4" />
-            새로 만들기
+            <Sparkles className="w-4 h-4" aria-hidden="true" />
+            <span>새로 만들기</span>
           </button>
-        </div>
+        </header>
 
         {error && (
-          <div className="mb-6 flex items-center gap-2.5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-[14px]">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            {error}
+          <div className="mb-6 flex items-center gap-2.5 p-4 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-[14px]">
+            <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{error}</span>
           </div>
         )}
 
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="relative w-10 h-10">
-              <div className="absolute inset-0 rounded-full border-2 border-[#e5e8eb]" />
-              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-primary-500 animate-spin" />
+            <div className="relative w-9 h-9">
+              <div className="absolute inset-0 rounded-full border-2 border-[#E6E2D9]" />
+              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#161614] animate-spin" />
             </div>
           </div>
         ) : records.length === 0 ? (
-          <div className="text-center py-20">
-            <BookOpen className="w-16 h-16 text-[#e5e8eb] mx-auto mb-4" />
-            <p className="text-[16px] font-bold text-[#191f28] mb-2">아직 생성된 교재가 없습니다</p>
-            <p className="text-[14px] text-[#8b95a1] mb-6">설교 원고를 입력하고 AI로 나눔 교재를 만들어보세요</p>
+          <div className="bg-white border border-[#E6E2D9] rounded-md text-center py-16 px-6">
+            <BookOpen className="w-10 h-10 text-[#CFC9BD] mx-auto mb-4" aria-hidden="true" />
+            <p className="font-editorial text-[17px] font-medium text-[#161614] mb-1.5">
+              아직 생성된 리더가이드가 없습니다
+            </p>
+            <p className="text-[13.5px] text-[#57534E] mb-6">
+              설교 원고를 선택해 첫 소그룹 나눔 교재를 만들어보세요.
+            </p>
             <button
+              type="button"
               onClick={openSermonPicker}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary-500 text-white text-[14px] font-bold hover:bg-primary-600 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13.5px] font-medium transition-colors"
             >
-              <Plus className="w-4 h-4" />
-              첫 교재 만들기
+              <Plus className="w-4 h-4" aria-hidden="true" />
+              <span>첫 교재 만들기</span>
             </button>
           </div>
         ) : (
           <div className="space-y-3">
             {records.map(r => (
-              <button
+              <div
                 key={r.id}
                 onClick={() => router.push(`/study-guide/${r.id}`)}
-                className="w-full flex items-center justify-between p-5 rounded-xl bg-white border border-[#e5e8eb] hover:border-primary-200 hover:shadow-sm transition-all duration-200 text-left"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    router.push(`/study-guide/${r.id}`)
+                  }
+                }}
+                className="w-full flex items-center justify-between p-5 rounded-md bg-white border border-[#E6E2D9] hover:border-[#161614]/35 transition-colors text-left cursor-pointer group"
               >
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-[15px] font-bold text-[#191f28] truncate">{r.input_data.title}</h3>
+                  <div className="flex items-center gap-2 mb-1 flex-wrap">
+                    <h3 className="font-editorial text-[16px] font-semibold text-[#161614] group-hover:text-[#2F483B] transition-colors truncate">
+                      {r.input_data.title}
+                    </h3>
                     {r.is_edited && (
-                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-medium border border-amber-200">
+                      <span className="text-[11px] px-2 py-0.5 rounded-md bg-[#F4F1EA] text-[#57534E] font-medium border border-[#E6E2D9]">
                         수정됨
                       </span>
                     )}
-                    <span className="text-[11px] text-[#8b95a1]">v{r.version}</span>
+                    <span className="text-[11.5px] text-[#8C877E] tabular-nums">v{r.version}</span>
                   </div>
-                  <p className="text-[13px] text-[#8b95a1]">{r.input_data.passage}</p>
+                  <p className="text-[13px] text-[#2F483B] font-medium">{r.input_data.passage}</p>
                 </div>
-                <div className="flex items-center gap-3 shrink-0 ml-4">
-                  <div className="flex items-center gap-1.5 text-[12px] text-[#8b95a1]">
-                    <Clock className="w-3.5 h-3.5" />
+                <div className="flex items-center gap-2.5 shrink-0 ml-4">
+                  <div className="flex items-center gap-1.5 text-[12px] text-[#8C877E] tabular-nums">
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                     {new Date(r.created_at).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })}
                   </div>
                   <button
+                    type="button"
                     onClick={(e) => { e.stopPropagation(); deleteGuide(r.id) }}
-                    className="w-9 h-9 rounded-xl flex items-center justify-center text-[#d1d6db] hover:text-rose-500 hover:bg-rose-50 transition-all duration-200"
+                    className="w-8 h-8 rounded-md flex items-center justify-center text-[#8C877E] hover:text-rose-700 hover:bg-rose-50 transition-colors"
                     title="삭제"
+                    aria-label="리더가이드 삭제"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
-                  <ChevronRight className="w-4 h-4 text-[#d1d6db]" />
+                  <ChevronRight className="w-4 h-4 text-[#8C877E] group-hover:text-[#161614] transition-colors" aria-hidden="true" />
                 </div>
-              </button>
+              </div>
             ))}
           </div>
         )}
@@ -146,44 +166,61 @@ export default function StudyGuideListPage() {
 
       {/* 설교 선택 모달 */}
       {showSermonPicker && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4" onClick={() => setShowSermonPicker(false)}>
-          <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#e5e8eb]">
-              <h2 className="text-[16px] font-bold text-[#191f28]">설교 선택</h2>
-              <button onClick={() => setShowSermonPicker(false)} className="w-8 h-8 rounded-lg hover:bg-[#f3f4f6] flex items-center justify-center transition-colors">
-                <X className="w-4 h-4 text-[#8b95a1]" />
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#161614]/40 backdrop-blur-[2px] px-4"
+          onClick={() => setShowSermonPicker(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="w-full max-w-lg bg-white border border-[#E6E2D9] rounded-md shadow-2xl overflow-hidden"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E6E2D9] bg-[#FAF9F6]">
+              <div>
+                <h2 className="font-editorial text-[16px] font-semibold text-[#161614]">설교 선택</h2>
+                <p className="text-[12px] text-[#57534E] mt-0.5">교재의 바탕이 될 설교를 고르세요</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSermonPicker(false)}
+                aria-label="닫기"
+                className="w-8 h-8 rounded-md hover:bg-white border border-transparent hover:border-[#E6E2D9] flex items-center justify-center transition-colors"
+              >
+                <X className="w-4 h-4 text-[#57534E]" />
               </button>
             </div>
             <div className="max-h-[480px] overflow-y-auto p-3">
               {sermonsLoading ? (
                 <div className="flex items-center justify-center py-16">
                   <div className="relative w-8 h-8">
-                    <div className="absolute inset-0 rounded-full border-2 border-[#e5e8eb]" />
-                    <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-primary-500 animate-spin" />
+                    <div className="absolute inset-0 rounded-full border-2 border-[#E6E2D9]" />
+                    <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#161614] animate-spin" />
                   </div>
                 </div>
               ) : sermons.length === 0 ? (
-                <div className="text-center py-16">
-                  <FileText className="w-12 h-12 text-[#e5e8eb] mx-auto mb-3" />
-                  <p className="text-[15px] font-bold text-[#191f28] mb-1">등록된 설교가 없습니다</p>
-                  <p className="text-[13px] text-[#8b95a1]">먼저 대시보드에서 설교를 등록해주세요</p>
+                <div className="text-center py-14 px-4">
+                  <FileText className="w-10 h-10 text-[#CFC9BD] mx-auto mb-3" aria-hidden="true" />
+                  <p className="font-editorial text-[15px] font-medium text-[#161614] mb-1">등록된 설교가 없습니다</p>
+                  <p className="text-[13px] text-[#57534E]">먼저 대시보드에서 설교를 등록해주세요.</p>
                 </div>
               ) : (
-                <div className="space-y-2">
+                <div className="divide-y divide-[#E6E2D9]">
                   {sermons.map(s => (
                     <button
                       key={s.id}
+                      type="button"
                       onClick={() => router.push(`/study-guide/new?sermonId=${s.id}`)}
-                      className="w-full flex items-center gap-3 p-4 rounded-xl border border-[#e5e8eb] hover:border-primary-200 hover:bg-primary-50/30 transition-all duration-200 text-left"
+                      className="w-full flex items-center gap-3 p-3.5 rounded-md hover:bg-[#FAF9F6] transition-colors text-left"
                     >
-                      <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-50 to-primary-100 flex items-center justify-center shrink-0">
-                        <FileText className="w-4 h-4 text-primary-600" />
+                      <div className="w-9 h-9 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center shrink-0">
+                        <FileText className="w-4 h-4 text-[#2F483B]" aria-hidden="true" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[14px] font-bold text-[#191f28] truncate">{s.title || '제목 없음'}</p>
-                        {s.passage && <p className="text-[12px] text-[#8b95a1] mt-0.5">{s.passage}</p>}
+                        <p className="font-editorial text-[14.5px] font-semibold text-[#161614] truncate">{s.title || '제목 없음'}</p>
+                        {s.passage && <p className="text-[12px] text-[#57534E] mt-0.5">{s.passage}</p>}
                       </div>
-                      <span className="text-[11px] text-[#8b95a1] shrink-0">
+                      <span className="text-[11.5px] text-[#8C877E] shrink-0 tabular-nums">
                         {new Date(s.created_at).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })}
                       </span>
                     </button>
