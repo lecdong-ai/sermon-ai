@@ -47,7 +47,7 @@ export interface NotionTemplateItem {
 }
 
 // 앞으로 새 템플릿을 제작할 때 이 배열에 객체만 추가하면 카드와 상세 정보가 자동으로 생성됩니다.
-export const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
+const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
   {
     id: 'ministry-second-brain',
     title: '사역자 세컨드 브레인 (Ministry Second Brain)',
