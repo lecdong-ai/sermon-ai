@@ -12,16 +12,27 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
 
-    // H2 Heading - with decorative accent
+    // H3 Heading
+    if (line.startsWith('### ')) {
+      elements.push(
+        <h3
+          key={key++}
+          className="font-editorial text-[1.15rem] sm:text-[1.25rem] font-semibold text-[#161614] tracking-[-0.015em] mt-9 mb-3"
+        >
+          {line.slice(4)}
+        </h3>
+      )
+      continue
+    }
+
+    // H2 Heading
     if (line.startsWith('## ')) {
       elements.push(
-        <div key={key++} className="mt-14 mb-6">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-1 h-6 rounded-full bg-gradient-to-b from-accent to-accent/30" />
-            <h2 className="font-serif text-xl sm:text-2xl text-foreground font-semibold tracking-tight">
-              {line.slice(3)}
-            </h2>
-          </div>
+        <div key={key++} className="mt-12 mb-4 pt-2 flex items-center gap-3">
+          <div className="w-[3px] h-5 bg-[#2F483B] shrink-0" aria-hidden="true" />
+          <h2 className="font-editorial text-[1.3rem] sm:text-[1.5rem] text-[#161614] font-medium tracking-[-0.02em]">
+            {line.slice(3)}
+          </h2>
         </div>
       )
       continue
@@ -30,17 +41,39 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
     // H1 Heading
     if (line.startsWith('# ')) {
       elements.push(
-        <div key={key++} className="mt-14 mb-6">
-          <h1 className="font-serif text-2xl sm:text-3xl text-foreground font-bold tracking-tight">
+        <div key={key++} className="mt-12 mb-5 pb-3 border-b border-[#E6E2D9]">
+          <h1 className="font-editorial text-[1.5rem] sm:text-[1.8rem] text-[#161614] font-medium tracking-[-0.02em]">
             {line.slice(2)}
           </h1>
-          <div className="mt-3 w-12 h-[2px] bg-accent/40 rounded-full" />
         </div>
       )
       continue
     }
 
-    // Blockquote - premium styled
+    // Bullet list
+    if (line.startsWith('- ') || line.startsWith('* ')) {
+      const listItems: string[] = [line.slice(2)]
+      while (
+        i + 1 < lines.length &&
+        (lines[i + 1].startsWith('- ') || lines[i + 1].startsWith('* '))
+      ) {
+        i++
+        listItems.push(lines[i].slice(2))
+      }
+      elements.push(
+        <ul
+          key={key++}
+          className="my-6 space-y-2.5 pl-5 list-disc marker:text-[#2F483B] text-[16px] text-[#161614]/90 leading-[1.8]"
+        >
+          {listItems.map((item, li) => (
+            <li key={li}>{item}</li>
+          ))}
+        </ul>
+      )
+      continue
+    }
+
+    // Blockquote
     if (line.startsWith('> ')) {
       const quoteLines: string[] = [line.slice(2)]
       while (i + 1 < lines.length && lines[i + 1].startsWith('> ')) {
@@ -48,34 +81,44 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         quoteLines.push(lines[i].slice(2))
       }
       elements.push(
-        <div key={key++} className="my-8 relative">
-          <div className="absolute left-0 top-0 bottom-0 w-[3px] rounded-full bg-gradient-to-b from-accent via-accent/60 to-accent/20" />
-          <blockquote className="pl-6 sm:pl-8 py-2">
-            {quoteLines.map((ql, qi) => (
-              <p key={qi} className="font-serif text-base sm:text-lg text-foreground-muted italic leading-relaxed mb-2 last:mb-0">
-                {ql}
-              </p>
-            ))}
-          </blockquote>
-        </div>
+        <blockquote
+          key={key++}
+          className="my-8 border-l-2 border-[#2F483B] pl-5 sm:pl-6 py-1.5 space-y-2"
+        >
+          {quoteLines.map((ql, qi) => (
+            <p
+              key={qi}
+              className="font-editorial text-[16.5px] sm:text-[17.5px] text-[#57534E] leading-[1.8]"
+            >
+              {ql}
+            </p>
+          ))}
+        </blockquote>
       )
       continue
     }
 
-    // Empty line - paragraph spacing
+    // Horizontal rule
+    if (line.trim() === '---' || line.trim() === '***') {
+      elements.push(<hr key={key++} className="my-10 border-t border-[#E6E2D9]" />)
+      continue
+    }
+
+    // Empty line
     if (line.trim() === '') {
       continue
     }
 
-    // Regular paragraph - elegant serif typography
+    // Regular paragraph
     elements.push(
-      <p key={key++} className="font-serif text-base sm:text-[1.125rem] text-foreground/90 leading-[2.0] mb-6 tracking-normal">
+      <p
+        key={key++}
+        className="text-[16px] sm:text-[16.5px] text-[#161614]/90 leading-[1.85] mb-6 break-keep"
+      >
         {line}
       </p>
     )
   }
 
-  return (
-    <div className="max-w-content mx-auto qt-content font-serif">{elements}</div>
-  )
+  return <div className="qt-content">{elements}</div>
 }

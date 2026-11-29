@@ -1,15 +1,37 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { Suspense } from 'react'
-import { Container } from '@/components/layout/Container'
+import { BookOpen } from 'lucide-react'
 import { GenerationTabs } from '@/components/qt/GenerationTabs'
 import { GenerationCard } from '@/components/qt/GenerationCard'
-import { getGenerationalQts, getGenerations, type Generation, getGenerationLabel } from '@/lib/data/generational-qt'
-import { BookOpen, Sparkles } from 'lucide-react'
+import {
+  getGenerationalQts,
+  type Generation,
+  getGenerationLabel,
+} from '@/lib/data/generational-qt'
 
 export const metadata: Metadata = {
   title: '세대별 큐티 자료',
   description: '초등부부터 장년부까지, 각 세대에 맞춘 큐티 자료를 만나보세요.',
 }
+
+const PUBLISHED_FEATURES = [
+  {
+    index: '01',
+    title: '세대별 맞춤 구성',
+    desc: '유아·청소년부터 청년, 장년까지 각 세대의 눈높이에 맞춘 묵상 자료를 제공합니다.',
+  },
+  {
+    index: '02',
+    title: '비로그인 무료 내려받기',
+    desc: '모든 발행 큐티 모음집은 별도 가입이나 결제 없이 자유롭게 열람·다운로드할 수 있습니다.',
+  },
+  {
+    index: '03',
+    title: '인쇄 및 공유 최적화',
+    desc: 'PDF와 이미지 형식으로 제공되어 주일학교 인쇄물이나 부서 나눔방에 바로 활용할 수 있습니다.',
+  },
+] as const
 
 export default async function GenerationalQtListPage({
   searchParams,
@@ -21,88 +43,96 @@ export default async function GenerationalQtListPage({
   const genLabel = activeGen ? getGenerationLabel(activeGen) : null
 
   return (
-    <Container className="py-10 sm:py-14">
-      <div className="space-y-8">
-        {/* Header */}
-        <header className="space-y-3">
-          <div className="flex items-center gap-3">
-            <h1 className="font-serif text-display text-foreground">
-              {genLabel ? `${genLabel} 큐티 자료` : '세대별 큐티 자료'}
-            </h1>
-          </div>
-          <p className="text-body-lg text-foreground-muted max-w-xl leading-relaxed">
-            {genLabel
-              ? `${genLabel}을 위한 큐티 자료입니다. 말씀과 함께 성장하는 시간이 되세요.`
-              : '각 세대에 맞춘 큐티 자료를 제공합니다. 초등부, 중고등부, 청년부, 장년부 중 선택하여 자료를 내려받으세요.'}
-          </p>
-        </header>
+    <div className="bg-[#FAF9F6] text-[#161614] break-keep">
+      {/* Editorial Header */}
+      <section className="pt-10 pb-9 sm:pt-14 sm:pb-11 border-b border-[#E6E2D9] bg-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-[11.5px] font-medium tracking-[0.14em] uppercase text-[#8C877E]">
+                GENERATIONAL QT · 발행 큐티 모음집
+              </p>
+              <h1 className="font-editorial text-[1.9rem] sm:text-[2.45rem] font-medium text-[#161614] tracking-[-0.025em] leading-[1.26]">
+                {genLabel ? `${genLabel} 큐티 자료` : '세대별 큐티 자료'}
+              </h1>
+              <p className="text-[15px] text-[#57534E] leading-[1.75]">
+                {genLabel
+                  ? `${genLabel}을 위한 큐티 자료입니다. 말씀과 함께 자라는 은혜의 시간이 되세요.`
+                  : '각 세대에 맞춘 큐티 자료를 제공합니다. 중고등부, 청년부, 장년부 중 선택하여 자료를 내려받으세요.'}
+              </p>
+            </div>
 
-        {/* Tabs */}
-        <Suspense fallback={<div className="h-10" />}>
+            <Link
+              href="/qt/admin"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-white hover:bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9] text-[13.5px] font-medium transition-colors shrink-0 self-start md:self-auto"
+            >
+              관리자 업로드 →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-8">
+        {/* Underlined Tabs */}
+        <Suspense fallback={<div className="h-11 border-b border-[#E6E2D9]" />}>
           <GenerationTabs />
         </Suspense>
 
         {/* Sub-info bar */}
-        <div className="flex items-center justify-between">
-          <p className="text-meta text-foreground-subtle">
-            총 {items.length}개의 자료
+        <div className="flex items-center justify-between text-[13px] text-[#8C877E]">
+          <p>
+            총 <span className="font-medium text-[#161614]">{items.length}</span>개의 발행 자료
+            {genLabel && ` · ${genLabel}`}
           </p>
-          <a
-            href="/qt/admin"
-            className="text-meta text-accent hover:text-accent/80 transition-colors font-medium"
-          >
-            관리자 업로드 →
-          </a>
         </div>
 
         {/* Content */}
         {items.length === 0 ? (
-          <div className="text-center py-20 space-y-4">
-            <div className="w-16 h-16 rounded-full bg-accent-soft mx-auto flex items-center justify-center">
-              <BookOpen className="w-8 h-8 text-accent/60" />
+          <div className="bg-white border border-[#E6E2D9] rounded-md py-16 px-6 text-center space-y-3">
+            <div className="w-11 h-11 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] mx-auto flex items-center justify-center">
+              <BookOpen className="w-5 h-5 text-[#57534E]" aria-hidden="true" />
             </div>
-            <div>
-              <p className="text-body text-foreground-muted">
+            <div className="space-y-1">
+              <p className="font-editorial text-[1.15rem] font-medium text-[#161614]">
                 {activeGen
                   ? `아직 ${getGenerationLabel(activeGen)} 큐티 자료가 없습니다`
                   : '아직 업로드된 큐티 자료가 없습니다'}
               </p>
-              <p className="text-meta text-foreground-subtle mt-1">
-                큐티 자료는 관리자 페이지에서 업로드할 수 있습니다
+              <p className="text-[13.5px] text-[#57534E]">
+                큐티 자료는 관리자 페이지에서 업로드할 수 있습니다.
               </p>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-card-gap">
-            {items.map((item, idx) => (
-              <div key={item.id} className="animate-fade-in-up" style={{ animationDelay: `${idx * 50}ms` }}>
-                <GenerationCard item={item} />
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {items.map((item) => (
+              <GenerationCard key={item.id} item={item} />
             ))}
           </div>
         )}
 
-        {/* Features */}
-        <div className="pt-8 border-t border-border">
+        {/* Editorial Feature Strip */}
+        <section className="pt-10 border-t border-[#E6E2D9]">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[
-              { icon: BookOpen, title: '세대별 맞춤', desc: '각 세대의 눈높이에 맞춘 큐티 자료를 제공합니다' },
-              { icon: Sparkles, title: '무료 제공', desc: '모든 큐티 자료는 무료로 다운로드할 수 있습니다' },
-              { icon: BookOpen, title: '파일 다운로드', desc: 'PDF, 이미지 파일로 제공되어 출력하거나 공유하기 쉽습니다' },
-            ].map((feat, idx) => (
-              <div key={idx} className="flex items-start gap-3 p-4 rounded-xl bg-surface border border-border">
-                <div className="w-9 h-9 rounded-lg bg-accent-soft flex items-center justify-center shrink-0">
-                  <feat.icon className="w-4 h-4 text-accent" />
-                </div>
-                <div>
-                  <h3 className="text-meta font-semibold text-foreground">{feat.title}</h3>
-                  <p className="text-caption text-foreground-muted mt-0.5 leading-relaxed">{feat.desc}</p>
-                </div>
+            {PUBLISHED_FEATURES.map((feat) => (
+              <div
+                key={feat.index}
+                className="bg-white rounded-md border border-[#E6E2D9] p-6 space-y-2"
+              >
+                <span className="font-editorial text-[13px] text-[#8C877E]">
+                  {feat.index}
+                </span>
+                <h2 className="font-editorial text-[1.05rem] font-semibold text-[#161614]">
+                  {feat.title}
+                </h2>
+                <p className="text-[13.5px] text-[#57534E] leading-[1.7]">
+                  {feat.desc}
+                </p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       </div>
-    </Container>
+    </div>
   )
 }
