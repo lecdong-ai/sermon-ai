@@ -87,7 +87,7 @@ export default function NotionGuideModal({ isOpen, onClose }) {
                 <div className="flow-badge">Step 1</div>
                 <div>
                   <strong>웹에서 콘텐츠 생성 또는 선택</strong>
-                  <p>상단 '스마트 사역 AI 어시스턴트'에 사역 키워드를 넣거나, 기존에 등록된 템플릿(WBS, 루틴, 예화)을 클릭합니다.</p>
+                  <p>상단 '사역 기획실'에 사역 키워드를 넣거나, 기존에 등록된 템플릿(WBS, 루틴, 예화)을 클릭합니다.</p>
                 </div>
               </div>
 

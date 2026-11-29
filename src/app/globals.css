@@ -876,3 +876,223 @@
     scroll-behavior: auto;
   }
 }
+
+/* ==========================================================================
+   QT STUDIO EDITORIAL SCOPE (/advanced/qt)
+   Maps legacy dark-mode utility classes inside QtGenerator to WordPress Editorial
+   ========================================================================== */
+.qt-editorial-scope .glass-dark,
+.qt-editorial-scope [class*="bg-slate-900"],
+.qt-editorial-scope [class*="bg-slate-950"],
+.qt-editorial-scope [class*="bg-[#0"] {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: #161614 !important;
+  border-color: #E6E2D9 !important;
+  box-shadow: 0 1px 3px rgba(22, 22, 20, 0.04) !important;
+}
+
+.qt-editorial-scope [class*="bg-slate-800"],
+.qt-editorial-scope [class*="bg-indigo-950"],
+.qt-editorial-scope [class*="bg-black/"] {
+  background-color: #FAF9F6 !important;
+  color: #161614 !important;
+  border-color: #E6E2D9 !important;
+}
+
+.qt-editorial-scope [class*="bg-white/5"],
+.qt-editorial-scope [class*="bg-white/[0.0"] {
+  background-color: #F4F1EA !important;
+  border-color: #E6E2D9 !important;
+}
+
+.qt-editorial-scope [class*="border-white/"] {
+  border-color: #E6E2D9 !important;
+}
+
+.qt-editorial-scope .text-white,
+.qt-editorial-scope .text-slate-100,
+.qt-editorial-scope .text-slate-200 {
+  color: #161614 !important;
+}
+
+.qt-editorial-scope .text-slate-300,
+.qt-editorial-scope .text-slate-400 {
+  color: #57534E !important;
+}
+
+.qt-editorial-scope .text-slate-500,
+.qt-editorial-scope .text-slate-600 {
+  color: #8C877E !important;
+}
+
+.qt-editorial-scope [class*="bg-indigo-500/"],
+.qt-editorial-scope [class*="bg-emerald-500/"],
+.qt-editorial-scope [class*="bg-teal-500/"],
+.qt-editorial-scope [class*="bg-purple-500/"],
+.qt-editorial-scope [class*="bg-amber-500/"] {
+  background-color: #F2F6F4 !important;
+  border-color: #CFE0D6 !important;
+  color: #2F483B !important;
+}
+
+.qt-editorial-scope .text-indigo-200,
+.qt-editorial-scope .text-indigo-300,
+.qt-editorial-scope .text-indigo-400,
+.qt-editorial-scope .text-amber-300,
+.qt-editorial-scope .text-amber-400,
+.qt-editorial-scope .text-emerald-300,
+.qt-editorial-scope .text-emerald-400 {
+  color: #2F483B !important;
+}
+
+.qt-editorial-scope [class*="bg-indigo-600"],
+.qt-editorial-scope [class*="bg-emerald-600"],
+.qt-editorial-scope [class*="from-indigo-600"] {
+  background-color: #161614 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border-color: #161614 !important;
+}
+
+.qt-editorial-scope [class*="bg-indigo-600"] *,
+.qt-editorial-scope [class*="bg-emerald-600"] *,
+.qt-editorial-scope [class*="from-indigo-600"] *,
+.qt-editorial-scope [class*="bg-[#161614]"].text-white,
+.qt-editorial-scope [class*="bg-[#161614]"] .text-white,
+.qt-editorial-scope [class*="bg-[#2F483B]"].text-white,
+.qt-editorial-scope [class*="bg-[#2F483B]"] .text-white,
+.qt-editorial-scope [class*="bg-[#2C2C28]"].text-white,
+.qt-editorial-scope [class*="bg-[#2C2C28]"] .text-white,
+.qt-editorial-scope [class*="bg-rose-600"].text-white,
+.qt-editorial-scope [class*="bg-rose-600"] .text-white,
+.qt-editorial-scope [class*="bg-red-600"].text-white,
+.qt-editorial-scope [class*="bg-red-600"] .text-white {
+  color: #FFFFFF !important;
+}
+
+.qt-editorial-scope input,
+.qt-editorial-scope select,
+.qt-editorial-scope textarea {
+  background-color: #FAF9F6 !important;
+  color: #161614 !important;
+  border-color: #E6E2D9 !important;
+}
+
+/* ==========================================================================
+   CONTI STUDIO EDITORIAL SCOPE (/conti/*)
+   Maps legacy dark worship-stage tokens to WordPress Editorial light tokens
+   ========================================================================== */
+.conti-editorial-scope [class*="bg-[#090D18]"],
+.conti-editorial-scope [class*="bg-[#050814]"],
+.conti-editorial-scope [class*="bg-[#070b18]"],
+.conti-editorial-scope [class*="bg-[#080d22]"] {
+  background-color: #FAF9F6 !important;
+  background-image: none !important;
+  color: #161614 !important;
+}
+
+.conti-editorial-scope [class*="bg-[#0B101E]"],
+.conti-editorial-scope [class*="bg-[#0D1322]"],
+.conti-editorial-scope [class*="bg-[#0F1627]"],
+.conti-editorial-scope [class*="bg-[#0a0f1f]"],
+.conti-editorial-scope [class*="bg-[#101626]"],
+.conti-editorial-scope [class*="bg-[#131B2E]"],
+.conti-editorial-scope [class*="bg-[#151D33]"],
+.conti-editorial-scope [class*="bg-[#172138]"],
+.conti-editorial-scope [class*="bg-[#18223A]"],
+.conti-editorial-scope [class*="from-[#131B2E]"],
+.conti-editorial-scope [class*="bg-slate-900"],
+.conti-editorial-scope [class*="bg-slate-950"] {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #E6E2D9 !important;
+}
+
+.conti-editorial-scope [class*="bg-white/"] {
+  background-color: #F4F1EA !important;
+  border-color: #E6E2D9 !important;
+}
+
+.conti-editorial-scope [class*="border-white/"] {
+  border-color: #E6E2D9 !important;
+}
+
+.conti-editorial-scope [class*="text-[#F8F6F1]"],
+.conti-editorial-scope [class*="text-[#D6DCE8]"],
+.conti-editorial-scope .text-white,
+.conti-editorial-scope .text-slate-100,
+.conti-editorial-scope .text-slate-200 {
+  color: #161614 !important;
+}
+
+.conti-editorial-scope [class*="text-[#A3ADC2]"],
+.conti-editorial-scope .text-slate-300,
+.conti-editorial-scope .text-slate-400 {
+  color: #57534E !important;
+}
+
+.conti-editorial-scope [class*="text-[#6C768D]"],
+.conti-editorial-scope [class*="text-[#313B52]"],
+.conti-editorial-scope .text-slate-500,
+.conti-editorial-scope .text-slate-600 {
+  color: #8C877E !important;
+}
+
+.conti-editorial-scope [class*="text-[#F5B942]"] {
+  color: #2F483B !important;
+}
+
+.conti-editorial-scope [class*="bg-[#F5B942]/"][class*="border-"],
+.conti-editorial-scope [class*="bg-amber-500/"],
+.conti-editorial-scope [class*="bg-cyan-500/"],
+.conti-editorial-scope [class*="bg-indigo-500/"],
+.conti-editorial-scope [class*="bg-purple-500/"],
+.conti-editorial-scope [class*="bg-emerald-500/"] {
+  background-color: #F2F6F4 !important;
+  border-color: #CFE0D6 !important;
+  color: #2F483B !important;
+}
+
+.conti-editorial-scope [class*="text-amber-"],
+.conti-editorial-scope [class*="text-cyan-"],
+.conti-editorial-scope [class*="text-indigo-"],
+.conti-editorial-scope [class*="text-purple-"] {
+  color: #2F483B !important;
+}
+
+/* Primary Editorial CTA buttons (replaces amber #F5B942 / indigo #3B5BDB / purple fills) */
+.conti-editorial-scope button[class*="bg-[#F5B942]"]:not([class*="bg-[#F5B942]/"]),
+.conti-editorial-scope a[class*="bg-[#F5B942]"]:not([class*="bg-[#F5B942]/"]),
+.conti-editorial-scope button[class*="bg-[#3B5BDB]"]:not([class*="bg-[#3B5BDB]/"]),
+.conti-editorial-scope a[class*="bg-[#3B5BDB]"]:not([class*="bg-[#3B5BDB]/"]),
+.conti-editorial-scope [class*="bg-[#2F483B]"].text-white,
+.conti-editorial-scope [class*="bg-[#2F483B]"] .text-white,
+.conti-editorial-scope [class*="bg-[#161614]"].text-white,
+.conti-editorial-scope [class*="bg-[#161614]"] .text-white,
+.conti-editorial-scope [class*="bg-indigo-600"],
+.conti-editorial-scope [class*="bg-purple-600"],
+.conti-editorial-scope [class*="bg-emerald-600"] {
+  background-color: #2F483B !important;
+  background-image: none !important;
+  border-color: #2F483B !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 1px 2px rgba(22, 22, 20, 0.08) !important;
+}
+
+.conti-editorial-scope button[class*="bg-[#F5B942]"]:not([class*="bg-[#F5B942]/"]) *,
+.conti-editorial-scope a[class*="bg-[#F5B942]"]:not([class*="bg-[#F5B942]/"]) *,
+.conti-editorial-scope button[class*="bg-[#3B5BDB]"]:not([class*="bg-[#3B5BDB]/"]) *,
+.conti-editorial-scope [class*="bg-indigo-600"] *,
+.conti-editorial-scope [class*="bg-purple-600"] *,
+.conti-editorial-scope [class*="bg-emerald-600"] * {
+  color: #FFFFFF !important;
+}
+
+.conti-editorial-scope input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.conti-editorial-scope select,
+.conti-editorial-scope textarea {
+  background-color: #FAF9F6 !important;
+  color: #161614 !important;
+  border-color: #E6E2D9 !important;
+}

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState, useCallback } from 'react'
-import { Loader2, Sparkles, FileText, Youtube } from 'lucide-react'
 import { useAuth } from '@/components/AuthProvider'
 
 export interface LimitActionInfo {
@@ -31,7 +30,7 @@ const ACTION_META: Record<keyof LimitsData['actions'], {
   icon: any
   shortLabel: string
 }> = {
-  ai_analysis: { label: 'AI 분석 5종', shortLabel: 'AI 분석', icon: null },
+  ai_analysis: { label: '자료 5종 정리', shortLabel: '자료 정리', icon: null },
   manual_sermon: { label: '새 설교 등록', shortLabel: '설교 등록', icon: null },
   project: { label: '말씀 연구실', shortLabel: '연구실', icon: null },
   youtube: { label: '유튜브 연구소', shortLabel: '유튜브', icon: null },
@@ -91,7 +90,7 @@ export function UsageCounter({ actionKey, limits, size = 'md', showIcon = true, 
     : 'text-[12px] gap-2 px-2.5 py-1'
 
   return (
-    <div className={`inline-flex items-center ${sizeClasses} rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 ${className}`}>
+    <div className={`inline-flex items-center ${sizeClasses} rounded-md bg-[#F2F6F4] border border-[#CFE0D6] text-[#2F483B] ${className}`}>
       <span className="font-semibold">무제한</span>
     </div>
   )

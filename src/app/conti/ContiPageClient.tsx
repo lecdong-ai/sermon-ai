@@ -378,26 +378,19 @@ export default function ContiPageClient({
     : '전체 콘티'
 
   return (
-    <div className="relative min-h-[calc(100vh-3.5rem)] bg-[#090D18] text-[#F8F6F1]">
-      {/* ─── 상단 Atmospheric Studio Hero Band ─── */}
-      <section className="relative border-b border-white/[0.08] bg-[#0B101E] overflow-hidden">
-        {/* 따뜻한 촛불 앰비언트 라디얼 글로우 */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -top-28 left-[12%] w-[520px] h-[340px] rounded-full bg-[#F5B942]/[0.075] blur-[110px]" />
-          <div className="absolute -bottom-36 right-[8%] w-[440px] h-[300px] rounded-full bg-indigo-500/[0.05] blur-[120px]" />
-        </div>
-
+    <div className="relative min-h-[calc(100vh-3.5rem)] bg-[#FAF9F6] text-[#161614] pb-24">
+      {/* ─── 상단 Editorial Hero Band ─── */}
+      <section className="relative border-b border-[#E6E2D9] bg-white">
         <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             {/* 타이틀 + 인라인 통계 칩 */}
             <div className="space-y-3 min-w-0">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5B942]/10 border border-[#F5B942]/25 text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F5B942]">
-                <Sparkles className="w-3 h-3" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F2F6F4] border border-[#CFE0D6] text-[11px] font-semibold tracking-[0.12em] uppercase text-[#2F483B]">
                 <span>Worship Setlist Studio</span>
               </div>
 
               <div>
-                <h1 className="text-[24px] sm:text-[30px] font-extrabold tracking-tight text-[#F8F6F1] leading-tight break-keep">
+                <h1 className="font-editorial text-[26px] sm:text-[32px] font-semibold tracking-tight text-[#161614] leading-tight break-keep">
                   예배 찬양 콘티 스튜디오
                 </h1>
                 <p className="text-[14px] sm:text-[15px] text-[#A3ADC2] mt-1.5 max-w-2xl leading-relaxed break-keep">
@@ -460,7 +453,7 @@ export default function ContiPageClient({
 
           {/* ─── Featured Next Worship Spotlight Banner ─── */}
           {spotlight && (
-            <div className="mt-6 rounded-2xl bg-gradient-to-r from-[#131B2E] via-[#131B2E] to-[#172138] border border-[#F5B942]/25 p-4 sm:p-5 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.65)]">
+            <div className="mt-6 rounded-xl bg-[#FAF9F6] border border-[#E6E2D9] p-4 sm:p-5 shadow-xs">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-4 min-w-0">
                   {/* 대형 캘린더 날짜 블록 */}

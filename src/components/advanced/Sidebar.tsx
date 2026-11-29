@@ -58,13 +58,16 @@ interface AdvancedSidebarProps {
   isAdminUser?: boolean
   mobileOpen?: boolean
   onCloseMobile?: () => void
+  variant?: 'dark' | 'light'
 }
 
 export default function AdvancedSidebar({
   isAdminUser,
   mobileOpen = false,
   onCloseMobile,
+  variant = 'dark',
 }: AdvancedSidebarProps) {
+  const isLight = variant === 'light'
   const pathname = usePathname()
   const router = useRouter()
   const verse = getDailyVerse()
@@ -78,23 +81,39 @@ export default function AdvancedSidebar({
   }
 
   const sidebarInner = (
-    <div className="flex flex-col h-full bg-[#0F1629] border-r border-white/10 text-[#F8F6F1]">
+    <div className={`flex flex-col h-full border-r ${
+      isLight
+        ? 'bg-[#F4F1EA] border-[#E6E2D9] text-[#161614]'
+        : 'bg-[#0F1629] border-white/10 text-[#F8F6F1]'
+    }`}>
       {/* Brand Header */}
-      <div className="px-4 py-4 border-b border-white/10 flex items-center justify-between gap-2">
+      <div className={`px-4 py-4 border-b flex items-center justify-between gap-2 ${
+        isLight ? 'border-[#E6E2D9]' : 'border-white/10'
+      }`}>
         <button
           type="button"
           onClick={() => handleNavigate('/advanced')}
           className="flex items-center gap-2.5 text-left group min-w-0"
         >
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#F5B942] to-[#D97706] flex items-center justify-center shadow-sm shrink-0">
-            <BrainCircuit className="w-4 h-4 text-[#0B1020]" />
+          <div className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 ${
+            isLight
+              ? 'bg-[#161614] text-white'
+              : 'rounded-xl bg-gradient-to-br from-[#F5B942] to-[#D97706] shadow-sm text-[#0B1020]'
+          }`}>
+            <BookOpen className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h1 className="text-[15px] font-bold tracking-tight text-[#F8F6F1] group-hover:text-[#F5B942] transition-colors truncate font-outfit">
+            <h1 className={`text-[15px] tracking-tight transition-colors truncate ${
+              isLight
+                ? 'font-editorial font-semibold text-[#161614] group-hover:text-[#2F483B]'
+                : 'font-bold text-[#F8F6F1] group-hover:text-[#F5B942] font-outfit'
+            }`}>
               말씀 연구실
             </h1>
-            <p className="text-[11px] text-slate-400 font-medium truncate break-keep">
-              깊은 묵상 · AI 설교 연구
+            <p className={`text-[11px] font-medium truncate break-keep ${
+              isLight ? 'text-[#8C877E]' : 'text-slate-400'
+            }`}>
+              {isLight ? '깊은 묵상 · 본문 연구' : '깊은 묵상 · AI 설교 연구'}
             </p>
           </div>
         </button>
@@ -104,7 +123,11 @@ export default function AdvancedSidebar({
             type="button"
             onClick={onCloseMobile}
             aria-label="사이드바 닫기"
-            className="lg:hidden w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-[#F8F6F1] hover:bg-white/[0.06] transition-colors shrink-0"
+            className={`lg:hidden w-9 h-9 rounded-md flex items-center justify-center transition-colors shrink-0 ${
+              isLight
+                ? 'text-[#57534E] hover:text-[#161614] hover:bg-white'
+                : 'text-slate-400 hover:text-[#F8F6F1] hover:bg-white/[0.06]'
+            }`}
           >
             <X className="w-4 h-4" />
           </button>
@@ -112,20 +135,30 @@ export default function AdvancedSidebar({
       </div>
 
       {/* Daily Verse Card */}
-      <div className="px-4 py-3.5 border-b border-white/10 bg-[#0B1020]/35">
-        <div className="px-3 py-2.5 rounded-xl bg-[#151D33]/80 border border-[#F5B942]/15">
+      <div className={`px-4 py-3.5 border-b ${
+        isLight ? 'border-[#E6E2D9]' : 'border-white/10 bg-[#0B1020]/35'
+      }`}>
+        <div className={`px-3 py-2.5 border ${
+          isLight
+            ? 'rounded-md bg-white border-[#E6E2D9]'
+            : 'rounded-xl bg-[#151D33]/80 border-[#F5B942]/15'
+        }`}>
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <div className="flex items-center gap-1.5">
-              <Cross className="w-3 h-3 text-[#F5B942]" />
-              <span className="text-[10.5px] font-semibold text-[#F5B942]/90 tracking-wide">
+              <Cross className={`w-3 h-3 ${isLight ? 'text-[#2F483B]' : 'text-[#F5B942]'}`} />
+              <span className={`text-[10.5px] font-semibold tracking-wide ${
+                isLight ? 'text-[#2F483B]' : 'text-[#F5B942]/90'
+              }`}>
                 오늘의 말씀
               </span>
             </div>
-            <span className="text-[10.5px] text-slate-400 font-semibold font-outfit">
+            <span className={`text-[10.5px] font-semibold ${isLight ? 'text-[#8C877E]' : 'text-slate-400 font-outfit'}`}>
               {verse.ref}
             </span>
           </div>
-          <p className="text-[11.5px] text-slate-300 leading-relaxed break-keep">
+          <p className={`text-[11.5px] leading-relaxed break-keep ${
+            isLight ? 'text-[#57534E]' : 'text-slate-300'
+          }`}>
             {verse.text}
           </p>
         </div>
@@ -136,7 +169,9 @@ export default function AdvancedSidebar({
         {sections.map((section) => (
           <div key={section} className="space-y-0.5">
             {section !== 'main' && (
-              <p className="px-3 mb-1.5 text-[11px] font-semibold text-slate-400/80 uppercase tracking-wider break-keep">
+              <p className={`px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider break-keep ${
+                isLight ? 'text-[#8C877E]' : 'text-slate-400/80'
+              }`}>
                 {SECTION_LABELS[section]}
               </p>
             )}
@@ -156,28 +191,35 @@ export default function AdvancedSidebar({
                     key={menu.key}
                     type="button"
                     onClick={() => handleNavigate(menu.href)}
-                    className={`relative w-full text-left px-3 py-2.5 rounded-xl text-[13.5px] font-medium flex items-center justify-between gap-2 transition-all duration-150 group break-keep ${
-                      isActive
-                        ? 'bg-[#151D33] text-[#F8F6F1] font-semibold ring-1 ring-white/10 shadow-sm'
-                        : 'text-slate-300/80 hover:bg-white/[0.04] hover:text-[#F8F6F1]'
+                    className={`relative w-full text-left px-3 py-2.5 text-[13.5px] font-medium flex items-center justify-between gap-2 transition-all duration-150 group break-keep ${
+                      isLight
+                        ? isActive
+                          ? 'rounded-md bg-white text-[#161614] font-semibold border border-[#E6E2D9] shadow-[0_1px_2px_rgba(22,22,20,0.03)]'
+                          : 'rounded-md text-[#57534E] hover:bg-[#EAE5DA]/70 hover:text-[#161614] border border-transparent'
+                        : isActive
+                        ? 'rounded-xl bg-[#151D33] text-[#F8F6F1] font-semibold ring-1 ring-white/10 shadow-sm'
+                        : 'rounded-xl text-slate-300/80 hover:bg-white/[0.04] hover:text-[#F8F6F1]'
                     }`}
                   >
                     {isActive && (
-                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-[#F5B942]" />
+                      <span className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full ${
+                        isLight ? 'bg-[#2F483B]' : 'bg-[#F5B942]'
+                      }`} />
                     )}
                     <div className="flex items-center gap-3 min-w-0">
                       <IconComp
                         className={`w-4 h-4 shrink-0 transition-colors ${
-                          isActive
+                          isLight
+                            ? isActive
+                              ? 'text-[#2F483B]'
+                              : 'text-[#8C877E] group-hover:text-[#161614]'
+                            : isActive
                             ? 'text-[#F5B942]'
                             : 'text-slate-400 group-hover:text-slate-200'
                         }`}
                       />
                       <span className="truncate">{menu.label}</span>
                     </div>
-                    {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#F5B942] shrink-0" />
-                    )}
                   </button>
                 )
               })}
@@ -185,8 +227,10 @@ export default function AdvancedSidebar({
         ))}
 
         {/* Mobile cross-service quick switcher */}
-        <div className="pt-4 border-t border-white/10 lg:hidden">
-          <p className="px-3 mb-2 text-[11px] font-semibold tracking-wider text-[#F5B942]/90 uppercase">
+        <div className={`pt-4 border-t lg:hidden ${isLight ? 'border-[#E6E2D9]' : 'border-white/10'}`}>
+          <p className={`px-3 mb-2 text-[11px] font-semibold tracking-wider uppercase ${
+            isLight ? 'text-[#8C877E]' : 'text-[#F5B942]/90'
+          }`}>
             Bunker 목양 다른 도구
           </p>
           <div className="grid grid-cols-2 gap-1.5 px-1">
@@ -197,9 +241,13 @@ export default function AdvancedSidebar({
                   key={tool.id}
                   href={tool.href}
                   onClick={() => onCloseMobile?.()}
-                  className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.06] text-[12px] font-medium text-slate-200 transition-colors break-keep"
+                  className={`flex items-center gap-2 px-2.5 py-2 rounded-md border text-[12px] font-medium transition-colors break-keep ${
+                    isLight
+                      ? 'bg-white hover:bg-[#FAF9F6] border-[#E6E2D9] text-[#161614]'
+                      : 'bg-white/[0.03] hover:bg-white/[0.07] border-white/[0.06] text-slate-200'
+                  }`}
                 >
-                  <Icon className="w-3.5 h-3.5 text-[#F5B942] shrink-0" />
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-[#2F483B]' : 'text-[#F5B942]'}`} />
                   <span className="truncate">{tool.shortLabel}</span>
                 </Link>
               )
@@ -209,13 +257,19 @@ export default function AdvancedSidebar({
       </nav>
 
       {/* Footer */}
-      <div className="px-3 py-3 border-t border-white/10 bg-[#0B1020]/50">
+      <div className={`px-3 py-3 border-t ${isLight ? 'border-[#E6E2D9]' : 'border-white/10 bg-[#0B1020]/50'}`}>
         <Link
           href="/"
           onClick={() => onCloseMobile?.()}
-          className="w-full px-3 py-2.5 text-[12.5px] font-medium text-slate-300 hover:text-[#F8F6F1] hover:bg-white/[0.05] rounded-xl transition-colors flex items-center gap-2 group"
+          className={`w-full px-3 py-2.5 text-[12.5px] font-medium rounded-md transition-colors flex items-center gap-2 group ${
+            isLight
+              ? 'text-[#57534E] hover:text-[#161614] hover:bg-[#EAE5DA]/70'
+              : 'text-slate-300 hover:text-[#F8F6F1] hover:bg-white/[0.05]'
+          }`}
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#F5B942] group-hover:-translate-x-0.5 transition-all" />
+          <ArrowLeft className={`w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-all ${
+            isLight ? 'text-[#8C877E] group-hover:text-[#161614]' : 'text-slate-400 group-hover:text-[#F5B942]'
+          }`} />
           <span>Bunker 목양 홈</span>
         </Link>
       </div>

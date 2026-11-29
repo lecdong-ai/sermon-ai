@@ -153,93 +153,97 @@ export default function YouTubeLabPage() {
   }, [currentAnalysis])
 
   return (
-    <div className="min-h-screen p-6 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-gradient-to-br from-red-500/20 to-rose-500/10 border border-red-500/20">
-            <Youtube className="w-5 h-5 text-red-400" />
+    <div className="min-h-screen bg-[#FAF9F6] text-[#161614] p-6 md:p-8">
+      <div className="max-w-5xl mx-auto space-y-6">
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-[#E6E2D9] pb-5">
+          <div className="flex items-center gap-3.5">
+            <div className="p-2.5 rounded-xl bg-[#F4F1EA] border border-[#E6E2D9]">
+              <Youtube className="w-5 h-5 text-rose-700" />
+            </div>
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8C877E]">Media Archive</p>
+              <h1 className="font-editorial text-2xl font-semibold text-[#161614] tracking-tight">유튜브 연구소</h1>
+              <p className="text-xs text-[#57534E] mt-0.5">
+                {view === 'library' ? '저장된 분석 라이브러리' : '영상 분석 결과'}
+              </p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-lg font-bold text-white">유튜브 연구소</h1>
-            <p className="text-xs text-slate-400">
-              {view === 'library' ? '저장된 분석 라이브러리' : '영상 분석 결과'}
-            </p>
-          </div>
+          {view === 'library' && (
+            <button
+              onClick={fetchLibrary}
+              disabled={libraryLoading}
+              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#57534E] bg-white border border-[#E6E2D9] rounded-lg hover:text-[#161614] hover:border-[#D5CFC4] transition-all disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${libraryLoading ? 'animate-spin' : ''}`} />
+              새로고침
+            </button>
+          )}
         </div>
+
+        {/* URL Input (always visible in library view) */}
         {view === 'library' && (
-          <button
-            onClick={fetchLibrary}
-            disabled={libraryLoading}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-slate-500 bg-white/5 border border-white/10 rounded-lg hover:text-white hover:bg-white/10 transition-all disabled:opacity-50"
-          >
-            <RefreshCw className={`w-3 h-3 ${libraryLoading ? 'animate-spin' : ''}`} />
-            새로고침
-          </button>
+          <div className="p-5 rounded-xl bg-white border border-[#E6E2D9] shadow-xs">
+            <YouTubeInput onAnalyze={handleAnalyze} loading={analyzing} />
+          </div>
+        )}
+
+        {error && (
+          <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-2">
+            <span>{error}</span>
+            <button onClick={() => setError('')} className="ml-auto text-rose-400 hover:text-rose-700">&times;</button>
+          </div>
+        )}
+
+        {/* Library view */}
+        {view === 'library' && (
+          <>
+            <div className="flex items-center gap-2 mb-1">
+              <Library className="w-4 h-4 text-[#8C877E]" />
+              <span className="text-xs font-medium text-[#57534E]">
+                내 라이브러리
+                {libraryItems.length > 0 && (
+                  <span className="text-[#8C877E] ml-1">({libraryItems.length})</span>
+                )}
+              </span>
+            </div>
+            <YouTubeLibrary
+              items={libraryItems}
+              loading={libraryLoading}
+              error={libraryError}
+              onSelect={handleSelectAnalysis}
+              onDelete={handleDelete}
+              onRefresh={fetchLibrary}
+            />
+          </>
+        )}
+
+        {/* Analysis view */}
+        {view === 'analyzing' && !currentAnalysis && (
+          <div className="flex flex-col items-center justify-center py-28 bg-white border border-[#E6E2D9] rounded-xl">
+            <div className="relative mb-5">
+              <div className="w-16 h-16 rounded-full bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center">
+                <LoaderIcon className="w-7 h-7 text-[#2F483B] animate-spin" />
+              </div>
+            </div>
+            <p className="text-sm font-medium text-[#161614] mb-1">
+              {analyzing ? '영상을 분석하고 있습니다...' : '분석 결과를 불러오는 중...'}
+            </p>
+            <p className="text-xs text-[#8C877E]">잠시만 기다려주세요</p>
+          </div>
+        )}
+
+        {/* Current analysis */}
+        {view === 'analysis' && currentAnalysis && (
+          <YouTubeAnalysis
+            data={currentAnalysis}
+            loading={loadingRecord}
+            onBack={handleBackToLibrary}
+            onDelete={handleDeleteCurrent}
+            onInsightsChange={handleInsightsChange}
+          />
         )}
       </div>
-
-      {/* URL Input (always visible in library view) */}
-      {view === 'library' && (
-        <div className="p-5 rounded-xl bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-white/10">
-          <YouTubeInput onAnalyze={handleAnalyze} loading={analyzing} />
-        </div>
-      )}
-
-      {error && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-sm flex items-center gap-2">
-          <span>{error}</span>
-          <button onClick={() => setError('')} className="ml-auto text-rose-400/50 hover:text-rose-300">&times;</button>
-        </div>
-      )}
-
-      {/* Library view */}
-      {view === 'library' && (
-        <>
-          <div className="flex items-center gap-2 mb-1">
-            <Library className="w-4 h-4 text-slate-500" />
-            <span className="text-xs font-medium text-slate-400">
-              내 라이브러리
-              {libraryItems.length > 0 && (
-                <span className="text-slate-600 ml-1">({libraryItems.length})</span>
-              )}
-            </span>
-          </div>
-          <YouTubeLibrary
-            items={libraryItems}
-            loading={libraryLoading}
-            error={libraryError}
-            onSelect={handleSelectAnalysis}
-            onDelete={handleDelete}
-            onRefresh={fetchLibrary}
-          />
-        </>
-      )}
-
-      {/* Analysis view */}
-      {view === 'analyzing' && !currentAnalysis && (
-        <div className="flex flex-col items-center justify-center py-32">
-          <div className="relative mb-6">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-500/20 via-rose-500/10 to-emerald-500/20 animate-pulse" />
-            <LoaderIcon className="w-8 h-8 text-indigo-400 animate-spin absolute inset-0 m-auto" />
-          </div>
-          <p className="text-sm text-slate-400 mb-1">
-            {analyzing ? '영상을 분석하고 있습니다...' : '분석 결과를 불러오는 중...'}
-          </p>
-          <p className="text-xs text-slate-600">잠시만 기다려주세요</p>
-        </div>
-      )}
-
-      {/* Current analysis */}
-      {view === 'analysis' && currentAnalysis && (
-        <YouTubeAnalysis
-          data={currentAnalysis}
-          loading={loadingRecord}
-          onBack={handleBackToLibrary}
-          onDelete={handleDeleteCurrent}
-          onInsightsChange={handleInsightsChange}
-        />
-      )}
     </div>
   )
 }

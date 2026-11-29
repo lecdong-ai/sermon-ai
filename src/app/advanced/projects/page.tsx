@@ -19,12 +19,12 @@ import type { BibleBook } from '@/lib/advanced/bibleBooks'
 
 /* ── 상태별 색상 매핑 ── */
 const STATUS_COLORS: Record<ProjectStatus, { bg: string; text: string; border: string; dot: string }> = {
-  research:  { bg: 'bg-sky-500/10',     text: 'text-sky-300',     border: 'border-sky-500/30',     dot: 'bg-sky-400' },
-  prepare:   { bg: 'bg-amber-500/10',   text: 'text-amber-300',   border: 'border-amber-500/30',   dot: 'bg-amber-400' },
-  writing:   { bg: 'bg-indigo-500/10',  text: 'text-indigo-300',  border: 'border-indigo-500/30',  dot: 'bg-indigo-400 animate-pulse' },
-  review:    { bg: 'bg-purple-500/10',  text: 'text-purple-300',  border: 'border-purple-500/30',  dot: 'bg-purple-400' },
-  completed: { bg: 'bg-emerald-500/10', text: 'text-emerald-300', border: 'border-emerald-500/30', dot: 'bg-emerald-400' },
-  archived:  { bg: 'bg-slate-500/10',   text: 'text-slate-400',   border: 'border-slate-500/30',   dot: 'bg-slate-500' },
+  research:  { bg: 'bg-sky-50',      text: 'text-sky-800',     border: 'border-sky-200',     dot: 'bg-sky-600' },
+  prepare:   { bg: 'bg-amber-50',    text: 'text-amber-800',   border: 'border-amber-200',   dot: 'bg-amber-600' },
+  writing:   { bg: 'bg-[#2F483B]/10',text: 'text-[#2F483B]',   border: 'border-[#2F483B]/25',dot: 'bg-[#2F483B]' },
+  review:    { bg: 'bg-purple-50',   text: 'text-purple-800',  border: 'border-purple-200',  dot: 'bg-purple-600' },
+  completed: { bg: 'bg-emerald-50',  text: 'text-emerald-800', border: 'border-emerald-200', dot: 'bg-emerald-600' },
+  archived:  { bg: 'bg-[#F4F1EA]',   text: 'text-[#57534E]',   border: 'border-[#E6E2D9]',   dot: 'bg-[#8C877E]' },
 }
 
 const STATUS_FILTERS: { key: 'all' | ProjectStatus; label: string }[] = [
@@ -86,43 +86,32 @@ function ProjectCard({ project, onClick, onDelete }: { project: AdvancedProject;
 
   return (
     <div
-      className="group relative rounded-2xl border border-white/5 bg-[#050816]/75 hover:border-indigo-500/35 hover:shadow-[0_0_30px_rgba(99,102,241,0.08)] hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col"
-      style={{ boxShadow: '0 20px 40px -15px rgba(0,0,0,0.6)' }}
+      className="group relative rounded-xl border border-[#E6E2D9] bg-white hover:border-[#2F483B]/40 hover:shadow-sm transition-all duration-200 cursor-pointer overflow-hidden flex flex-col"
     >
-      {/* 상단 색상 스트립 (상태별 그라데이션) */}
-      <div className={`h-[3px] w-full ${c.dot.replace('animate-pulse','').trim()}`} style={{
-        background: project.status === 'writing'
-          ? 'linear-gradient(90deg, #6366f1, #a855f7)'
-          : project.status === 'completed'
-          ? 'linear-gradient(90deg, #10b981, #34d399)'
-          : project.status === 'prepare'
-          ? 'linear-gradient(90deg, #f59e0b, #fbbf24)'
-          : project.status === 'research'
-          ? 'linear-gradient(90deg, #0ea5e9, #38bdf8)'
-          : undefined
-      }} />
+      {/* 상단 색상 스트립 */}
+      <div className={`h-[3px] w-full ${c.dot}`} />
 
       <div className="p-5 flex flex-col gap-4 flex-1">
         {/* 헤더 */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0" onClick={onClick}>
-            <h3 className="text-[15px] font-black text-white group-hover:text-indigo-300 transition-colors leading-snug line-clamp-2">
+            <h3 className="font-editorial text-base font-semibold text-[#161614] group-hover:text-[#2F483B] transition-colors leading-snug line-clamp-2">
               {project.title}
             </h3>
             <div className="flex flex-wrap items-center gap-1.5 mt-2">
               {project.passages && project.passages.length > 0 ? (
                 project.passages.map((p, i) => (
-                  <span key={i} className="text-[10px] font-extrabold text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-md">
+                  <span key={i} className="text-[10px] font-semibold text-[#2F483B] bg-[#2F483B]/10 border border-[#2F483B]/20 px-2 py-0.5 rounded">
                     {p.passage}
                   </span>
                 ))
               ) : (
-                <span className="text-[10px] font-extrabold text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] font-semibold text-[#2F483B] bg-[#2F483B]/10 border border-[#2F483B]/20 px-2 py-0.5 rounded">
                   {project.passage}
                 </span>
               )}
               {project.sermonType && (
-                <span className="text-[9px] text-slate-400 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+                <span className="text-[10px] text-[#57534E] bg-[#F4F1EA] border border-[#E6E2D9] px-1.5 py-0.5 rounded font-semibold">
                   {project.sermonType}
                 </span>
               )}
@@ -134,7 +123,7 @@ function ProjectCard({ project, onClick, onDelete }: { project: AdvancedProject;
               {onDelete && (
                 <button
                   onClick={(e) => { e.stopPropagation(); onDelete() }}
-                  className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg hover:bg-red-500/20 text-slate-500 hover:text-red-400 transition-all duration-200"
+                  className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg hover:bg-rose-50 text-[#8C877E] hover:text-rose-700 transition-all duration-200"
                   title="프로젝트 삭제"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -145,19 +134,19 @@ function ProjectCard({ project, onClick, onDelete }: { project: AdvancedProject;
             
             {/* D-Day 특화 배지 */}
             {daysLeft > 0 ? (
-              <span className={`inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+              <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
                 daysLeft <= 3 
-                  ? 'bg-rose-500/15 text-rose-400 border-rose-500/30 animate-pulse' 
+                  ? 'bg-rose-50 text-rose-700 border-rose-200' 
                   : daysLeft <= 7 
-                  ? 'bg-amber-500/15 text-amber-400 border-amber-500/30' 
-                  : 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20'
+                  ? 'bg-amber-50 text-amber-800 border-amber-200' 
+                  : 'bg-[#F4F1EA] text-[#57534E] border-[#E6E2D9]'
               }`}>
                 <Flame className="w-3 h-3" />
                 D-{daysLeft}
               </span>
             ) : daysLeft === 0 ? (
-              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                <Flame className="w-3 h-3 animate-bounce" />
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#2F483B]/10 text-[#2F483B] border border-[#2F483B]/25">
+                <Flame className="w-3 h-3" />
                 오늘 설교
               </span>
             ) : null}
@@ -166,23 +155,23 @@ function ProjectCard({ project, onClick, onDelete }: { project: AdvancedProject;
 
         {/* 핵심 메시지 */}
         {project.coreMessage ? (
-          <p className="text-[12px] text-slate-400 line-clamp-2 leading-relaxed font-medium" onClick={onClick}>
+          <p className="text-xs text-[#57534E] line-clamp-2 leading-relaxed" onClick={onClick}>
             {project.coreMessage}
           </p>
         ) : (
-          <p className="text-[11px] text-slate-500 italic font-medium">작성된 핵심 메시지가 없습니다.</p>
+          <p className="text-xs text-[#8C877E] italic">작성된 핵심 메시지가 없습니다.</p>
         )}
 
         {/* 테마 태그 */}
         {project.themeNames.length > 0 && (
           <div className="flex flex-wrap gap-1" onClick={onClick}>
             {project.themeNames.map(t => (
-              <span key={t} className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+              <span key={t} className="text-[10px] font-medium px-2 py-0.5 rounded bg-[#F4F1EA] text-[#2F483B] border border-[#E6E2D9]">
                 #{t}
               </span>
             ))}
             {project.tagNames.slice(0, 2).map(t => (
-              <span key={t} className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-white/5 text-slate-400 border border-white/[0.05]">
+              <span key={t} className="text-[10px] font-medium px-2 py-0.5 rounded bg-[#FAF9F6] text-[#57534E] border border-[#E6E2D9]">
                 {t}
               </span>
             ))}
@@ -192,16 +181,16 @@ function ProjectCard({ project, onClick, onDelete }: { project: AdvancedProject;
         {/* 진행률 바 */}
         <div className="space-y-1.5 mt-auto pt-1" onClick={onClick}>
           <div className="flex justify-between items-center">
-            <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">진행율</span>
-            <span className={`text-[10px] font-black ${c.text}`}>{progress}%</span>
+            <span className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-wider">진행율</span>
+            <span className={`text-[11px] font-semibold ${c.text}`}>{progress}%</span>
           </div>
-          <div className="h-[3px] rounded-full bg-white/5 overflow-hidden">
+          <div className="h-1 rounded-full bg-[#F4F1EA] overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-700 ${
-                project.status === 'completed' ? 'bg-gradient-to-r from-emerald-500 to-green-400' :
-                project.status === 'writing'   ? 'bg-gradient-to-r from-indigo-500 to-purple-500' :
-                project.status === 'prepare'   ? 'bg-gradient-to-r from-amber-500 to-yellow-400' :
-                'bg-gradient-to-r from-slate-500 to-slate-400'
+                project.status === 'completed' ? 'bg-[#2F483B]' :
+                project.status === 'writing'   ? 'bg-[#2F483B]' :
+                project.status === 'prepare'   ? 'bg-amber-600' :
+                'bg-[#8C877E]'
               }`}
               style={{ width: `${progress}%` }}
             />
@@ -209,15 +198,15 @@ function ProjectCard({ project, onClick, onDelete }: { project: AdvancedProject;
         </div>
 
         {/* 메타 정보 */}
-        <div className="flex items-center justify-between text-[10px] font-bold text-slate-500 pt-2.5 border-t border-white/5" onClick={onClick}>
+        <div className="flex items-center justify-between text-[11px] font-medium text-[#8C877E] pt-2.5 border-t border-[#E6E2D9]" onClick={onClick}>
           <div className="flex items-center gap-1.5">
-            <Calendar className="w-3 h-3 text-slate-500" />
+            <Calendar className="w-3 h-3 text-[#8C877E]" />
             <span>{project.sermonDate}</span>
           </div>
           <div className="flex items-center gap-3">
             {project.wordCount > 0 && (
               <span className="flex items-center gap-1">
-                <FileText className="w-3 h-3 text-slate-500" />
+                <FileText className="w-3 h-3 text-[#8C877E]" />
                 {project.wordCount.toLocaleString()}자
               </span>
             )}
@@ -245,30 +234,29 @@ function ArchivedProjectCard({ project, onOpen, onUnarchive, onDelete }: {
 }) {
   return (
     <div
-      className="group relative rounded-2xl border border-white/5 bg-[#050816]/40 hover:border-slate-500/35 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col opacity-75 hover:opacity-100"
-      style={{ boxShadow: '0 20px 40px -15px rgba(0,0,0,0.5)' }}
+      className="group relative rounded-xl border border-[#E6E2D9] bg-white/80 hover:bg-white hover:border-[#D5CFC4] transition-all duration-200 cursor-pointer overflow-hidden flex flex-col"
     >
-      <div className="h-[3px] w-full bg-gradient-to-r from-slate-600 to-slate-500" />
+      <div className="h-[3px] w-full bg-[#8C877E]" />
       <div className="p-5 flex flex-col gap-4 flex-1">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0" onClick={onOpen}>
-            <h3 className="text-[15px] font-black text-slate-400 group-hover:text-white transition-colors leading-snug line-clamp-2">
+            <h3 className="font-editorial text-base font-semibold text-[#57534E] group-hover:text-[#161614] transition-colors leading-snug line-clamp-2">
               {project.title}
             </h3>
             <div className="flex flex-wrap items-center gap-1.5 mt-2">
               {project.passages && project.passages.length > 0 ? (
                 project.passages.map((p, i) => (
-                  <span key={i} className="text-[10px] font-extrabold text-slate-500 bg-slate-500/10 border border-slate-500/20 px-2 py-0.5 rounded-md">
+                  <span key={i} className="text-[10px] font-semibold text-[#57534E] bg-[#F4F1EA] border border-[#E6E2D9] px-2 py-0.5 rounded">
                     {p.passage}
                   </span>
                 ))
               ) : (
-                <span className="text-[10px] font-extrabold text-slate-500 bg-slate-500/10 border border-slate-500/20 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] font-semibold text-[#57534E] bg-[#F4F1EA] border border-[#E6E2D9] px-2 py-0.5 rounded">
                   {project.passage}
                 </span>
               )}
               {project.sermonType && (
-                <span className="text-[9px] text-slate-500 bg-white/5 border border-white/5 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+                <span className="text-[10px] text-[#57534E] bg-[#F4F1EA] border border-[#E6E2D9] px-1.5 py-0.5 rounded font-semibold">
                   {project.sermonType}
                 </span>
               )}
@@ -279,30 +267,30 @@ function ArchivedProjectCard({ project, onOpen, onUnarchive, onDelete }: {
             {onDelete && (
               <button
                 onClick={(e) => { e.stopPropagation(); onDelete() }}
-                className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg hover:bg-red-500/20 text-slate-600 hover:text-red-400 transition-all duration-200"
+                className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg hover:bg-rose-50 text-[#8C877E] hover:text-rose-700 transition-all duration-200"
                 title="프로젝트 삭제"
               >
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             )}
-            <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-400 border border-slate-500/20">
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F4F1EA] text-[#57534E] border border-[#E6E2D9]">
               보관됨
             </span>
           </div>
         </div>
         
-        <p className="text-[11px] text-slate-500 italic font-medium">이 프로젝트는 아카이브 보관실로 이동되었습니다.</p>
+        <p className="text-xs text-[#8C877E] italic">이 프로젝트는 아카이브 보관실로 이동되었습니다.</p>
         
         <div className="flex gap-2 mt-auto pt-2">
           <button
             onClick={(e) => { e.stopPropagation(); onUnarchive() }}
-            className="flex-1 text-[11px] font-bold bg-indigo-600/10 hover:bg-indigo-600/30 text-indigo-300 hover:text-indigo-200 py-2 rounded-xl transition-all duration-200 border border-indigo-500/20"
+            className="flex-1 text-xs font-medium bg-[#F4F1EA] hover:bg-[#EAE5DA] text-[#2F483B] py-2 rounded-lg transition-all duration-200 border border-[#E6E2D9]"
           >
             보관 해제
           </button>
           <button
             onClick={onOpen}
-            className="flex-1 text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white py-2 rounded-xl transition-all duration-200 border border-white/5"
+            className="flex-1 text-xs font-medium bg-white hover:bg-[#FAF9F6] text-[#161614] py-2 rounded-lg transition-all duration-200 border border-[#E6E2D9]"
           >
             열기
           </button>
@@ -313,7 +301,7 @@ function ArchivedProjectCard({ project, onOpen, onUnarchive, onDelete }: {
 }
 
 /* ── 상단 통계 카드 ── */
-function StatCard({ label, value, sub, color, icon: Icon, bgGradient }: { 
+function StatCard({ label, value, sub, color, icon: Icon }: { 
   label: string; 
   value: string | number; 
   sub?: string; 
@@ -322,18 +310,14 @@ function StatCard({ label, value, sub, color, icon: Icon, bgGradient }: {
   bgGradient?: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/5 bg-[#060a17]/60 backdrop-blur-md p-5 flex flex-col justify-between min-h-[110px] group transition-all duration-300 hover:border-white/10 hover:-translate-y-0.5"
-         style={{ boxShadow: '0 10px 30px -10px rgba(0,0,0,0.5)' }}>
-      {/* 마우스 호버 시 살아나는 미세 백라이트 광원 */}
-      <div className={`absolute -right-6 -bottom-6 w-20 h-20 rounded-full blur-2xl opacity-10 transition-opacity duration-500 group-hover:opacity-25 ${bgGradient || 'bg-indigo-500'}`} />
-      
-      <div className="flex justify-between items-start z-10">
-        <span className={`text-[10px] font-extrabold uppercase tracking-widest ${color}`}>{label}</span>
-        {Icon && <Icon className={`w-4 h-4 ${color} opacity-60 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110`} />}
+    <div className="rounded-xl border border-[#E6E2D9] bg-white p-5 flex flex-col justify-between min-h-[108px] group transition-all duration-200 hover:border-[#D5CFC4] shadow-xs">
+      <div className="flex justify-between items-start">
+        <span className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${color}`}>{label}</span>
+        {Icon && <Icon className={`w-4 h-4 ${color} opacity-70`} />}
       </div>
-      <div className="mt-4 z-10">
-        <span className="text-2xl font-black text-white tracking-tight">{value}</span>
-        {sub && <span className="text-[11px] text-slate-400 ml-1 font-bold">{sub}</span>}
+      <div className="mt-4">
+        <span className="font-editorial text-2xl font-semibold text-[#161614] tracking-tight">{value}</span>
+        {sub && <span className="text-xs text-[#8C877E] ml-1 font-medium">{sub}</span>}
       </div>
     </div>
   )
@@ -610,20 +594,17 @@ function ProjectsContent() {
   }
 
   return (
-    <div className="min-h-full pb-16">
-      <div className="max-w-[1200px] mx-auto px-6 py-8 space-y-10">
+    <div className="min-h-full pb-16 bg-[#FAF9F6] text-[#161614]">
+      <div className="max-w-[1200px] mx-auto px-6 py-10 space-y-10">
 
         {/* ── 페이지 헤더 ── */}
-        <div className="flex items-end justify-between">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-400 animate-pulse" />
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">설교 프로젝트</span>
-            </div>
-            <h1 className="text-2xl font-extrabold text-white tracking-tight">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E6E2D9] pb-6">
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8C877E]">Sermon Workspace</span>
+            <h1 className="font-editorial text-3xl font-semibold text-[#161614] tracking-tight">
               {searchQuery ? `"${searchQuery}" 검색 결과` : '설교 프로젝트'}
             </h1>
-            <p className="text-[13px] text-slate-500 font-medium">
+            <p className="text-sm text-[#57534E]">
               {searchQuery
                 ? `${filtered.length}개의 프로젝트가 검색되었습니다`
                 : '진행 중인 설교 원고와 완료된 사역 자료를 관리합니다'}
@@ -631,22 +612,22 @@ function ProjectsContent() {
           </div>
           <div className="flex items-center gap-2 flex-wrap justify-end">
             {/* 정렬 드롭다운 */}
-            <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-white/5 text-[11px] font-bold text-slate-400 transition-all hover:bg-white/10">
-              <span className="opacity-80">정렬</span>
+            <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#E6E2D9] text-xs font-medium text-[#57534E] transition-all hover:border-[#D5CFC4]">
+              <span className="text-[#8C877E]">정렬</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-transparent text-white font-extrabold outline-none cursor-pointer pr-1"
+                className="bg-transparent text-[#161614] font-semibold outline-none cursor-pointer pr-1"
               >
-                <option value="updatedAt" className="bg-[#0b0f19] text-slate-300">최근 수정일순</option>
-                <option value="sermonDate" className="bg-[#0b0f19] text-slate-300">예배일순 (D-day)</option>
-                <option value="title" className="bg-[#0b0f19] text-slate-300">제목 가나다순</option>
+                <option value="updatedAt">최근 수정일순</option>
+                <option value="sermonDate">예배일순 (D-day)</option>
+                <option value="title">제목 가나다순</option>
               </select>
             </div>
 
             <button
               onClick={refetch}
-              className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-slate-400 hover:text-white transition-all"
+              className="p-2.5 rounded-lg bg-white hover:bg-[#F4F1EA] border border-[#E6E2D9] text-[#57534E] hover:text-[#161614] transition-all"
               title="새로고침"
             >
               <RefreshCw className="w-4 h-4" />
@@ -654,10 +635,10 @@ function ProjectsContent() {
             {/* ⚡ 퀵 빌더 토글 */}
             <button
               onClick={() => setShowQuickBuilder(!showQuickBuilder)}
-              className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[12px] font-bold transition-all border ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium transition-all border ${
                 showQuickBuilder
-                  ? 'bg-amber-500/15 border-amber-500/30 text-amber-300 shadow-lg shadow-amber-500/10'
-                  : 'bg-white/5 border-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
+                  ? 'bg-[#2F483B]/10 border-[#2F483B]/30 text-[#2F483B]'
+                  : 'bg-white border-[#E6E2D9] text-[#57534E] hover:bg-[#F4F1EA] hover:text-[#161614]'
               }`}
             >
               <Zap className="w-3.5 h-3.5" />
@@ -665,14 +646,14 @@ function ProjectsContent() {
             </button>
             <button
               onClick={() => router.push('/advanced/projects/expository/new')}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-300 text-[12px] font-bold transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#F4F1EA] hover:bg-[#EAE5DA] border border-[#E6E2D9] text-[#161614] text-xs font-medium transition-all"
             >
-              <BookOpen className="w-3.5 h-3.5" />
+              <BookOpen className="w-3.5 h-3.5 text-[#2F483B]" />
               성경 한 권 강해
             </button>
             <button
               onClick={() => router.push('/advanced/projects/new')}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-bold transition-all shadow-lg shadow-indigo-600/20 hover:-translate-y-0.5 hover:shadow-indigo-600/30"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2F483B] hover:bg-[#23382D] text-white text-xs font-medium transition-all shadow-xs"
             >
               <Plus className="w-4 h-4" />
               새 프로젝트
@@ -683,159 +664,155 @@ function ProjectsContent() {
         {/* ── 통계 카드 ── */}
         {!searchQuery && (
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            <StatCard label="전체 프로젝트" value={stats.totalProjects} sub="편" color="text-indigo-400" icon={BookOpen} bgGradient="bg-indigo-500" />
-            <StatCard label="진행 중" value={stats.inProgress} sub="활성" color="text-amber-400" icon={Zap} bgGradient="bg-amber-500" />
-            <StatCard label="완료 설교" value={stats.completed} sub="편" color="text-emerald-400" icon={CheckCircle} bgGradient="bg-emerald-500" />
-            <StatCard label="보관됨" value={stats.archived} sub="편" color="text-slate-400" icon={Archive} bgGradient="bg-slate-500" />
-            <StatCard label="누적 원고량" value={(stats.totalWords / 10000).toFixed(1)} sub="만 자" color="text-purple-400" icon={FileText} bgGradient="bg-purple-500" />
+            <StatCard label="전체 프로젝트" value={stats.totalProjects} sub="편" color="text-[#2F483B]" icon={BookOpen} />
+            <StatCard label="진행 중" value={stats.inProgress} sub="활성" color="text-amber-700" icon={Zap} />
+            <StatCard label="완료 설교" value={stats.completed} sub="편" color="text-emerald-700" icon={CheckCircle} />
+            <StatCard label="보관됨" value={stats.archived} sub="편" color="text-[#57534E]" icon={Archive} />
+            <StatCard label="누적 원고량" value={(stats.totalWords / 10000).toFixed(1)} sub="만 자" color="text-[#57534E]" icon={FileText} />
           </div>
         )}
 
-        {/* ── ⚡ AI 설교 퀵 빌더 ── */}
+        {/* ── 퀵 빌더 ── */}
         {!searchQuery && showQuickBuilder && (
-          <form onSubmit={handleQuickCreate} className="relative rounded-2xl border border-amber-500/15 bg-[#060a17]/80 backdrop-blur-md p-6 overflow-hidden">
-            {/* 배경 광원 */}
-            <div className="absolute -top-10 -right-10 w-40 h-40 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 space-y-5">
+          <form onSubmit={handleQuickCreate} className="rounded-xl border border-[#E6E2D9] bg-white p-6 shadow-xs">
+            <div className="space-y-5">
               {/* 헤더 */}
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between border-b border-[#E6E2D9] pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/25 flex items-center justify-center">
-                    <Zap className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-lg bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center">
+                    <Zap className="w-4 h-4 text-[#2F483B]" />
                   </div>
                   <div>
-                    <h3 className="text-[13px] font-black text-white">AI 설교 퀵 빌더</h3>
-                    <p className="text-[10px] text-slate-500 font-medium">본문과 제목만 입력하면 즉시 집필실로 입장합니다</p>
+                    <h3 className="text-sm font-semibold text-[#161614]">빠른 설교 생성</h3>
+                    <p className="text-xs text-[#57534E]">본문과 제목만 입력하면 즉시 집필실로 입장합니다</p>
                   </div>
                 </div>
-                <button type="button" onClick={() => setShowQuickBuilder(false)} className="p-1.5 rounded-lg hover:bg-white/10 text-slate-500 hover:text-white transition-all">
+                <button type="button" onClick={() => setShowQuickBuilder(false)} className="p-1.5 rounded-lg hover:bg-[#F4F1EA] text-[#8C877E] hover:text-[#161614] transition-all">
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               {/* 폼 그리드 */}
-              <div className="grid grid-cols-12 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-12 gap-3">
                 {/* 성경 권 */}
-                <div className="col-span-3 space-y-1">
-                  <label className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500">성경 권</label>
+                <div className="col-span-2 sm:col-span-3 lg:col-span-3 space-y-1">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#8C877E]">성경 권</label>
                   <select
                     value={quickBookId}
                     onChange={e => setQuickBookId(e.target.value)}
-                    className="w-full text-[12px] bg-[#0c1020] border border-white/10 rounded-xl px-3 py-2.5 text-slate-200 outline-none focus:border-indigo-500/50 transition-all font-bold appearance-none cursor-pointer"
+                    className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-3 py-2 text-[#161614] outline-none focus:border-[#2F483B] transition-all font-medium cursor-pointer"
                   >
-                    <option value="" className="bg-[#0c1020]">선택</option>
-                    <optgroup label="── 신약 ──" className="bg-[#0c1020]">
+                    <option value="">선택</option>
+                    <optgroup label="── 신약 ──">
                       {BIBLE_BOOKS.filter(b => b.testament === 'NT').map(b => (
-                        <option key={b.id} value={b.id} className="bg-[#0c1020]">{b.abbr} ({b.name})</option>
+                        <option key={b.id} value={b.id}>{b.abbr} ({b.name})</option>
                       ))}
                     </optgroup>
-                    <optgroup label="── 구약 ──" className="bg-[#0c1020]">
+                    <optgroup label="── 구약 ──">
                       {BIBLE_BOOKS.filter(b => b.testament === 'OT').map(b => (
-                        <option key={b.id} value={b.id} className="bg-[#0c1020]">{b.abbr} ({b.name})</option>
+                        <option key={b.id} value={b.id}>{b.abbr} ({b.name})</option>
                       ))}
                     </optgroup>
                   </select>
                 </div>
 
                 {/* 장 */}
-                <div className="col-span-1 space-y-1">
-                  <label className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500">장</label>
+                <div className="col-span-1 sm:col-span-1 lg:col-span-1 space-y-1">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#8C877E]">장</label>
                   <input type="number" min={1} value={quickChapter} onChange={e => setQuickChapter(e.target.value.replace(/\D/g,'').slice(0,3))}
-                    placeholder="1" className="w-full text-[12px] bg-[#0c1020] border border-white/10 rounded-xl px-3 py-2.5 text-slate-200 placeholder:text-slate-600 outline-none focus:border-indigo-500/50 transition-all font-bold" />
+                    placeholder="1" className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-2.5 py-2 text-[#161614] placeholder:text-[#8C877E] outline-none focus:border-[#2F483B] transition-all font-medium" />
                 </div>
 
                 {/* 시작 절 */}
-                <div className="col-span-1 space-y-1">
-                  <label className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500">시작절</label>
+                <div className="col-span-1 sm:col-span-1 lg:col-span-1 space-y-1">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#8C877E]">시작절</label>
                   <input type="number" min={1} value={quickVerseStart} onChange={e => setQuickVerseStart(e.target.value.replace(/\D/g,'').slice(0,3))}
-                    placeholder="1" className="w-full text-[12px] bg-[#0c1020] border border-white/10 rounded-xl px-3 py-2.5 text-slate-200 placeholder:text-slate-600 outline-none focus:border-indigo-500/50 transition-all font-bold" />
+                    placeholder="1" className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-2.5 py-2 text-[#161614] placeholder:text-[#8C877E] outline-none focus:border-[#2F483B] transition-all font-medium" />
                 </div>
 
                 {/* 끝 절 */}
-                <div className="col-span-1 space-y-1">
-                  <label className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500">끝절</label>
+                <div className="col-span-1 sm:col-span-1 lg:col-span-1 space-y-1">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#8C877E]">끝절</label>
                   <input type="number" min={1} value={quickVerseEnd} onChange={e => setQuickVerseEnd(e.target.value.replace(/\D/g,'').slice(0,3))}
-                    placeholder="—" className="w-full text-[12px] bg-[#0c1020] border border-white/10 rounded-xl px-3 py-2.5 text-slate-200 placeholder:text-slate-600 outline-none focus:border-indigo-500/50 transition-all font-bold" />
+                    placeholder="—" className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-2.5 py-2 text-[#161614] placeholder:text-[#8C877E] outline-none focus:border-[#2F483B] transition-all font-medium" />
                 </div>
 
-                {/* 설교 제목 + AI 추천 */}
-                <div className="col-span-3 space-y-1">
-                  <label className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500">설교 제목</label>
+                {/* 설교 제목 + 제목 추천 */}
+                <div className="col-span-2 sm:col-span-6 lg:col-span-6 space-y-1">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#8C877E]">설교 제목</label>
                   <div className="flex gap-1.5">
                     <input type="text" value={quickTitle} onChange={e => setQuickTitle(e.target.value)}
-                      placeholder="예: 하나님의 사랑" className="flex-1 text-[12px] bg-[#0c1020] border border-white/10 rounded-xl px-3 py-2.5 text-slate-200 placeholder:text-slate-600 outline-none focus:border-indigo-500/50 transition-all font-bold" />
+                      placeholder="예: 하나님의 사랑" className="flex-1 text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-3 py-2 text-[#161614] placeholder:text-[#8C877E] outline-none focus:border-[#2F483B] transition-all font-medium" />
                     {quickBookId && quickChapter && (
                       <button type="button" onClick={handleQuickSuggest} disabled={quickSuggesting}
-                        className="shrink-0 flex items-center gap-1 px-2.5 py-2 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-[10px] font-bold transition-all disabled:opacity-50">
-                        {quickSuggesting ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-                        AI
+                        className="shrink-0 flex items-center gap-1 px-3 py-2 rounded-lg bg-[#F4F1EA] hover:bg-[#EAE5DA] border border-[#E6E2D9] text-[#2F483B] text-xs font-medium transition-all disabled:opacity-50">
+                        {quickSuggesting ? <Loader2 className="w-3 h-3 animate-spin" /> : <BookOpen className="w-3 h-3" />}
+                        추천
                       </button>
                     )}
                   </div>
                 </div>
 
                 {/* 설교 분류 */}
-                <div className="col-span-1 space-y-1">
-                  <label className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500">분류</label>
+                <div className="col-span-1 sm:col-span-2 lg:col-span-4 space-y-1">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#8C877E]">분류</label>
                   <select value={quickSermonType} onChange={e => setQuickSermonType(e.target.value)}
-                    className="w-full text-[12px] bg-[#0c1020] border border-white/10 rounded-xl px-2 py-2.5 text-slate-200 outline-none focus:border-indigo-500/50 transition-all font-bold appearance-none cursor-pointer">
+                    className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-3 py-2 text-[#161614] outline-none focus:border-[#2F483B] transition-all font-medium cursor-pointer">
                     {['주일예배','수요예배','금요기도회','새벽기도회','특별집회','부흥회','수련회'].map(t => (
-                      <option key={t} value={t} className="bg-[#0c1020]">{t}</option>
+                      <option key={t} value={t}>{t}</option>
                     ))}
                   </select>
                 </div>
 
                 {/* 예배일 */}
-                <div className="space-y-1" style={{gridColumn: 'span 1'}}>
-                  <label className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500">예배일</label>
+                <div className="col-span-1 sm:col-span-2 lg:col-span-5 space-y-1">
+                  <label className="text-[10px] font-semibold uppercase tracking-wider text-[#8C877E]">예배일</label>
                   <input type="date" value={quickDate} onChange={e => setQuickDate(e.target.value)}
-                    className="w-full text-[12px] bg-[#0c1020] border border-white/10 rounded-xl px-2 py-2.5 text-slate-200 outline-none focus:border-indigo-500/50 transition-all font-bold [color-scheme:dark]" />
+                    className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-3 py-2 text-[#161614] outline-none focus:border-[#2F483B] transition-all font-medium" />
                 </div>
 
                 {/* 생성 버튼 */}
-                <div className="col-span-1 flex items-end">
+                <div className="col-span-2 sm:col-span-2 lg:col-span-3 flex items-end">
                   <button
                     type="submit"
                     disabled={creatingQuick}
-                    className="w-full flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-[11px] font-bold transition-all shadow-lg shadow-indigo-600/20 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#2F483B] hover:bg-[#23382D] text-white text-xs font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {creatingQuick ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     ) : (
-                      <><Zap className="w-3.5 h-3.5" />시작</>
+                      <><Zap className="w-3.5 h-3.5" />집필실 시작</>
                     )}
                   </button>
                 </div>
               </div>
 
-              {/* AI 추천 결과 패널 */}
+              {/* 제목 추천 결과 패널 */}
               {showQuickSuggestions && (
-                <div className="rounded-xl bg-[#050a18] border border-indigo-500/20 p-3 space-y-2">
+                <div className="rounded-lg bg-[#FAF9F6] border border-[#E6E2D9] p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-extrabold text-slate-400 flex items-center gap-1.5">
-                      <Sparkles className="w-3 h-3 text-indigo-400" /> AI 제목 추천
+                    <span className="text-xs font-semibold text-[#57534E] flex items-center gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5 text-[#2F483B]" /> 제목 추천
                     </span>
-                    <button type="button" onClick={() => setShowQuickSuggestions(false)} className="p-0.5 rounded hover:bg-white/10 text-slate-500 hover:text-white transition-colors">
-                      <X className="w-3 h-3" />
+                    <button type="button" onClick={() => setShowQuickSuggestions(false)} className="p-0.5 rounded hover:bg-[#EAE5DA] text-[#8C877E] hover:text-[#161614] transition-colors">
+                      <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
                   {quickSuggesting ? (
                     <div className="flex items-center justify-center gap-2 py-4">
-                      <Loader2 className="w-3.5 h-3.5 text-indigo-400 animate-spin" />
-                      <span className="text-[11px] text-slate-500 font-medium">본문 분석 중...</span>
+                      <Loader2 className="w-3.5 h-3.5 text-[#2F483B] animate-spin" />
+                      <span className="text-xs text-[#57534E]">본문 분석 중...</span>
                     </div>
                   ) : quickSuggestions.length === 0 ? (
-                    <p className="text-[11px] text-slate-500 py-3 text-center">추천 결과가 없습니다. 다시 시도해주세요.</p>
+                    <p className="text-xs text-[#8C877E] py-3 text-center">추천 결과가 없습니다. 다시 시도해주세요.</p>
                   ) : (
                     <div className="space-y-1">
                       {quickSuggestions.map((s, i) => (
                         <button key={i} type="button"
                           onClick={() => { setQuickTitle(s.title); setShowQuickSuggestions(false) }}
-                          className="w-full text-left px-3 py-2 rounded-lg bg-white/5 hover:bg-indigo-500/10 border border-transparent hover:border-indigo-500/30 transition-all group">
-                          <span className="text-[12px] font-bold text-slate-200 group-hover:text-indigo-300">{s.title}</span>
-                          <p className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">{s.reason}</p>
+                          className="w-full text-left px-3 py-2 rounded-lg bg-white hover:bg-[#F4F1EA] border border-[#E6E2D9] transition-all group">
+                          <span className="text-xs font-semibold text-[#161614] group-hover:text-[#2F483B]">{s.title}</span>
+                          <p className="text-[11px] text-[#57534E] mt-0.5 line-clamp-1">{s.reason}</p>
                         </button>
                       ))}
                     </div>
@@ -845,7 +822,7 @@ function ProjectsContent() {
 
               {/* 에러 메시지 */}
               {quickError && (
-                <p className="text-[11px] text-rose-400 font-bold flex items-center gap-1.5">
+                <p className="text-xs text-rose-700 font-medium flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   {quickError}
                 </p>
@@ -856,7 +833,7 @@ function ProjectsContent() {
 
         {/* ── 상태 필터 탭 ── */}
         {!searchQuery && (
-          <div className="flex items-center gap-1 p-1 rounded-2xl bg-white/5 border border-white/5 w-fit">
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F4F1EA] border border-[#E6E2D9] w-fit flex-wrap">
             {STATUS_FILTERS.map(f => {
               const isActive = statusFilter === f.key
               const count = f.key === 'all'
@@ -867,17 +844,17 @@ function ProjectsContent() {
                   key={f.key}
                   onClick={() => setStatusFilter(f.key)}
                   className={`
-                    flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200
+                    flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200
                     ${isActive
                       ? f.key === 'all'
-                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/25'
+                        ? 'bg-white text-[#161614] border border-[#E6E2D9] shadow-xs'
                         : `${STATUS_COLORS[f.key].bg} ${STATUS_COLORS[f.key].text} border ${STATUS_COLORS[f.key].border}`
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                      : 'text-[#57534E] hover:text-[#161614] hover:bg-white/60'
                     }
                   `}
                 >
                   {f.label}
-                  <span className={`text-[10px] font-bold ${isActive ? 'opacity-70' : 'text-slate-600'}`}>
+                  <span className={`text-[11px] font-semibold ${isActive ? 'opacity-80' : 'text-[#8C877E]'}`}>
                     {count}
                   </span>
                 </button>
@@ -888,21 +865,21 @@ function ProjectsContent() {
 
         {/* ── 프로젝트 목록 ── */}
         {filtered.length === 0 ? (
-          <div className="glass-dark rounded-3xl p-16 text-center space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-center mx-auto">
-              <FileText className="w-7 h-7 text-slate-500" />
+          <div className="bg-white border border-[#E6E2D9] rounded-xl p-16 text-center space-y-4">
+            <div className="w-12 h-12 rounded-xl bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center mx-auto">
+              <FileText className="w-6 h-6 text-[#8C877E]" />
             </div>
-            <p className="text-sm font-bold text-white">
+            <p className="font-editorial text-lg font-medium text-[#161614]">
               {searchQuery
                 ? `"${searchQuery}"에 대한 결과가 없습니다`
                 : statusFilter !== 'all'
                 ? `'${STATUS_FILTERS.find(f => f.key === statusFilter)?.label}' 상태의 프로젝트가 없습니다`
                 : '아직 설교 프로젝트가 없습니다'}
             </p>
-            <p className="text-xs text-slate-500 font-medium">새 프로젝트를 시작하여 AI와 함께 설교를 준비해 보세요.</p>
+            <p className="text-xs text-[#57534E]">새 프로젝트를 시작하여 말씀 연구와 설교 원고를 차분히 준비해 보세요.</p>
             <button
               onClick={() => router.push('/advanced/projects/new')}
-              className="inline-flex items-center gap-2 mt-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-bold transition-all"
+              className="inline-flex items-center gap-2 mt-2 px-5 py-2.5 rounded-lg bg-[#2F483B] hover:bg-[#23382D] text-white text-xs font-medium transition-all"
             >
               <Plus className="w-4 h-4" />
               첫 프로젝트 시작하기
@@ -913,8 +890,8 @@ function ProjectsContent() {
             {inProgress.length > 0 && (
               <section className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-amber-400" />
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">
+                  <Zap className="w-4 h-4 text-amber-700" />
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#57534E]">
                     진행 중인 프로젝트 ({inProgress.length})
                   </h2>
                 </div>
@@ -934,8 +911,8 @@ function ProjectsContent() {
             {done.length > 0 && (
               <section className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-emerald-400" />
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">
+                  <CheckCircle className="w-4 h-4 text-[#2F483B]" />
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#57534E]">
                     완료된 프로젝트 ({done.length})
                   </h2>
                 </div>
@@ -955,8 +932,8 @@ function ProjectsContent() {
             {archived.length > 0 && (
               <section className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <Archive className="w-4 h-4 text-slate-400" />
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">
+                  <Archive className="w-4 h-4 text-[#8C877E]" />
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#57534E]">
                     보관된 프로젝트 ({archived.length})
                   </h2>
                 </div>
@@ -978,23 +955,19 @@ function ProjectsContent() {
 
         {/* ── 빠른 액션 배너 ── */}
         {!searchQuery && (
-          <div className="relative glass-dark rounded-3xl p-7 overflow-hidden border border-indigo-500/10">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="flex items-center justify-between relative z-10">
+          <div className="rounded-xl bg-[#F4F1EA] border border-[#E6E2D9] p-7">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-indigo-400">AI 사역 어시스턴트</span>
-                </div>
-                <h3 className="text-[16px] font-extrabold text-white">다음 주일 설교, AI와 함께 시작하세요</h3>
-                <p className="text-[12px] text-slate-500 font-medium">본문을 입력하면 AI가 연구, 대지 초안, 원고까지 함께 준비합니다.</p>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F483B]">Sermon Editorial Desk</span>
+                <h3 className="font-editorial text-xl font-semibold text-[#161614]">다음 주일 설교, 차분히 준비를 시작하세요</h3>
+                <p className="text-xs text-[#57534E]">본문을 입력하면 연구 노트, 대지 초안, 설교 원고까지 흐름에 맞춰 정리할 수 있습니다.</p>
               </div>
               <button
                 onClick={() => router.push('/advanced/projects/new')}
-                className="shrink-0 flex items-center gap-2 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-bold transition-all shadow-lg shadow-indigo-600/20 hover:-translate-y-0.5"
+                className="shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2F483B] hover:bg-[#23382D] text-white text-xs font-medium transition-all"
               >
                 <Plus className="w-4 h-4" />
-                AI 설교 시작
+                새 설교 시작
               </button>
             </div>
           </div>
@@ -1007,10 +980,10 @@ function ProjectsContent() {
 export default function ProjectsPage() {
   return (
     <Suspense fallback={
-      <div className="flex items-center justify-center h-full">
+      <div className="flex items-center justify-center h-full bg-[#FAF9F6]">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
-          <p className="text-[12px] text-slate-500 font-bold">프로젝트 로딩 중...</p>
+          <div className="w-7 h-7 border-2 border-[#E6E2D9] border-t-[#2F483B] rounded-full animate-spin" />
+          <p className="text-xs text-[#57534E] font-medium">프로젝트 로딩 중...</p>
         </div>
       </div>
     }>

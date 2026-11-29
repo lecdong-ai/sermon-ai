@@ -128,7 +128,6 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
     return `${(bytes / 1024 / 1024).toFixed(1)}MB`
   }
 
-  const accent = dark ? 'indigo' : 'primary'
   const theme = dark ? 'dark' : 'light'
 
   return (
@@ -148,35 +147,28 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
                     ? 'border border-red-400/30 bg-red-500/5'
                     : 'border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 hover:shadow-2xl hover:shadow-indigo-500/5'
                 : isDragging
-                  ? 'border-2 border-primary-500 bg-primary-50/80 scale-[1.02]'
+                  ? 'border-2 border-[#2F483B] bg-[#F4F1EA] scale-[1.02]'
                   : phase === 'error'
                     ? 'border-2 border-red-300 bg-red-50/50'
-                    : 'border-2 border-dashed border-[#d1d6db] bg-white hover:border-primary-400 hover:bg-primary-50/30 hover:shadow-lg hover:-translate-y-0.5'
+                    : 'border-2 border-dashed border-[#d1d6db] bg-white hover:border-[#2F483B] hover:bg-[#F4F1EA] hover:shadow-lg hover:-translate-y-0.5'
             }`}
           >
-            {theme === 'dark' && !isDragging && phase !== 'error' && (
-              <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-[-50%] left-[-50%] w-full h-full rounded-full bg-indigo-500/3 blur-[100px]" />
-                <div className="absolute bottom-[-50%] right-[-50%] w-full h-full rounded-full bg-purple-500/3 blur-[100px]" />
-              </div>
-            )}
-
             <div className="relative">
               <div className={`w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center transition-all duration-500 ${
                 isDragging
-                  ? theme === 'dark' ? 'bg-indigo-500/20 scale-110' : 'bg-primary-500 scale-110 shadow-lg'
+                  ? theme === 'dark' ? 'bg-indigo-500/20 scale-110' : 'bg-[#161614] scale-110 shadow-lg'
                   : theme === 'dark' ? 'bg-white/[0.06]' : 'bg-[#f0f4ff]'
               }`}>
                 <Upload className={`w-7 h-7 transition-all duration-300 ${
                   isDragging
                     ? theme === 'dark' ? 'text-indigo-300' : 'text-white'
-                    : theme === 'dark' ? 'text-white/50' : 'text-primary-500'
+                    : theme === 'dark' ? 'text-white/50' : 'text-[#2F483B]'
                 }`} />
               </div>
 
               <p className={`font-bold text-[18px] sm:text-[20px] mb-1.5 transition-colors ${
                 isDragging
-                  ? theme === 'dark' ? 'text-indigo-300' : 'text-primary-600'
+                  ? theme === 'dark' ? 'text-indigo-300' : 'text-[#2F483B]'
                   : theme === 'dark' ? 'text-white/90' : 'text-[#191f28]'
               }`}>
                 {isDragging ? '파일을 놓으세요' : '설교 원고를 업로드하세요'}
@@ -243,12 +235,12 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
             : 'border border-[#e5e8eb] bg-white'
         }`}>
           <div className={`w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center ${
-            theme === 'dark' ? 'bg-white/[0.06]' : 'bg-primary-50'
+            theme === 'dark' ? 'bg-white/[0.06]' : 'bg-[#F4F1EA]'
           }`}>
             {phase === 'parsing' ? (
-              <Sparkles className={`w-6 h-6 ${theme === 'dark' ? 'text-indigo-400' : 'text-primary-500'} animate-pulse`} />
+              <Sparkles className={`w-6 h-6 ${theme === 'dark' ? 'text-indigo-400' : 'text-[#2F483B]'} animate-pulse`} />
             ) : (
-              <Loader2 className={`w-6 h-6 ${theme === 'dark' ? 'text-white/60' : 'text-primary-500'} animate-spin`} />
+              <Loader2 className={`w-6 h-6 ${theme === 'dark' ? 'text-white/60' : 'text-[#2F483B]'} animate-spin`} />
             )}
           </div>
           <p className={`font-bold text-[17px] mb-1 ${theme === 'dark' ? 'text-white/90' : 'text-[#191f28]'}`}>{fileName}</p>
@@ -260,7 +252,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
               className={`h-full rounded-full transition-all duration-500 ease-out ${
                 theme === 'dark'
                   ? 'bg-gradient-to-r from-indigo-500 to-purple-500'
-                  : 'bg-gradient-to-r from-primary-400 to-primary-600'
+                  : 'bg-[#2F483B]'
               }`}
               style={{ width: `${progress}%` }}
             />
@@ -321,7 +313,7 @@ export default memo(function FileUpload({ onSuccess, dark }: Props) {
             className={`w-full py-3.5 rounded-xl font-bold text-[15px] transition-all flex items-center justify-center gap-2 ${
               theme === 'dark'
                 ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:shadow-lg hover:shadow-indigo-500/20 hover:-translate-y-0.5 active:translate-y-0'
-                : 'bg-primary-500 text-white hover:bg-primary-600'
+                : 'bg-[#161614] text-white hover:bg-[#2C2C28]'
             }`}
           >
             분석 결과 보러가기

@@ -24,16 +24,11 @@ export interface NotionTemplateItem {
   category: '통합 시스템' | '설교·묵상' | '교회학교' | '행정·미디어'
   status: 'published' | 'coming_soon'
   badge?: string
-  icon: string
   features: string[]
   tags: string[]
   downloadUrl?: string
   webAppUrl?: string
   webAppLabel?: string
-  stats?: {
-    downloads?: string
-    rating?: string
-  }
   isFlagship?: boolean
 }
 
@@ -41,13 +36,12 @@ const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
   {
     id: 'ministry-second-brain',
     title: '사역자 세컨드 브레인 (Ministry Second Brain)',
-    subtitle: 'PARA 시스템과 AI 사역 도구가 1:1로 결합된 올인원 마스터 워크스페이스',
+    subtitle: 'PARA 시스템으로 사역을 정리하는 목회자 전용 워크스페이스',
     description:
-      '설교 준비부터 부서 출석 통계, 주간 공지문 발송, 찬양 콘티까지 — 노션에 마우스 복사 한 번으로 서식 그대로 붙여넣는 전용 웹 도구와 노션 템플릿이 결합된 한국 교회 목회자·교사 전용 시스템입니다.',
+      '설교 준비부터 부서 공지문 발송, 찬양 콘티까지 — 노션에 서식 그대로 붙여넣는 전용 웹 도구와 함께 쓰는 한국 교회 목회자·교사 전용 시스템입니다.',
     category: '통합 시스템',
     status: 'published',
     badge: 'BUNKER 플래그십 마스터',
-    icon: '',
     features: [
       '노션 서식 100% 보존 리치 클립보드',
       '사역 기획실 & 설교 원고 연동',
@@ -58,10 +52,6 @@ const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
     downloadUrl: OFFICIAL_MSB_NOTION_URL,
     webAppUrl: '/notion',
     webAppLabel: '전용 웹사이트 바로가기',
-    stats: {
-      downloads: '1,250+',
-      rating: '5.0',
-    },
     isFlagship: true,
   },
   {
@@ -72,8 +62,6 @@ const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
       '구약과 신약 66권 본문별, 절기별, 시리즈별로 지난 설교 원고와 아웃라인, 성경 주석을 체계적으로 분류하고 축적하는 강해 설교 전용 노션 템플릿입니다.',
     category: '설교·묵상',
     status: 'coming_soon',
-    badge: '차기 제작 템플릿',
-    icon: '',
     features: [
       '성경 66권 권별·장별 데이터베이스',
       '강해 모델(목회적·교리적·본문 중심) 아웃라인 서식',
@@ -91,8 +79,6 @@ const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
       '매주 주일 출석률 자동 집계부터 학생별 상담·심방 일지, 분반 교사 회의록을 공유하고 기도제목을 동역하는 교회학교 전용 종합 관리 템플릿입니다.',
     category: '교회학교',
     status: 'coming_soon',
-    badge: '차기 제작 템플릿',
-    icon: '',
     features: [
       '주간 출석률 & 장기 결석자 자동 알림 뷰',
       '학생별 1:1 심방 케어 및 기도 응답 일지',
@@ -107,11 +93,9 @@ const BUNKER_NOTION_TEMPLATES: NotionTemplateItem[] = [
     title: '예배 찬양팀 주간 콘티 & 송폼 아카이브',
     subtitle: '절기별 찬양 선곡, 조옮김(Key), 악보 링크 및 팀원 주간 공유 시스템',
     description:
-      '예배 주제와 본문에 맞는 찬양 곡을 데이터베이스화하고, 주간 콘티 시트와 송폼을 작성하여 찬양팀원들에게 1초 만에 공유하는 워십 미니스트리 템플릿입니다.',
+      '예배 주제와 본문에 맞는 찬양 곡을 데이터베이스화하고, 주간 콘티 시트와 송폼을 작성하여 찬양팀원들에게 바로 공유하는 워십 미니스트리 템플릿입니다.',
     category: '행정·미디어',
     status: 'coming_soon',
-    badge: '차기 제작 템플릿',
-    icon: '',
     features: [
       '찬양 곡별 Key(조), 박자, 주제별 태그 검색',
       '주간 콘티 시트 에디터 & 송폼 가이드',

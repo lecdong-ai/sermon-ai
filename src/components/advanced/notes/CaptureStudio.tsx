@@ -1,16 +1,14 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, MessageSquare, Scroll, Zap } from 'lucide-react'
+import { BookOpen, MessageSquare, Scroll, Zap, Maximize2, Minimize2 } from 'lucide-react'
 import {
   NOTE_TYPES,
   NOTE_TYPE_LABELS,
-  NOTE_TYPE_COLORS,
   NOTE_TYPE_DOTS,
   type NoteType,
   type NoteEntry,
 } from '@/lib/advanced/notesData'
-import MoodBackground from './MoodBackground'
 import ConstellationGraph from './ConstellationGraph'
 
 export type CaptureMode = 'quick' | 'deep' | 'scripture' | 'chat'
@@ -43,6 +41,7 @@ export default function CaptureStudio({ notes, onSave, onSelectNote, onClose }: 
   const [mode, setMode] = useState<CaptureMode>('quick')
   const [type, setType] = useState<NoteType>('insight')
   const [text, setText] = useState('')
+  const [graphExpanded, setGraphExpanded] = useState(false)
   const [scripture, setScripture] = useState('')
   const [verseNotes, setVerseNotes] = useState('')
   const [tags, setTags] = useState<string[]>([])
@@ -185,19 +184,17 @@ export default function CaptureStudio({ notes, onSave, onSelectNote, onClose }: 
   const draftTypeForGraph: NoteType = type
 
   return (
-    <div className="relative w-full h-full flex flex-col overflow-hidden bg-[#04060f]">
-      <MoodBackground type={type} active={text.length > 0} />
-
-      <div className="relative shrink-0 border-b border-white/5 bg-[#04060f]/40 backdrop-blur-sm">
-        <div className="px-4 py-2.5 flex items-center gap-1 overflow-x-auto scrollbar-thin">
+    <div className="relative w-full h-full min-h-0 flex flex-col overflow-hidden bg-[#FAF9F6] text-[#161614]">
+      <div className="relative shrink-0 border-b border-[#E6E2D9] bg-white">
+        <div className="px-4 py-2.5 flex items-center gap-1.5 overflow-x-auto scrollbar-thin">
           {MODE_TABS.map((m) => (
             <button
               key={m.key}
               onClick={() => setMode(m.key)}
-              className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                 mode === m.key
-                  ? 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/30'
-                  : 'text-slate-500 hover:text-slate-300 border border-transparent hover:bg-white/5'
+                  ? 'bg-[#F2F6F4] text-[#2F483B] border border-[#CFE0D6]'
+                  : 'text-[#57534E] hover:text-[#161614] border border-transparent hover:bg-[#FAF9F6]'
               }`}
               title={m.desc}
             >
@@ -207,8 +204,17 @@ export default function CaptureStudio({ notes, onSave, onSelectNote, onClose }: 
           ))}
           <div className="ml-auto flex items-center gap-2 text-[10px]">
             <SaveIndicator state={saveState} lastSavedAt={lastSavedAt} />
+            <button
+              type="button"
+              onClick={() => setGraphExpanded((v) => !v)}
+              className="lg:hidden inline-flex items-center gap-1 px-2 py-1 rounded border border-[#E6E2D9] bg-[#FAF9F6] hover:bg-[#F4F1EA] text-[11px] font-medium text-[#57534E] hover:text-[#161614] transition-colors shrink-0"
+              title={graphExpanded ? '노트 작성으로 돌아가기' : '그래프 보기'}
+            >
+              {graphExpanded ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+              <span>{graphExpanded ? '분할 보기' : '그래프'}</span>
+            </button>
             {onClose && (
-              <button onClick={onClose} className="text-slate-500 hover:text-slate-300 p-1">
+              <button onClick={onClose} className="text-[#8C877E] hover:text-[#161614] p-1 transition-colors">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -218,8 +224,14 @@ export default function CaptureStudio({ notes, onSave, onSelectNote, onClose }: 
         </div>
       </div>
 
-      <div className="relative flex-1 grid grid-cols-1 lg:grid-cols-[1fr_minmax(280px,400px)] overflow-hidden">
-        <div className="relative flex flex-col overflow-hidden border-r border-white/5">
+      <div className={`relative flex-1 grid min-h-0 overflow-hidden grid-rows-[minmax(0,1fr)] ${
+        graphExpanded
+          ? 'grid-cols-1'
+          : 'grid-cols-1 lg:grid-cols-[1fr_minmax(340px,45%)]'
+      }`}>
+        <div className={`relative min-h-0 flex-col overflow-hidden bg-[#FAF9F6] lg:border-r border-[#E6E2D9] ${
+          graphExpanded ? 'hidden' : 'flex'
+        }`}>
           <div className="flex-1 overflow-y-auto scrollbar-thin">
             <div className="max-w-2xl mx-auto px-6 py-6">
               {mode === 'chat' ? (
@@ -245,31 +257,32 @@ export default function CaptureStudio({ notes, onSave, onSelectNote, onClose }: 
                 <QuickMode text={text} setText={setText} textareaRef={textareaRef} />
               )}
 
-              <div className="mt-4 flex items-center gap-2 flex-wrap">
-                <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">유형</span>
+              <div className="mt-5 flex items-center gap-1.5 flex-wrap">
+                <span className="text-[10px] text-[#8C877E] font-semibold uppercase tracking-wider mr-1">유형</span>
                 {NOTE_TYPES.map((t) => (
                   <button
                     key={t}
+                    type="button"
                     onClick={() => setType(t)}
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full border transition-all ${
+                    className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border transition-colors ${
                       type === t
-                        ? NOTE_TYPE_COLORS[t] + ' scale-105'
-                        : 'border-white/5 text-slate-500 hover:bg-white/5'
+                        ? 'bg-[#F2F6F4] text-[#2F483B] border-[#2F483B]/40 font-semibold'
+                        : 'bg-white border-[#E6E2D9] text-[#57534E] hover:border-[#C8C3B8] hover:text-[#161614]'
                     }`}
                   >
-                    <span className={`inline-block w-1 h-1 rounded-full mr-1 align-middle ${NOTE_TYPE_DOTS[t]}`} />
+                    <span className={`inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle ${NOTE_TYPE_DOTS[t]}`} />
                     {NOTE_TYPE_LABELS[t]}
                   </button>
                 ))}
               </div>
 
-              <div className="mt-3">
-                <label className="text-[9px] text-slate-500 font-bold uppercase tracking-widest block mb-1.5">태그</label>
-                <div className="flex flex-wrap items-center gap-1 bg-[#0c1020]/60 border border-white/5 rounded-lg px-2 py-1.5 focus-within:border-indigo-500/40">
+              <div className="mt-4">
+                <label className="text-[10px] text-[#8C877E] font-semibold uppercase tracking-wider block mb-1.5">태그</label>
+                <div className="flex flex-wrap items-center gap-1.5 bg-white border border-[#E6E2D9] rounded-lg px-2.5 py-1.5 focus-within:border-[#2F483B] transition-colors">
                   {tags.map((t) => (
-                    <span key={t} className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                    <span key={t} className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#F4F1EA] text-[#161614] border border-[#E6E2D9]">
                       #{t}
-                      <button onClick={() => removeTag(t)} className="text-indigo-400/60 hover:text-indigo-200">×</button>
+                      <button type="button" onClick={() => removeTag(t)} className="text-[#8C877E] hover:text-[#B44332]">×</button>
                     </span>
                   ))}
                   <input
@@ -277,30 +290,32 @@ export default function CaptureStudio({ notes, onSave, onSelectNote, onClose }: 
                     onChange={(e) => setTagInput(e.target.value)}
                     onKeyDown={handleTagKey}
                     placeholder={tags.length === 0 ? '엔터로 추가 (예: 은혜, 십자가)' : ''}
-                    className="flex-1 min-w-[120px] bg-transparent text-[11px] text-slate-300 placeholder:text-slate-600 focus:outline-none px-1 py-0.5"
+                    className="flex-1 min-w-[120px] bg-transparent text-[12px] text-[#161614] placeholder:text-[#A8A29E] focus:outline-none px-1 py-0.5"
                   />
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center justify-between">
-                <div className="text-[10px] text-slate-500 font-bold flex items-center gap-3">
+              <div className="mt-4 flex items-center justify-between">
+                <div className="text-[11px] text-[#8C877E] font-medium flex items-center gap-2.5">
                   <span>{charCount}자</span>
                   <span>·</span>
                   <span>약 {readMinutes}분 읽기</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <button
+                    type="button"
                     onClick={() => setShowPreview((s) => !s)}
-                    className="text-[10px] text-slate-500 hover:text-slate-300 font-bold"
+                    className="text-[11px] text-[#57534E] hover:text-[#161614] font-medium transition-colors"
                   >
                     {showPreview ? '✕ 미리보기' : '미리보기'}
                   </button>
                   <button
+                    type="button"
                     onClick={handleSave}
                     disabled={!canSave}
-                    className="text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-1.5 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed shadow-lg shadow-indigo-600/20"
+                    className="text-xs font-semibold bg-[#2F483B] hover:bg-[#24382E] text-white px-4 py-1.5 rounded-md transition-colors disabled:opacity-35 disabled:cursor-not-allowed shadow-sm"
                   >
-                    통찰로 저장 <span className="text-[9px] opacity-60 ml-1">⌘↵</span>
+                    통찰로 저장 <span className="text-[10px] opacity-75 ml-1">⌘↵</span>
                   </button>
                 </div>
               </div>
@@ -308,19 +323,19 @@ export default function CaptureStudio({ notes, onSave, onSelectNote, onClose }: 
           </div>
 
           {showPreview && text.trim() && (
-            <div className="shrink-0 border-t border-white/5 bg-[#04060f]/85 backdrop-blur-md max-h-[40%] overflow-y-auto scrollbar-thin">
-              <div className="px-6 py-3 max-w-2xl mx-auto">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">라이브 프리뷰</span>
-                  <span className={`w-1 h-1 rounded-full ${NOTE_TYPE_DOTS[type]}`} />
-                  <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${NOTE_TYPE_COLORS[type]}`}>{NOTE_TYPE_LABELS[type]}</span>
+            <div className="shrink-0 border-t border-[#E6E2D9] bg-white/95 backdrop-blur-sm max-h-[38%] overflow-y-auto scrollbar-thin">
+              <div className="px-6 py-3.5 max-w-2xl mx-auto">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <span className="text-[10px] text-[#8C877E] font-semibold uppercase tracking-wider">라이브 프리뷰</span>
+                  <span className={`w-1.5 h-1.5 rounded-full ${NOTE_TYPE_DOTS[type]}`} />
+                  <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#F4F1EA] text-[#57534E] border border-[#E6E2D9]">{NOTE_TYPE_LABELS[type]}</span>
                 </div>
-                <h5 className="text-sm font-bold text-white leading-snug">{title || '제목 미정'}</h5>
-                <p className="text-xs text-slate-300 mt-1 leading-relaxed whitespace-pre-wrap font-medium line-clamp-6">{text}</p>
+                <h5 className="text-sm font-semibold text-[#161614] leading-snug">{title || '제목 미정'}</h5>
+                <p className="text-xs text-[#57534E] mt-1 leading-relaxed whitespace-pre-wrap line-clamp-6">{text}</p>
                 {scriptureList.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1">
                     {scriptureList.map((s) => (
-                      <span key={s} className="text-[9px] font-bold bg-teal-500/10 text-teal-300 px-1.5 py-0.5 rounded border border-teal-500/20">{s}</span>
+                      <span key={s} className="text-[10px] font-medium bg-[#F2F6F4] text-[#2F483B] px-1.5 py-0.5 rounded border border-[#CFE0D6]">{s}</span>
                     ))}
                   </div>
                 )}
@@ -329,14 +344,28 @@ export default function CaptureStudio({ notes, onSave, onSelectNote, onClose }: 
           )}
         </div>
 
-        <div className="relative hidden lg:flex flex-col bg-[#04060f]/60 backdrop-blur-sm">
-          <div className="px-4 py-2.5 border-b border-white/5 shrink-0">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">✦ 별자리</span>
-              <span className="text-[9px] text-slate-500">작성 중인 통찰과 기존 노트의 연결</span>
+        <div className={`relative flex-col bg-[#FAF9F6] min-h-0 h-full ${
+          graphExpanded ? 'flex' : 'hidden lg:flex'
+        }`}>
+          <div className="px-4 py-2.5 border-b border-[#E6E2D9] bg-white shrink-0">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-[#2F483B] shrink-0" />
+                <span className="text-[11px] font-semibold text-[#161614] uppercase tracking-[0.08em] shrink-0">노트 연결 그래프</span>
+                <span className="text-[11px] text-[#8C877E] truncate hidden sm:inline">작성 중인 노트와 기존 기록 연결</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGraphExpanded((v) => !v)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E6E2D9] bg-[#FAF9F6] hover:bg-[#F4F1EA] text-[11px] font-medium text-[#57534E] hover:text-[#161614] transition-colors shrink-0"
+                title={graphExpanded ? '분할 보기로 돌아가기' : '그래프 크게 보기'}
+              >
+                {graphExpanded ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+                <span>{graphExpanded ? '분할 보기' : '크게 보기'}</span>
+              </button>
             </div>
           </div>
-          <div className="flex-1 min-h-0">
+          <div className="relative flex-1 min-h-[280px] h-full overflow-hidden">
             <ConstellationGraph
               notes={notes}
               draftText={text || (mode === 'scripture' ? verseNotes : '') || ' '}
@@ -353,33 +382,33 @@ export default function CaptureStudio({ notes, onSave, onSelectNote, onClose }: 
 }
 
 function SaveIndicator({ state, lastSavedAt }: { state: 'idle' | 'saving' | 'saved' | 'error'; lastSavedAt: Date | null }) {
-  if (state === 'idle') return <span className="text-slate-600 font-bold">대기</span>
+  if (state === 'idle') return <span className="text-[#8C877E] font-medium">대기</span>
   if (state === 'saving') return (
-    <span className="flex items-center gap-1 text-indigo-400 font-bold">
-      <span className="w-1 h-1 rounded-full bg-indigo-400 animate-pulse" />
+    <span className="flex items-center gap-1 text-[#2F483B] font-medium">
+      <span className="w-1.5 h-1.5 rounded-full bg-[#2F483B] animate-pulse" />
       자동저장
     </span>
   )
   if (state === 'saved') return (
-    <span className="flex items-center gap-1 text-emerald-400 font-bold">
+    <span className="flex items-center gap-1 text-[#2F483B] font-medium">
       <span>●</span>
       저장됨{lastSavedAt && ` · ${lastSavedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`}
     </span>
   )
-  return <span className="text-red-400 font-bold">오류</span>
+  return <span className="text-[#B44332] font-medium">오류</span>
 }
 
 function QuickMode({ text, setText, textareaRef }: { text: string; setText: (s: string) => void; textareaRef: React.RefObject<HTMLTextAreaElement> }) {
   return (
     <div>
-      <label className="text-[9px] text-slate-500 font-bold uppercase tracking-widest block mb-1.5">⚡ 간단 메모</label>
+      <label className="text-[10px] text-[#8C877E] font-semibold uppercase tracking-wider block mb-1.5">⚡ 간단 메모</label>
       <textarea
         ref={textareaRef}
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="지금 떠오른 통찰을 한 문장으로..."
-        rows={2}
-        className="w-full text-lg border-0 border-b border-white/10 focus:border-indigo-500/40 outline-none resize-none bg-transparent text-white placeholder:text-slate-600 leading-relaxed font-bold py-2"
+        rows={3}
+        className="w-full text-lg border-0 border-b border-[#E6E2D9] focus:border-[#2F483B] outline-none resize-none bg-transparent text-[#161614] placeholder:text-[#A8A29E] leading-relaxed font-semibold py-2 transition-colors"
       />
     </div>
   )
@@ -388,7 +417,7 @@ function QuickMode({ text, setText, textareaRef }: { text: string; setText: (s: 
 function DeepMode({ text, setText, textareaRef }: { text: string; setText: (s: string) => void; textareaRef: React.RefObject<HTMLTextAreaElement> }) {
   return (
     <div>
-      <label className="text-[9px] text-slate-500 font-bold uppercase tracking-widest block mb-1.5 flex items-center gap-1">
+      <label className="text-[10px] text-[#8C877E] font-semibold uppercase tracking-wider block mb-1.5 flex items-center gap-1">
         <BookOpen className="w-3 h-3" />깊이 쓰기
       </label>
       <textarea
@@ -406,9 +435,9 @@ function DeepMode({ text, setText, textareaRef }: { text: string; setText: (s: s
 적용:
 - `}
         rows={12}
-        className="w-full text-sm border border-white/10 focus:border-indigo-500/40 rounded-xl outline-none resize-none bg-[#0c1020]/60 text-slate-200 placeholder:text-slate-600 leading-relaxed p-4 font-mono"
+        className="w-full text-sm border border-[#E6E2D9] focus:border-[#2F483B] rounded-lg outline-none resize-none bg-white text-[#161614] placeholder:text-[#A8A29E] leading-relaxed p-4 font-mono transition-colors"
       />
-      <p className="text-[9px] text-slate-600 mt-1.5 font-medium">마크다운 지원 · 첫 줄이 제목이 됩니다</p>
+      <p className="text-[10px] text-[#8C877E] mt-1.5 font-medium">마크다운 지원 · 첫 줄이 제목이 됩니다</p>
     </div>
   )
 }
@@ -417,32 +446,32 @@ function ScriptureMode({ scripture, setScripture, verseNotes, setVerseNotes, det
   return (
     <div className="space-y-4">
       <div>
-        <label className="text-[9px] text-slate-500 font-bold uppercase tracking-widest block mb-1.5">📜 본문</label>
+        <label className="text-[10px] text-[#8C877E] font-semibold uppercase tracking-wider block mb-1.5">📜 본문</label>
         <input
           value={scripture}
           onChange={(e) => setScripture(e.target.value)}
           placeholder="예: 요한복음 1:1-5, 시편 23"
-          className="w-full text-sm border border-white/10 focus:border-indigo-500/40 rounded-lg outline-none bg-[#0c1020]/60 text-slate-200 placeholder:text-slate-600 px-3 py-2 font-bold"
+          className="w-full text-sm border border-[#E6E2D9] focus:border-[#2F483B] rounded-lg outline-none bg-white text-[#161614] placeholder:text-[#A8A29E] px-3 py-2 font-semibold transition-colors"
         />
         {detected.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1">
             {detected.map((s) => (
-              <span key={s} className="text-[10px] font-bold bg-teal-500/10 text-teal-300 px-2 py-0.5 rounded border border-teal-500/20">{s}</span>
+              <span key={s} className="text-[10px] font-medium bg-[#F2F6F4] text-[#2F483B] px-2 py-0.5 rounded border border-[#CFE0D6]">{s}</span>
             ))}
           </div>
         )}
       </div>
       <div>
-        <label className="text-[9px] text-slate-500 font-bold uppercase tracking-widest block mb-1.5">주석 · 묵상</label>
+        <label className="text-[10px] text-[#8C877E] font-semibold uppercase tracking-wider block mb-1.5">주석 · 묵상</label>
         <textarea
           value={verseNotes}
           onChange={(e) => setVerseNotes(e.target.value)}
           placeholder="이 본문에서 발견한 단어, 구조, 신학적 의미, 적용..."
           rows={10}
-          className="w-full text-sm border border-white/10 focus:border-indigo-500/40 rounded-xl outline-none resize-none bg-[#0c1020]/60 text-slate-200 placeholder:text-slate-600 leading-relaxed p-4 font-medium"
+          className="w-full text-sm border border-[#E6E2D9] focus:border-[#2F483B] rounded-lg outline-none resize-none bg-white text-[#161614] placeholder:text-[#A8A29E] leading-relaxed p-4 transition-colors"
         />
       </div>
-      <p className="text-[9px] text-slate-600 italic">본문은 자동 태그로 저장되고, 별자리에 본문으로 표시됩니다.</p>
+      <p className="text-[10px] text-[#8C877E] italic">본문은 자동 태그로 저장되고, 연결 그래프에 본문으로 표시됩니다.</p>
     </div>
   )
 }
@@ -451,22 +480,23 @@ function ChatMode({ messages, input, setInput, loading, onSend, onUseAsDraft }: 
   const endRef = useRef<HTMLDivElement>(null)
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages])
   return (
-    <div className="flex flex-col h-[440px]">
-      <label className="text-[9px] text-slate-500 font-bold uppercase tracking-widest block mb-2">💬 AI와 대화하며 통찰 빚기</label>
-      <div className="flex-1 overflow-y-auto scrollbar-thin space-y-2 pr-1">
+    <div className="flex flex-col h-[420px]">
+      <label className="text-[10px] text-[#8C877E] font-semibold uppercase tracking-wider block mb-2">💬 AI와 대화하며 통찰 빚기</label>
+      <div className="flex-1 overflow-y-auto scrollbar-thin space-y-2.5 pr-1">
         {messages.map((m, i) => (
           <div key={i} className={`group flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}>
-            <div className={`max-w-[85%] text-[12px] leading-relaxed rounded-2xl px-3.5 py-2 font-medium ${
+            <div className={`max-w-[85%] text-[12.5px] leading-relaxed rounded-xl px-3.5 py-2 ${
               m.role === 'user'
-                ? 'bg-indigo-500/15 text-indigo-100 border border-indigo-500/30 rounded-tr-sm'
-                : 'bg-white/5 text-slate-200 border border-white/10 rounded-tl-sm'
+                ? 'bg-[#2F483B] text-white rounded-tr-sm'
+                : 'bg-white text-[#161614] border border-[#E6E2D9] rounded-tl-sm'
             }`}>
               {m.content}
             </div>
             {m.role === 'assistant' && i > 0 && (
               <button
+                type="button"
                 onClick={() => onUseAsDraft(m.content)}
-                className="text-[9px] text-slate-500 hover:text-indigo-400 font-bold mt-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                className="text-[10px] text-[#8C877E] hover:text-[#2F483B] font-medium mt-1 opacity-0 group-hover:opacity-100 transition-opacity"
               >
                 ↳ 이 통찰을 노트로 옮기기
               </button>
@@ -475,10 +505,10 @@ function ChatMode({ messages, input, setInput, loading, onSend, onUseAsDraft }: 
         ))}
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-slate-400 flex gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-pulse" style={{ animationDelay: '0ms' }} />
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-pulse" style={{ animationDelay: '150ms' }} />
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-pulse" style={{ animationDelay: '300ms' }} />
+            <div className="bg-white border border-[#E6E2D9] rounded-xl rounded-tl-sm px-3.5 py-2.5 text-[#8C877E] flex gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8C877E] animate-pulse" style={{ animationDelay: '0ms' }} />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8C877E] animate-pulse" style={{ animationDelay: '150ms' }} />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8C877E] animate-pulse" style={{ animationDelay: '300ms' }} />
             </div>
           </div>
         )}
@@ -490,12 +520,13 @@ function ChatMode({ messages, input, setInput, loading, onSend, onUseAsDraft }: 
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend() } }}
           placeholder="통찰의 씨앗을 입력하세요..."
-          className="flex-1 text-xs bg-[#0c1020]/80 border border-white/10 rounded-lg px-3 py-2 text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/40"
+          className="flex-1 text-xs bg-white border border-[#E6E2D9] rounded-lg px-3 py-2 text-[#161614] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#2F483B]"
         />
         <button
+          type="button"
           onClick={onSend}
           disabled={!input.trim() || loading}
-          className="text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition-colors disabled:opacity-30"
+          className="text-xs font-semibold bg-[#2F483B] hover:bg-[#24382E] text-white px-4 py-2 rounded-lg transition-colors disabled:opacity-35"
         >
           전송
         </button>

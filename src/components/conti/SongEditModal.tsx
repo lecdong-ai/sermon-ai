@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { ContiSong, MoodTag, MusicKey, SongCategory } from '@/types/conti'
 import { ALL_KEYS, KEY_DISPLAY } from '@/lib/conti/keyTheory'
 import { MOOD_META } from './MoodTagBadge'
@@ -17,7 +17,15 @@ const ALL_TAGS: MoodTag[] = Object.keys(MOOD_META) as MoodTag[]
 const CATEGORIES: SongCategory[] = ['CCM', '워십', '찬송가', '기타']
 
 export default function SongEditModal({ song, onClose, onSave, onDelete }: Props) {
-  const isSystem = song.user_id === null
+  const isSystem = (song as any).is_system === true || song.user_id == null
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [onClose])
   const [title, setTitle] = useState(song.title)
   const [artist, setArtist] = useState(song.artist || '')
   const [originalKey, setOriginalKey] = useState<MusicKey>(song.original_key || 'C')

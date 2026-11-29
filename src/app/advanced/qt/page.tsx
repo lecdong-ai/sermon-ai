@@ -26,10 +26,10 @@ export default function QtPage() {
 
   if (loading || checking) {
     return (
-      <div className="h-full overflow-y-auto scrollbar-thin flex items-center justify-center bg-[#030612]">
+      <div className="h-full overflow-y-auto scrollbar-thin flex items-center justify-center bg-[#FAF9F6]">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs font-bold text-slate-400">말씀 연구실 Q.T 스튜디오 로딩 중...</span>
+          <div className="w-7 h-7 border-2 border-[#E6E2D9] border-t-[#2F483B] rounded-full animate-spin" />
+          <span className="text-[13px] font-medium text-[#57534E]">큐티 스튜디오를 불러오는 중...</span>
         </div>
       </div>
     )
@@ -38,8 +38,8 @@ export default function QtPage() {
   if (!isAdminUser) return null
 
   return (
-    <div className="h-full overflow-y-auto scrollbar-thin pb-16 bg-[#030612] text-slate-100">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 w-full">
+    <div className="h-full overflow-y-auto scrollbar-thin pb-16 bg-[#FAF9F6] text-[#161614]">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 w-full qt-editorial-scope">
         <QtGenerator />
       </div>
     </div>

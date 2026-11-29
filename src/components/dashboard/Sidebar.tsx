@@ -49,7 +49,7 @@ const MENU_GROUPS: MenuGroup[] = [
   },
   {
     id: 'knowledge',
-    title: '지식 · 분석',
+    title: '색인 · 통계',
     items: [
       { key: 'graph', label: '그래프', icon: Network, href: '/dashboard/graph' },
       { key: 'statistics', label: '통계', icon: BarChart3, href: '/dashboard/statistics' },
@@ -119,10 +119,10 @@ export default function Sidebar({ mobileOpen = false, onClose }: SidebarProps) {
           </div>
           <div className="min-w-0">
             <h1 className="font-editorial text-[15px] font-semibold tracking-[-0.015em] text-[#161614] group-hover:text-[#2F483B] transition-colors truncate">
-              설교 대시보드
+              설교 서재
             </h1>
             <p className="text-[11px] text-[#8C877E] leading-snug truncate break-keep">
-              목회 지식 지도 · 아카이브
+              목회 원고 · 시리즈 아카이브
             </p>
           </div>
         </button>

@@ -23,11 +23,11 @@ export default function UsagePanel({ hideTitle = false }: { hideTitle?: boolean 
         {!hideTitle && (
           <div className="flex items-center gap-1.5 text-[11.5px] text-[#2F483B] font-semibold">
             <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>무제한 · 영구 무료</span>
+            <span>비영리 무료 서재</span>
           </div>
         )}
         <p className="text-[11.5px] text-[#57534E] mt-1 leading-relaxed break-keep">
-          모든 설교 아카이브와 AI 도구를 제한 없이 이용하실 수 있습니다.
+          설교 원고 보관과 자료 정리를 제한 없이 이용하실 수 있습니다.
         </p>
       </div>
     </div>

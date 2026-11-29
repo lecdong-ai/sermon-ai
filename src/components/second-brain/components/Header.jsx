@@ -1,6 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Moon, Sun, BookOpen, Download, Upload, RotateCcw, ExternalLink, Link2, FileSpreadsheet, Package, HelpCircle, ChevronDown } from 'lucide-react';
+import Link from 'next/link';
+import { Moon, Sun, BookOpen, Download, Upload, RotateCcw, ExternalLink, Link2, FileSpreadsheet, Package, HelpCircle, ChevronDown, ArrowLeft } from 'lucide-react';
+import ServiceSwitcher from '@/components/ServiceSwitcher';
 import { exportProjectsToCsv, exportResourcesToCsv, exportAreasToCsv, exportArchivesToCsv, isUnsyncedItem } from '../utils/notionCsvExporter';
+
+const BUNKER_NAV_LINKS = [
+  { label: '홈', href: '/' },
+  { label: '설교 연구', href: '/workspace' },
+  { label: '예배 콘티', href: '/conti' },
+  { label: '교회학교', href: '/school' },
+  { label: '매일 큐티', href: '/qt' },
+  { label: '세컨드 브레인', href: '/notion', active: true },
+  { label: '노션 템플릿', href: '/qt/templates' },
+  { label: '스토어', href: '/shop' },
+];
 
 export default function Header({
   theme,
@@ -50,6 +63,42 @@ export default function Header({
 
   return (
     <header className="header-container">
+      {/* Bunker Global Editorial Site Bar (WordPress Topbar) */}
+      <div className="bunker-topbar">
+        <div className="bunker-topbar-inner">
+          <div className="bunker-topbar-left">
+            <Link href="/" className="bunker-home-brand" title="Bunker 목양 홈으로 이동">
+              <span className="bunker-wordmark">Bunker 목양</span>
+            </Link>
+            <span className="bunker-topbar-sep" aria-hidden="true">/</span>
+            <nav className="bunker-site-links" aria-label="Bunker 목양 전체 서비스">
+              {BUNKER_NAV_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`bunker-site-link ${item.active ? 'active' : ''}`}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="bunker-topbar-right">
+            <Link href="/" className="bunker-back-home-btn" title="메인 홈으로 돌아가기">
+              <ArrowLeft size={13} />
+              <span>Bunker 홈</span>
+            </Link>
+            <ServiceSwitcher
+              variant={theme === 'dark' ? 'dark' : 'light'}
+              compact
+              currentService="notion"
+              align="right"
+            />
+          </div>
+        </div>
+      </div>
+
       <div className="header-inner">
         {/* Brand Logo & Title */}
         <div className="brand-box">
@@ -58,10 +107,10 @@ export default function Header({
           </div>
           <div className="brand-text-block">
             <div className="brand-title-wrap">
-              <h1 className="brand-title">Ministry Second Brain</h1>
+              <h1 className="brand-title">사역자 세컨드 브레인</h1>
               <span className="brand-version-tag">PARA</span>
             </div>
-            <p className="brand-subtitle">사역자를 위한 노션 지식 관리 데스크</p>
+            <p className="brand-subtitle">노션 연동 목회 지식·사역 관리 데스크</p>
           </div>
         </div>
 

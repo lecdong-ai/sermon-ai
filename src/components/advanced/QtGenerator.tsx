@@ -2194,49 +2194,41 @@ export default function QtGenerator() {
 
   return (
     <section className="space-y-6">
-      {/* Hero Studio Banner Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0d132c] via-[#090e24] to-[#120d28] border border-white/15 p-6 sm:p-8 shadow-[0_24px_80px_-15px_rgba(79,70,229,0.35)] space-y-5">
-        <div className="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-amber-500/20 via-indigo-500/20 to-purple-600/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-gradient-to-tr from-emerald-500/15 via-blue-500/15 to-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-amber-500/20 via-indigo-500/20 to-emerald-500/20 border border-white/20 shadow-inner">
-                <BookOpen className="w-6 h-6 text-amber-300" />
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
-                말씀 연구실 Q.T 스튜디오
-                <span className="text-[10px] font-semibold tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-400">
-                  Studio Edition
-                </span>
-              </h2>
-            </div>
-            <p className="text-xs text-slate-400 font-normal max-w-2xl leading-relaxed">
-              주간 본문 정밀 분할부터 AI 전세대 맞춤 집필, 그리고 <span className="text-amber-400/90 font-medium">1개월 월간 큐티 소책자 + 수채화 다이어리 자동 통합 출판</span>까지 한곳에서 관리하세요.
+      {/* WordPress Editorial Studio Header */}
+      <div className="rounded-md bg-white border border-[#E6E2D9] p-6 sm:p-8 space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C877E]">
+              QT PUBLISHING STUDIO · 묵상 출판 작업실
+            </p>
+            <h2 className="font-editorial text-2xl sm:text-[1.85rem] font-medium tracking-tight text-[#161614] flex items-center gap-2.5">
+              말씀 연구실 Q.T 스튜디오
+            </h2>
+            <p className="text-[13.5px] text-[#57534E] max-w-2xl leading-relaxed">
+              주간 본문 분할부터 전 세대 맞춤 묵상 원고 작성, <span className="text-[#2F483B] font-medium">1개월 월간 큐티 소책자 및 다이어리 출판</span>까지 한곳에서 정리합니다.
             </p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0 flex-wrap">
             <Link
               href="/diary"
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-900/80 hover:bg-slate-800 border border-amber-500/20 text-amber-400 transition-all shadow-xs"
+              className="flex items-center gap-2 px-3.5 py-2 rounded-md text-[12.5px] font-medium bg-[#FAF9F6] hover:bg-[#F4F1EA] border border-[#E6E2D9] text-[#161614] transition-colors"
             >
-              <BookOpen className="w-3.5 h-3.5 text-amber-400" />
-              <span>수채화 다이어리 제작소</span>
+              <BookOpen className="w-3.5 h-3.5 text-[#2F483B]" />
+              <span>다이어리 제작소</span>
             </Link>
             <button
               onClick={() => setShowHistory(!showHistory)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium transition-all border shadow-xs ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-md text-[12.5px] font-medium transition-colors border ${
                 showHistory
-                  ? 'bg-indigo-950/60 border-indigo-500/40 text-indigo-200'
-                  : 'bg-slate-900/80 border-white/10 text-slate-300 hover:text-white hover:bg-slate-800'
+                  ? 'bg-[#161614] border-[#161614] text-white'
+                  : 'bg-white border-[#E6E2D9] text-[#57534E] hover:text-[#161614] hover:bg-[#FAF9F6]'
               }`}
             >
-              <History className="w-3.5 h-3.5 text-indigo-400" />
+              <History className="w-3.5 h-3.5" />
               <span>{showHistory ? '새로 작성' : '생성 기록'}</span>
               {historyEntries.length > 0 && !showHistory && (
-                <span className="px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-bold border border-indigo-500/30">
+                <span className="px-1.5 py-0.5 rounded bg-[#F4F1EA] text-[#161614] text-[10.5px] font-semibold border border-[#E6E2D9] tabular-nums">
                   {historyEntries.length}
                 </span>
               )}
@@ -2245,43 +2237,43 @@ export default function QtGenerator() {
         </div>
 
         {/* Studio Mode Navigation Segmented Control */}
-        <div className="bg-slate-950/80 p-1.5 rounded-2xl border border-white/10 flex items-center gap-1.5 backdrop-blur-md">
+        <div className="bg-[#F4F1EA] p-1 rounded-md border border-[#E6E2D9] flex items-center gap-1">
           <button
             onClick={() => { setActiveStudioTab('weekly'); setShowHistory(false) }}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-medium transition-all ${
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded text-[12.5px] font-medium transition-colors ${
               activeStudioTab === 'weekly' && !showHistory
-                ? 'bg-slate-800 text-slate-100 border border-white/10 shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                ? 'bg-white text-[#161614] font-semibold border border-[#E6E2D9] shadow-sm'
+                : 'text-[#57534E] hover:text-[#161614]'
             }`}
           >
-            <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
+            <BookOpen className="w-3.5 h-3.5 text-[#2F483B]" />
             <span>1주일 큐티 스튜디오</span>
           </button>
 
           <button
             onClick={() => { setActiveStudioTab('monthly_wizard'); setShowHistory(false) }}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-medium transition-all ${
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded text-[12.5px] font-medium transition-colors ${
               activeStudioTab === 'monthly_wizard' && !showHistory
-                ? 'bg-slate-800 text-amber-300 border border-amber-500/30 shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                ? 'bg-white text-[#161614] font-semibold border border-[#E6E2D9] shadow-sm'
+                : 'text-[#57534E] hover:text-[#161614]'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <CalendarIcon className="w-3.5 h-3.5 text-[#2F483B]" />
             <span>월간 다이어리 마법사</span>
           </button>
 
           <button
             onClick={() => { setActiveStudioTab('monthly_library'); setShowHistory(false) }}
-            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-medium transition-all ${
+            className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded text-[12.5px] font-medium transition-colors ${
               activeStudioTab === 'monthly_library' && !showHistory
-                ? 'bg-slate-800 text-emerald-300 border border-emerald-500/30 shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                ? 'bg-white text-[#161614] font-semibold border border-[#E6E2D9] shadow-sm'
+                : 'text-[#57534E] hover:text-[#161614]'
             }`}
           >
-            <Bookmark className="w-3.5 h-3.5 text-emerald-400" />
+            <Bookmark className="w-3.5 h-3.5 text-[#2F483B]" />
             <span>내 월간 서재</span>
             {monthlyLibrary.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
+              <span className="px-1.5 py-0.5 rounded bg-[#F2F6F4] text-[#2F483B] border border-[#CFE0D6] text-[10.5px] font-semibold tabular-nums">
                 {monthlyLibrary.length}
               </span>
             )}

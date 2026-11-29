@@ -36,6 +36,8 @@ export default function SongLibrary({
     return items
   }, [userSongs])
 
+  const isSystemSong = (s: ContiSong) => (s as any).is_system === true || s.user_id == null
+
   const filtered = useMemo(() => {
     return allSongs
       .filter((s) => {
@@ -43,8 +45,8 @@ export default function SongLibrary({
           const q = searchText.toLowerCase()
           if (!s.title.toLowerCase().includes(q) && !(s.artist || '').toLowerCase().includes(q)) return false
         }
-        if (sourceFilter === 'system' && s.user_id !== null) return false
-        if (sourceFilter === 'user' && s.user_id === null) return false
+        if (sourceFilter === 'system' && !isSystemSong(s)) return false
+        if (sourceFilter === 'user' && isSystemSong(s)) return false
         if (selectedCategory !== 'all' && s.category !== selectedCategory) return false
         if (selectedTag !== 'all' && !s.tags.includes(selectedTag)) return false
         return true
@@ -54,8 +56,8 @@ export default function SongLibrary({
 
   const counts = {
     all: allSongs.length,
-    system: allSongs.filter((s) => s.user_id === null).length,
-    user: allSongs.filter((s) => s.user_id !== null).length,
+    system: allSongs.filter(isSystemSong).length,
+    user: allSongs.filter((s) => !isSystemSong(s)).length,
   }
 
   return (

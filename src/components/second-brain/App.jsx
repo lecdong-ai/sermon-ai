@@ -11,7 +11,6 @@ import NotionGuideModal from './components/NotionGuideModal';
 import SetNotionUrlModal from './components/SetNotionUrlModal';
 import OnboardingModal from './components/OnboardingModal';
 import PresetLibraryModal from './components/PresetLibraryModal';
-import Ambient3DBackground from './components/Ambient3DBackground';
 import UserGuidePage from './components/UserGuidePage';
 import NoticeWriterSection from './components/NoticeWriterSection';
 import EventManagerSection from './components/EventManagerSection';
@@ -19,7 +18,8 @@ import PricingSupportSection from './components/PricingSupportSection';
 import DashboardHome from './components/DashboardHome';
 import { INITIAL_DATA } from './data/defaultData';
 import { DEFAULT_EVENTS } from './data/defaultEvents';
-import { Layers, CheckCircle2, BookOpen, Archive as ArchiveIcon, LayoutDashboard, Sparkles, Package, MessageSquareText, CalendarDays, ChevronDown, Check, Heart } from 'lucide-react';
+import Link from 'next/link';
+import { Layers, CheckCircle2, BookOpen, Archive as ArchiveIcon, LayoutDashboard, PenTool, Package, MessageSquareText, CalendarDays, ChevronDown, Check, Heart } from 'lucide-react';
 import './index.css';
 import './App.css';
 
@@ -135,9 +135,9 @@ class SectionErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ padding: '48px 24px', textAlign: 'center', background: 'var(--surface-color, #1e293b)', borderRadius: '16px', margin: '20px 0', border: '1px solid var(--border-color, #334155)' }}>
-          <h3 style={{ fontSize: '1.25rem', marginBottom: '8px', color: '#ef4444', fontWeight: 600 }}>화면을 불러오는 중 문제가 발생했습니다</h3>
-          <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '20px' }}>
+        <div style={{ padding: '48px 24px', textAlign: 'center', background: '#FFFFFF', borderRadius: '10px', margin: '20px 0', border: '1px solid #E6E3DC' }}>
+          <h3 style={{ fontSize: '1.25rem', marginBottom: '8px', color: '#991B1B', fontWeight: 600 }}>화면을 불러오는 중 문제가 발생했습니다</h3>
+          <p style={{ color: '#575550', fontSize: '0.9rem', marginBottom: '20px' }}>
             {this.state.error?.message || '잠시 후 다시 시도해주세요.'}
           </p>
           <button
@@ -145,7 +145,7 @@ class SectionErrorBoundary extends React.Component {
               this.setState({ hasError: false, error: null });
               if (this.props.onReset) this.props.onReset();
             }}
-            style={{ padding: '10px 20px', background: 'var(--brand-primary, #1e3a8a)', color: '#fff', border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 600 }}
+            style={{ padding: '10px 20px', background: '#2C3539', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 }}
           >
             대시보드로 돌아가기
           </button>
@@ -157,9 +157,9 @@ class SectionErrorBoundary extends React.Component {
 }
 
 export default function App() {
-  // Theme state
+  // Theme state (light editorial default)
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem(THEME_KEY) || 'dark';
+    return localStorage.getItem(THEME_KEY) || 'light';
   });
 
   // User personalized Notion template URL
@@ -477,9 +477,6 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* Interactive 3D Ambient Wave & Constellation Background */}
-      <Ambient3DBackground theme={theme} />
-
       {/* Top Header */}
       <Header
         theme={theme}
@@ -519,15 +516,14 @@ export default function App() {
               <span>대시보드</span>
             </button>
 
-            {/* 2. AI Ministry Assistant Studio */}
+            {/* 2. Ministry Planning Studio */}
             <button
               onClick={() => { setActiveTab('ai-assistant'); setParaMenuOpen(false); }}
               className={`nav-tab-btn ai-tab ${activeTab === 'ai-assistant' ? 'active' : ''}`}
-              title="설교 개요, 수련회 WBS, 심방 가이드 AI 즉시 기획"
+              title="설교 개요, 수련회 WBS, 심방 가이드 초안 정리"
             >
-              <Sparkles size={15} className="ai-nav-icon" />
-              <span>AI 사역 기획실</span>
-              <span className="nav-tag-badge ai">AI</span>
+              <PenTool size={15} className="ai-nav-icon" />
+              <span>사역 노트 정리</span>
             </button>
 
             <div className="tab-nav-divider" />
@@ -539,7 +535,6 @@ export default function App() {
             >
               <MessageSquareText size={15} />
               <span>공지문 작성기</span>
-              <span className="nav-tag-badge hot">NEW</span>
             </button>
 
             {/* 3. Event Manager */}
@@ -549,7 +544,6 @@ export default function App() {
             >
               <CalendarDays size={15} />
               <span>행사 관리</span>
-              <span className="nav-tag-badge hot">NEW</span>
             </button>
 
             <div className="tab-nav-divider" />
@@ -646,11 +640,10 @@ export default function App() {
             <button
               onClick={() => { setActiveTab('pricing'); setParaMenuOpen(false); }}
               className={`nav-tab-btn pricing-nav-tab ${activeTab === 'pricing' ? 'active' : ''}`}
-              title="사역 후원 & 동행 안내 (100% 영구 무료 지원)"
+              title="사역 후원 & 동행 안내 (비영리 무료 운영)"
             >
               <Heart size={15} className="heart-nav-icon" />
-              <span>사역 후원 & 동행</span>
-              <span className="nav-tag-badge free">100% 무료</span>
+              <span>사역 동행 & 후원</span>
             </button>
           </div>
         </nav>
@@ -808,18 +801,18 @@ export default function App() {
           </div>
         )}
 
-        {/* Tab: Dedicated Smart AI Assistant Studio */}
+        {/* Tab: Dedicated Drafting Studio */}
         {activeTab === 'ai-assistant' && (
           <div className="fade-in ai-assistant-page-view">
             <div className="ai-page-hero">
               <div className="ai-page-hero-left">
                 <div className="ai-page-badge">
-                  <Sparkles size={13} />
-                  <span>Smart Ministry AI Studio</span>
+                  <PenTool size={13} />
+                  <span>MINISTRY DRAFTING DESK</span>
                 </div>
-                <h2 className="ai-page-title">스마트 목회 AI 사역 기획실</h2>
+                <h2 className="ai-page-title">사역 노트 정리 데스크</h2>
                 <p className="ai-page-desc">
-                  설교 본문 구상, 수련회 WBS 일정표, 심방 가이드, 찬양 콘티 등 사역 아이디어를 티아고 포르테의 PARA 구조로 정돈하고 노션(Notion)에 즉시 저장하세요.
+                  설교 본문 구상, 수련회 일정표, 심방 메모, 찬양 콘티 등 흩어진 사역 아이디어를 PARA 구조에 맞추어 차분히 정돈하고 노션으로 옮겨 담으세요.
                 </p>
               </div>
               <div className="ai-page-hero-right">
@@ -887,11 +880,29 @@ export default function App() {
         onSaveUrl={handleSaveNotionUrl}
       />
 
-      {/* Footer */}
+      {/* Footer — Bunker Editorial Navigation */}
       <footer className="footer-wrap">
-        <p className="footer-text">
-          Ministry Second Brain (PARA) Official Companion Studio &copy; 2026. 사역의 모든 순간에 하나님의 지혜와 은혜가 함께하길 축복합니다.
-        </p>
+        <div className="footer-editorial-inner">
+          <div className="footer-editorial-brand">
+            <Link href="/" className="footer-brand-link">Bunker 목양</Link>
+            <p className="footer-text">
+              말씀을 연구하고 영혼을 돌보는 본질에만 온전히 마음을 쏟으실 수 있도록, 한국 교회와 사역자를 위해 만든 비영리 사역 도구입니다.
+            </p>
+          </div>
+          <nav className="footer-editorial-links" aria-label="Bunker 목양 서비스 바로가기">
+            <Link href="/">홈</Link>
+            <Link href="/workspace">설교 연구</Link>
+            <Link href="/conti">예배 콘티</Link>
+            <Link href="/school">교회학교</Link>
+            <Link href="/qt">매일 큐티</Link>
+            <Link href="/qt/templates">노션 템플릿</Link>
+            <Link href="/shop">스토어</Link>
+            <Link href="/support">후원 안내</Link>
+          </nav>
+        </div>
+        <div className="footer-copyright">
+          © {new Date().getFullYear()} Bunker 목양 · 사역자 세컨드 브레인 (PARA)
+        </div>
       </footer>
     </div>
   );

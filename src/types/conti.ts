@@ -215,7 +215,7 @@ export const MEMBER_ROLE_META: Record<MemberRole, {
   bass:     { label: '베이스',  short: '베이', color: 'orange',  icon: '🎵' },
   vocal1:   { label: '싱어 1',  short: 'V1',  color: 'sky',     icon: '🎙️' },
   vocal2:   { label: '싱어 2',  short: 'V2',  color: 'cyan',    icon: '🎙️' },
-  etc:      { label: '기타',    short: '기타', color: 'slate',   icon: '👤' },
+  etc:      { label: '기타 역할', short: '기타역할', color: 'slate',   icon: '👤' },
 }
 
 export const ALL_MEMBER_ROLES: MemberRole[] = ['leader', 'keyboard', 'guitar', 'bass', 'drum', 'vocal1', 'vocal2', 'etc']

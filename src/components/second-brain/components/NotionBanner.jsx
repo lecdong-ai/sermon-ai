@@ -136,7 +136,7 @@ export default function NotionBanner({
                 <span className="step-num">03</span>
                 <div className="step-content">
                   <strong>노션에 일괄 반영</strong>
-                  <p>상단 [CSV 내보내기] 또는 원클릭 복사로 본인의 노션 DB에 단숨에 채워 넣습니다.</p>
+                  <p>상단 [CSV 내보내기] 또는 서식 복사로 본인의 노션 DB에 바로 옮겨 담을 수 있습니다.</p>
                 </div>
               </div>
             </div>

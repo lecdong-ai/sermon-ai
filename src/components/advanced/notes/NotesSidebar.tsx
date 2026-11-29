@@ -68,13 +68,13 @@ export default function NotesSidebar({
   return (
     <aside className="w-60 shrink-0 border-r border-white/5 bg-[#04060f]/70 backdrop-blur-md flex flex-col overflow-y-auto scrollbar-thin">
       <div className="px-4 pt-3 pb-1">
-        <div className="flex items-center gap-1 text-[10px] text-slate-500">
-          <button onClick={() => router.push('/advanced')} className="hover:text-indigo-400 transition-colors font-bold">말씀 사역</button>
-          <span className="text-slate-600">/</span>
-          <span className="text-slate-400 font-bold">노트/통찰</span>
+        <div className="flex items-center gap-1 text-[11px] text-[#8C877E]">
+          <button onClick={() => router.push('/advanced')} className="hover:text-[#2F483B] transition-colors font-medium">말씀 연구실</button>
+          <span>/</span>
+          <span className="text-[#161614] font-semibold">묵상 · 연구 노트</span>
         </div>
-        <h2 className="text-base font-bold text-white mt-1.5">영감의 작업실</h2>
-        <p className="text-[10px] text-slate-500 font-medium mt-0.5">{totalCount}개의 통찰이 모이고 있습니다</p>
+        <h2 className="font-editorial text-lg font-semibold text-[#161614] mt-1.5">묵상 · 연구 노트</h2>
+        <p className="text-[11.5px] text-[#57534E] mt-0.5">{totalCount}편의 기록이 보관되어 있습니다</p>
       </div>
 
       <div className="px-3 pt-3 space-y-1">

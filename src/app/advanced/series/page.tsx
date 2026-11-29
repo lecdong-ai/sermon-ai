@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Sparkles, X, Trash2, AlertTriangle } from 'lucide-react'
+import { Plus, X, Trash2, AlertTriangle, BookOpen } from 'lucide-react'
 import SermonSeriesPlanner from '@/components/advanced/SermonSeriesPlanner'
 
 interface DbSeries {
@@ -24,10 +24,10 @@ const STATUS_LABELS: Record<string, string> = {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  active: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
-  completed: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
-  paused: 'bg-slate-500/10 text-slate-300 border-slate-500/20',
-  planned: 'bg-sky-500/10 text-sky-300 border-sky-500/20',
+  active: 'bg-[#F4F1EA] text-[#B45309] border-[#E6E2D9]',
+  completed: 'bg-[#F2F6F4] text-[#2F483B] border-[#CFE0D6]',
+  paused: 'bg-[#FAF9F6] text-[#57534E] border-[#E6E2D9]',
+  planned: 'bg-[#F3F6FB] text-[#24407A] border-[#D5DFEE]',
 }
 
 export default function SeriesPage() {
@@ -137,14 +137,19 @@ export default function SeriesPage() {
   }, [fetchSeries, showToast])
 
   return (
-    <div className="p-6 max-w-[1400px] mx-auto">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6 gap-3 flex-wrap">
+    <div className="p-6 sm:p-8 max-w-[1200px] mx-auto text-[#161614] break-keep">
+      {/* Editorial Header */}
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-5 border-b border-[#E6E2D9] gap-4">
         <div>
-          <h1 className="text-lg font-bold text-white">설교 시리즈</h1>
-          <p className="text-xs text-slate-500 font-bold mt-1">
-            연속 설교를 계획하고 관리합니다 · 총 {series.length}개
-            {sampleCount > 0 && <span className="text-violet-400 ml-1">· 샘플 {sampleCount}개</span>}
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C877E]">
+            SERMON SERIES · 설교 시리즈
+          </p>
+          <h1 className="font-editorial text-2xl sm:text-[1.85rem] font-medium text-[#161614] mt-1">
+            설교 시리즈
+          </h1>
+          <p className="text-[13px] text-[#57534E] mt-1">
+            연속 설교를 계획하고 흐름을 이어갑니다 · 총 {series.length}개
+            {sampleCount > 0 && <span className="text-[#625680] ml-1">· 샘플 {sampleCount}개</span>}
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -152,17 +157,17 @@ export default function SeriesPage() {
             <button
               onClick={() => setConfirm({ kind: 'delete-sample' })}
               disabled={bulkBusy !== null}
-              className="flex items-center gap-1.5 text-[11px] font-bold text-violet-300 border border-violet-500/30 rounded-xl px-3 py-2 hover:bg-violet-500/10 transition-colors disabled:opacity-40"
+              className="flex items-center gap-1.5 text-[12px] font-medium text-[#625680] border border-[#DFDAEB] bg-[#F6F4FA] rounded-md px-3 py-2 hover:bg-[#ECE7F5] transition-colors disabled:opacity-40"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              샘플 {sampleCount}개 일괄 삭제
+              샘플 {sampleCount}개 삭제
             </button>
           )}
           {series.length > 0 && (
             <button
               onClick={() => setConfirm({ kind: 'delete-all' })}
               disabled={bulkBusy !== null}
-              className="flex items-center gap-1.5 text-[11px] font-bold text-red-300 border border-red-500/30 rounded-xl px-3 py-2 hover:bg-red-500/10 transition-colors disabled:opacity-40"
+              className="flex items-center gap-1.5 text-[12px] font-medium text-[#B44332] border border-[#F2D2CD] bg-[#FCF5F4] rounded-md px-3 py-2 hover:bg-[#F9E8E5] transition-colors disabled:opacity-40"
             >
               <Trash2 className="w-3.5 h-3.5" />
               전체 삭제
@@ -170,16 +175,16 @@ export default function SeriesPage() {
           )}
           <button
             onClick={() => setShowPlanner(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-[13px] font-bold shadow-lg shadow-indigo-600/20 transition-all hover:-translate-y-0.5"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13.5px] font-medium transition-colors"
           >
-            <Sparkles className="w-4 h-4" />
-            AI로 시리즈 만들기
+            <Plus className="w-4 h-4" />
+            새 시리즈 계획
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Status Filter */}
-      <div className="flex items-center gap-1.5 mb-6 bg-white/5 border border-white/5 rounded-xl p-0.5 w-fit">
+      <div className="flex items-center gap-1 mb-6 bg-[#F4F1EA] border border-[#E6E2D9] rounded-md p-1 w-fit">
         <FilterBtn label={`전체 (${counts.all})`} active={filterStatus === 'all'} onClick={() => setFilterStatus('all')} />
         <FilterBtn label={`진행중 (${counts.active})`} active={filterStatus === 'active'} onClick={() => setFilterStatus('active')} />
         <FilterBtn label={`완료 (${counts.completed})`} active={filterStatus === 'completed'} onClick={() => setFilterStatus('completed')} />
@@ -189,38 +194,38 @@ export default function SeriesPage() {
       {loading ? (
         <div className="flex items-center justify-center py-20">
           <div className="text-center">
-            <div className="w-8 h-8 mx-auto mb-3 rounded-full border-2 border-indigo-500/30 border-t-indigo-400 animate-spin" />
-            <p className="text-xs text-slate-500 font-medium">시리즈를 불러오는 중...</p>
+            <div className="w-7 h-7 mx-auto mb-3 rounded-full border-2 border-[#E6E2D9] border-t-[#2F483B] animate-spin" />
+            <p className="text-[13px] text-[#57534E] font-medium">시리즈를 불러오는 중...</p>
           </div>
         </div>
       ) : error ? (
-        <div className="bg-[#04060f]/60 rounded-2xl border border-red-500/20 p-6 text-center">
-          <p className="text-sm text-red-300 font-bold mb-2">시리즈를 불러올 수 없습니다</p>
-          <p className="text-xs text-slate-500 mb-3">{error}</p>
-          <button onClick={fetchSeries} className="text-[11px] font-bold text-indigo-300 border border-indigo-500/30 rounded-lg px-3 py-1.5 hover:bg-indigo-500/10">
+        <div className="bg-white rounded-md border border-[#F2D2CD] p-6 text-center">
+          <p className="text-sm text-[#B44332] font-semibold mb-1.5">시리즈를 불러올 수 없습니다</p>
+          <p className="text-xs text-[#57534E] mb-4">{error}</p>
+          <button onClick={fetchSeries} className="text-[12px] font-medium text-[#161614] border border-[#E6E2D9] bg-[#FAF9F6] rounded-md px-3.5 py-1.5 hover:bg-[#F4F1EA]">
             다시 시도
           </button>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-[#04060f]/60 rounded-2xl border border-white/5 py-16">
+        <div className="bg-white rounded-md border border-[#E6E2D9] py-16 px-6">
           <div className="text-center">
-            <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-white/10 flex items-center justify-center">
-              <Sparkles className="w-6 h-6 text-indigo-300" />
+            <div className="w-12 h-12 mx-auto mb-4 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center">
+              <BookOpen className="w-5 h-5 text-[#2F483B]" />
             </div>
-            <p className="text-sm text-slate-300 font-bold mb-1">
-              {series.length === 0 ? '아직 시리즈가 없습니다' : '조건에 맞는 시리즈가 없습니다'}
+            <p className="font-editorial text-base font-semibold text-[#161614] mb-1">
+              {series.length === 0 ? '아직 등록된 시리즈가 없습니다' : '조건에 맞는 시리즈가 없습니다'}
             </p>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-[13px] text-[#57534E] mb-5">
               {series.length === 0
-                ? 'AI 플래너로 첫 시리즈를 만들어보세요'
-                : '다른 필터를 선택해보세요'}
+                ? '첫 강해 설교 시리즈를 계획해 보세요'
+                : '다른 상태 필터를 선택해 보세요'}
             </p>
             {series.length === 0 && (
               <button
                 onClick={() => setShowPlanner(true)}
-                className="text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl transition-colors shadow-lg shadow-indigo-600/20"
+                className="text-[13px] font-medium bg-[#161614] hover:bg-[#2C2C28] text-white px-4 py-2 rounded-md transition-colors"
               >
-                + AI로 첫 시리즈 만들기
+                + 첫 시리즈 만들기
               </button>
             )}
           </div>
@@ -239,20 +244,20 @@ export default function SeriesPage() {
         </div>
       )}
 
-      {/* AI Planner Modal */}
+      {/* Series Planner Modal */}
       {showPlanner && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#03050c]/80 backdrop-blur-md">
-          <div className="relative w-full max-w-lg rounded-3xl bg-[#0a0e1a] border border-white/10 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161614]/40 backdrop-blur-[2px]">
+          <div className="relative w-full max-w-lg rounded-md bg-white border border-[#E6E2D9] shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E6E2D9] bg-[#FAF9F6]">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <h3 className="text-[14px] font-bold text-white">설교 시리즈 플래너</h3>
+                <BookOpen className="w-4 h-4 text-[#2F483B]" />
+                <h3 className="font-editorial text-[15px] font-semibold text-[#161614]">설교 시리즈 플래너</h3>
               </div>
-              <button onClick={() => setShowPlanner(false)} className="p-1.5 rounded-xl hover:bg-white/5 text-slate-400 hover:text-white transition-colors">
+              <button onClick={() => setShowPlanner(false)} className="p-1.5 rounded hover:bg-[#EAE5DA] text-[#8C877E] hover:text-[#161614] transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1 overflow-y-auto qt-editorial-scope bg-white">
               <SermonSeriesPlanner frequentTopics={frequentTopics} />
             </div>
           </div>
@@ -276,18 +281,17 @@ export default function SeriesPage() {
 
       {/* Toast */}
       {toast && (
-        <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl border backdrop-blur-md text-xs font-bold transition-all ${
+        <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-md border shadow-md text-xs font-medium transition-all ${
           toast.kind === 'success'
-            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-            : 'bg-red-500/10 border-red-500/30 text-red-300'
+            ? 'bg-[#F2F6F4] border-[#CFE0D6] text-[#2F483B]'
+            : 'bg-[#FCF5F4] border-[#F2D2CD] text-[#B44332]'
         }`}>
           {toast.text}
         </div>
       )}
 
       {bulkBusy && (
-        <div className="fixed top-4 right-4 z-50 px-3 py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-[10px] text-indigo-300 font-bold flex items-center gap-1.5 backdrop-blur-md">
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
+        <div className="fixed top-4 right-4 z-50 px-3 py-1.5 rounded-md bg-white border border-[#E6E2D9] shadow-sm text-[11px] text-[#2F483B] font-medium flex items-center gap-1.5">
           {bulkBusy === 'all' ? '전체 삭제 중...' : '샘플 삭제 중...'}
         </div>
       )}
@@ -298,7 +302,7 @@ export default function SeriesPage() {
 function FilterBtn({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return (
     <button onClick={onClick}
-      className={`px-4 py-1.5 text-[11px] rounded-lg font-bold transition-colors ${active ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/15' : 'text-slate-500 hover:text-slate-300'}`}>
+      className={`px-3.5 py-1.5 text-[12px] rounded font-medium transition-colors ${active ? 'bg-white text-[#161614] font-semibold border border-[#E6E2D9] shadow-xs' : 'text-[#57534E] hover:text-[#161614]'}`}>
       {label}
     </button>
   )
@@ -310,47 +314,47 @@ function SeriesCard({ series, busy, onOpen, onDelete }: { series: DbSeries; busy
   const dateRange = [series.startDate, series.endDate].filter(Boolean).join(' ~ ') || null
 
   return (
-    <div onClick={onOpen}
-      className="relative bg-[#04060f]/60 rounded-2xl border border-white/5 overflow-hidden hover:border-indigo-500/30 transition-all cursor-pointer group">
-      <div className={`h-1 ${isCompleted ? 'bg-emerald-500' : isSample ? 'bg-violet-500' : 'bg-amber-500'}`} />
+    <article onClick={onOpen}
+      className="relative bg-white rounded-md border border-[#E6E2D9] overflow-hidden hover:border-[#CFC9BD] transition-colors cursor-pointer group">
+      <div className={`h-1 ${isCompleted ? 'bg-[#2F483B]' : isSample ? 'bg-[#625680]' : 'bg-[#B45309]'}`} />
 
       <button
         onClick={(e) => { e.stopPropagation(); onDelete() }}
         disabled={busy}
-        className="absolute top-3 right-3 p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 opacity-0 group-hover:opacity-100 transition-all disabled:opacity-30"
+        className="absolute top-3 right-3 p-1.5 rounded text-[#8C877E] hover:text-[#B44332] hover:bg-[#FCF5F4] opacity-0 group-hover:opacity-100 transition-all disabled:opacity-30"
         title="삭제"
       >
         {busy ? (
-          <span className="block w-3.5 h-3.5 rounded-full border-2 border-red-300/30 border-t-red-300 animate-spin" />
+          <span className="block w-3.5 h-3.5 rounded-full border-2 border-[#F2D2CD] border-t-[#B44332] animate-spin" />
         ) : (
           <Trash2 className="w-3.5 h-3.5" />
         )}
       </button>
 
       <div className="p-5">
-        <div className="flex items-start gap-2 mb-1.5 pr-8">
-          <h3 className="text-sm font-bold text-white group-hover:text-indigo-400 transition-colors line-clamp-2">{series.name || '(이름 없음)'}</h3>
+        <div className="flex items-start gap-2 mb-2 pr-8">
+          <h3 className="font-editorial text-[16px] font-semibold text-[#161614] group-hover:text-[#2F483B] transition-colors line-clamp-2">{series.name || '(이름 없음)'}</h3>
         </div>
 
         <div className="flex items-center gap-1.5 mb-3">
           {isSample && (
-            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-300 border border-violet-500/20">샘플</span>
+            <span className="text-[10.5px] font-medium px-2 py-0.5 rounded bg-[#F6F4FA] text-[#625680] border border-[#DFDAEB]">샘플</span>
           )}
-          <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${STATUS_COLORS[series.status] || STATUS_COLORS.planned}`}>
+          <span className={`text-[10.5px] font-medium px-2 py-0.5 rounded border ${STATUS_COLORS[series.status] || STATUS_COLORS.planned}`}>
             {STATUS_LABELS[series.status] || series.status}
           </span>
         </div>
 
         {series.description && (
-          <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-3 font-medium">{series.description}</p>
+          <p className="text-[13px] text-[#57534E] leading-relaxed line-clamp-3">{series.description}</p>
         )}
 
-        <div className="mt-3 pt-3 border-t border-white/5 flex items-center justify-between text-[10px] text-slate-500 font-bold">
-          <span>{dateRange || '날짜 미설정'}</span>
-          <span className="text-indigo-400 group-hover:underline">상세보기 →</span>
+        <div className="mt-4 pt-3 border-t border-[#EFECE5] flex items-center justify-between text-[11.5px] text-[#8C877E]">
+          <span className="tabular-nums">{dateRange || '날짜 미설정'}</span>
+          <span className="text-[#2F483B] font-medium group-hover:underline">자세히 보기 →</span>
         </div>
       </div>
-    </div>
+    </article>
   )
 }
 
@@ -374,40 +378,40 @@ function ConfirmDialog({ confirm, onCancel, onConfirm, loading }: {
   const isSafe = confirm.kind === 'delete-sample'
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#03050c]/80 backdrop-blur-md flex items-center justify-center p-4" onClick={onCancel}>
-      <div className="bg-[#0c1020] border border-white/10 rounded-2xl shadow-2xl w-[420px] max-w-full overflow-hidden" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 bg-[#161614]/40 backdrop-blur-[2px] flex items-center justify-center p-4" onClick={onCancel}>
+      <div className="bg-white border border-[#E6E2D9] rounded-md shadow-xl w-[420px] max-w-full overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <div className="p-5">
-          <div className="flex items-start gap-3 mb-3">
-            <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-              isDestructive ? 'bg-red-500/15' : isSafe ? 'bg-violet-500/15' : 'bg-amber-500/15'
+          <div className="flex items-start gap-3">
+            <div className={`w-9 h-9 rounded-md flex items-center justify-center shrink-0 border ${
+              isDestructive ? 'bg-[#FCF5F4] border-[#F2D2CD]' : isSafe ? 'bg-[#F6F4FA] border-[#DFDAEB]' : 'bg-[#F4F1EA] border-[#E6E2D9]'
             }`}>
               <AlertTriangle className={`w-4 h-4 ${
-                isDestructive ? 'text-red-400' : isSafe ? 'text-violet-400' : 'text-amber-400'
+                isDestructive ? 'text-[#B44332]' : isSafe ? 'text-[#625680]' : 'text-[#B45309]'
               }`} />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white mb-1">{titleMap[confirm.kind]}</h3>
-              <p className="text-[11px] text-slate-300 leading-relaxed whitespace-pre-line font-medium">{descMap[confirm.kind]}</p>
+              <h3 className="font-editorial text-[15px] font-semibold text-[#161614] mb-1">{titleMap[confirm.kind]}</h3>
+              <p className="text-[13px] text-[#57534E] leading-relaxed whitespace-pre-line">{descMap[confirm.kind]}</p>
             </div>
           </div>
         </div>
-        <div className="flex border-t border-white/5">
+        <div className="flex border-t border-[#E6E2D9]">
           <button
             onClick={onCancel}
             disabled={loading}
-            className="flex-1 text-xs font-bold text-slate-300 py-3 hover:bg-white/5 transition-colors disabled:opacity-50 border-r border-white/5"
+            className="flex-1 text-[13px] font-medium text-[#57534E] py-3 hover:bg-[#FAF9F6] transition-colors disabled:opacity-50 border-r border-[#E6E2D9]"
           >
             취소
           </button>
           <button
             onClick={onConfirm}
             disabled={loading}
-            className={`flex-1 text-xs font-bold py-3 transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5 ${
+            className={`flex-1 text-[13px] font-semibold py-3 transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5 ${
               isDestructive
-                ? 'text-red-300 hover:bg-red-500/15'
+                ? 'text-[#B44332] hover:bg-[#FCF5F4]'
                 : isSafe
-                  ? 'text-violet-300 hover:bg-violet-500/15'
-                  : 'text-amber-300 hover:bg-amber-500/15'
+                  ? 'text-[#625680] hover:bg-[#F6F4FA]'
+                  : 'text-[#B45309] hover:bg-[#F4F1EA]'
             }`}
           >
             {loading && <span className="w-3 h-3 rounded-full border-2 border-current/30 border-t-current animate-spin" />}

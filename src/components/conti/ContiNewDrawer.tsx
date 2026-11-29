@@ -228,7 +228,7 @@ export default function ContiNewDrawer({ onClose, onCreated, existingContis }: P
 
         {/* 폼 본문 */}
         <form onSubmit={handleCreate} className="relative flex-1 flex flex-col min-h-0">
-          <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+          <div className="flex-1 overflow-y-auto px-6 py-5 pb-10 space-y-5">
             {errorMsg && (
               <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-rose-500/[0.12] border border-rose-400/30 text-rose-200 text-[13px] font-medium break-keep">
                 <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
@@ -349,7 +349,7 @@ export default function ContiNewDrawer({ onClose, onCreated, existingContis }: P
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#131B2E] border border-white/[0.1] text-[14px] text-[#F8F6F1] [color-scheme:dark] focus:outline-none focus:border-[#F5B942]/55 focus:ring-2 focus:ring-[#F5B942]/15 transition-all tabular-nums"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#FAF9F6] border border-[#E6E2D9] text-[14px] text-[#161614] focus:outline-none focus:border-[#2F483B] transition-all tabular-nums"
               />
             </div>
 

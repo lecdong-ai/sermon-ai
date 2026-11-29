@@ -7,7 +7,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
-  Sparkles,
+  PenTool,
   Package,
   Plus,
   Send,
@@ -70,18 +70,17 @@ export default function DashboardHome({
 
   return (
     <div className="dashboard-home-container fade-in">
-      {/* 1. Welcoming Hero & Quick KPI Bar */}
+      {/* 1. Editorial Hero & Quick KPI Bar */}
       <section className="dash-hero-card">
         <div className="dash-hero-content">
-          <div className="dash-greeting-badge">
-            <span className="pulse-dot" />
-            <span>스마트 목회 관제 데스크</span>
-          </div>
+          <p className="dash-eyebrow">
+            MINISTRY DESK · 사역자 세컨드 브레인
+          </p>
           <h2 className="dash-hero-title">
-            목회의 모든 순간을 잇고 생각을 정리합니다
+            목회의 모든 순간을 잇고, 생각을 차분히 정리합니다.
           </h2>
           <p className="dash-hero-desc">
-            교회학교 공지 발송부터 수련회 참가자 접수, 사역 일정(WBS)과 설교 지식 아카이브까지 원하는 서비스를 바로 실행하세요.
+            부서 공지문 작성부터 수련회 참가자 접수, 사역 일정(WBS)과 설교 자료 보관까지 한눈에 살피고 노션으로 이어가세요.
           </p>
         </div>
 
@@ -121,25 +120,19 @@ export default function DashboardHome({
         </div>
       </section>
 
-      {/* 2. [Promoted Golden Zone] AI Smart Ministry Drafting Studio */}
+      {/* 2. 사역 노트 정리 데스크 */}
       <section className="dashboard-ai-studio-section" ref={assistantRef}>
         <div className="dash-ai-studio-card">
           <div className="dash-ai-studio-header">
             <div className="dash-ai-studio-title-wrap">
               <div className="dash-ai-studio-icon">
-                <Sparkles size={20} />
+                <PenTool size={18} />
               </div>
               <div className="dash-ai-studio-text">
-                <div className="dash-ai-badge-row">
-                  <span className="dash-ai-badge">
-                    <Sparkles size={11} />
-                    <span>스마트 사역 AI 브레인스토밍</span>
-                  </span>
-                  <span className="dash-ai-pill">1초 아웃라인 생성</span>
-                </div>
-                <h3 className="dash-ai-title">오늘 어떤 사역 아이디어를 기획하시겠습니까?</h3>
+                <p className="dash-ai-eyebrow">DRAFTING DESK · PARA 초안 정리</p>
+                <h3 className="dash-ai-title">오늘 어떤 사역 메모를 정리하시겠습니까?</h3>
                 <p className="dash-ai-desc">
-                  설교 본문 구상, 수련회 일정(WBS), 환우 심방 가이드, 찬양 콘티를 즉시 체계화하고 노션에 저장합니다.
+                  설교 본문 구상, 수련회 일정(WBS), 심방 기록, 찬양 콘티를 PARA 구조로 정돈해 노션에 옮겨 담습니다.
                 </p>
               </div>
             </div>
@@ -149,18 +142,18 @@ export default function DashboardHome({
                 type="button"
                 onClick={() => onNavigateTab('ai-assistant')}
                 className="btn-ai-fullscreen"
-                title="전용 AI 사역 기획실 전체화면 열기"
+                title="사역 노트 정리 전체화면 열기"
               >
-                <span>전용 기획실 전체화면</span>
+                <span>전체화면으로 열기</span>
                 <ArrowRight size={13} />
               </button>
               <button
                 type="button"
                 onClick={() => setShowAiAssistant(!showAiAssistant)}
                 className="btn-ai-toggle-compact"
-                title={showAiAssistant ? "기획실 접기" : "기획실 펼치기"}
+                title={showAiAssistant ? "데스크 접기" : "데스크 펼치기"}
               >
-                <span>{showAiAssistant ? '기획실 접기' : '기획실 열기'}</span>
+                <span>{showAiAssistant ? '접기' : '펼치기'}</span>
                 {showAiAssistant ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
               </button>
             </div>
@@ -198,14 +191,14 @@ export default function DashboardHome({
           >
             <div className="card-top">
               <div className="service-icon-box notice">
-                <MessageSquareText size={24} />
+                <MessageSquareText size={22} />
               </div>
-              <span className="service-badge-hot">추천 툴</span>
+              <span className="service-badge-para">소통 · 공지</span>
             </div>
             <div className="card-info">
-              <h4 className="service-title">AI 교회학교 공지문 작성기</h4>
+              <h4 className="service-title">교회학교 공지문 작성기</h4>
               <p className="service-desc">
-                새가족·결석심방·성경학교 등 상황과 대상만 선택하면 카톡·SMS 4종 공지문 즉시 완성!
+                새가족 환영, 결석 심방, 성경학교 등 상황과 대상에 맞는 카톡·SMS 공지문 4종을 차분히 정리합니다.
               </p>
             </div>
             <div className="card-footer-action">
@@ -222,14 +215,14 @@ export default function DashboardHome({
           >
             <div className="card-top">
               <div className="service-icon-box event">
-                <CalendarDays size={24} />
+                <CalendarDays size={22} />
               </div>
-              <span className="service-badge-hot">추천 툴</span>
+              <span className="service-badge-para">행사 · 접수</span>
             </div>
             <div className="card-info">
               <h4 className="service-title">행사 관리 & 참가자 접수</h4>
               <p className="service-desc">
-                성경학교·수련회 참가자 명단 관리, 알레르기 조사, 카톡 초대장 복사 및 당일 출석 체크인
+                성경학교·수련회 참가자 명단 관리, 알레르기 조사, 카톡 초대장 복사 및 당일 출석 체크를 지원합니다.
               </p>
             </div>
             <div className="card-footer-action">
@@ -487,15 +480,10 @@ export default function DashboardHome({
             <Heart size={22} className="heart-nav-icon" />
           </div>
           <div className="support-strip-text">
-            <div className="support-strip-badge-row">
-              <span className="support-strip-badge">
-                <Heart size={11} />
-                <span>100% 영구 무료 사역 지원</span>
-              </span>
-            </div>
-            <h4 className="support-strip-title">사역을 살리는 따뜻한 동행 (파트너 스토어 & 후원)</h4>
+            <p className="support-strip-eyebrow">NON-PROFIT MINISTRY · 비영리 사역 동행</p>
+            <h4 className="support-strip-title">사역을 잇는 따뜻한 동행 (스토어 & 후원 안내)</h4>
             <p className="support-strip-desc">
-              구독료 걱정 없이 평생 무료로 사역하세요. 파트너 스토어 이용과 자발적 후원이 다음 세대 신앙 교육을 지켜줍니다.
+              구독료나 유료 플랜 없이 누구나 자유롭게 사용하실 수 있습니다. 파트너 스토어와 자발적 후원으로 운영됩니다.
             </p>
           </div>
         </div>

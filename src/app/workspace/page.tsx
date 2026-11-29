@@ -38,11 +38,11 @@ const ShortsScriptSection = dynamic(() => import('@/components/ShortsScriptSecti
 const WorkspaceSidebar = dynamic(() => import('@/components/WorkspaceSidebar'), { ssr: false })
 
 const TABS = [
-  { id: 'summary', label: '📄 요약' },
-  { id: 'groupDiscussion', label: '💬 나눔' },
-  { id: 'cardNews', label: '🎴 카드뉴스' },
-  { id: 'sermonScript', label: '🎙️ 유튜브 설교대본' },
-  { id: 'shortsScript', label: '📱 유튜브 쇼츠대본' },
+  { id: 'summary', label: '설교 요약' },
+  { id: 'groupDiscussion', label: '나눔 질문' },
+  { id: 'cardNews', label: '카드뉴스' },
+  { id: 'sermonScript', label: '유튜브 설교대본' },
+  { id: 'shortsScript', label: '유튜브 쇼츠대본' },
 ]
 
 const WORKFLOW_PREVIEWS = [
@@ -415,7 +415,7 @@ function WorkspacePage() {
       return (
         <GenerateButton
           itemId={tabId as GenerationItem}
-          label={TABS.find((t) => t.id === tabId)?.label.replace(/^[^\s]+\s/, '') || ''}
+          label={TABS.find((t) => t.id === tabId)?.label || ''}
           status={status}
           error={state?.error}
           onGenerate={handleGenerate}

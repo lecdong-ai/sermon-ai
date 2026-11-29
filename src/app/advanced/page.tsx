@@ -93,10 +93,10 @@ export default function AdvancedDashboardPage() {
   // ── New user detection ──
   if (loading) {
     return (
-      <div className="min-h-full flex items-center justify-center">
+      <div className="min-h-full flex items-center justify-center bg-[#FAF9F6]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 text-indigo-400 animate-spin" />
-          <p className="text-[12px] text-slate-500 font-bold">대시보드 로딩 중...</p>
+          <Loader2 className="w-7 h-7 text-[#2F483B] animate-spin" />
+          <p className="text-[13px] text-[#57534E] font-medium">연구실을 불러오는 중...</p>
         </div>
       </div>
     )
@@ -137,62 +137,51 @@ export default function AdvancedDashboardPage() {
   }
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto scrollbar-thin pb-12">
-      {/* 백그라운드 테크니컬 파티클 구형 렌더링 */}
-      <div className="absolute inset-x-0 top-0 h-[700px] pointer-events-none overflow-hidden z-0 bg-radial-glow opacity-60" />
-
-      <div className="max-w-[1200px] mx-auto px-6 py-8 space-y-10 w-full relative z-10">
-        {/* ─── 1. AI Search Experience (Ask Bunker 목양) ─── */}
-        <section className="relative glass-dark p-8 rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
-          {/* 글로잉 내부 장식 */}
-          <div className="absolute top-[-50px] right-[-50px] w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="max-w-2xl mx-auto text-center space-y-6">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-bold">
-              <Sparkles className="w-3 h-3 text-indigo-400 animate-bounce" />
-              Bunker 목양 Cognitive Search
-            </div>
-            
-            <div className="space-y-2">
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">지능형 말씀 사역 탐색</h3>
-              <p className="text-xs text-slate-500 font-medium">
-                키워드 검색을 넘어 인공지능에게 설교 준비에 필요한 데이터 분석을 직접 질문해 보세요.
+    <div className="flex flex-col h-full overflow-y-auto scrollbar-thin pb-14 bg-[#FAF9F6] text-[#161614] break-keep">
+      <div className="max-w-[1140px] mx-auto px-6 py-8 space-y-8 w-full">
+        {/* ─── 1. Editorial Search Masthead ─── */}
+        <section className="bg-white p-6 sm:p-8 rounded-md border border-[#E6E2D9]">
+          <div className="max-w-2xl mx-auto text-center space-y-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C877E]">
+              SERMON ARCHIVE SEARCH · 말씀 자료 검색
+            </p>
+            <div className="space-y-1.5">
+              <h2 className="font-editorial text-2xl sm:text-[1.85rem] font-medium text-[#161614] tracking-tight">
+                설교와 본문 연구를 한곳에서 찾습니다
+              </h2>
+              <p className="text-[13.5px] text-[#57534E]">
+                지난 설교의 본문, 핵심 메시지, 주제 키워드를 입력해 관련 기록을 바로 열어보세요.
               </p>
             </div>
 
-            {/* ChatGPT 스타일 인풋창 */}
-            <div className="relative group">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl blur opacity-25 group-focus-within:opacity-50 transition duration-500" />
-              <div className="relative flex items-center bg-[#070b18] rounded-2xl border border-white/5 overflow-hidden">
-                <Search className="w-5 h-5 text-slate-500 ml-4 shrink-0" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Bunker 목양에게 물어보세요: '은혜에 관한 로마서 설교 중 요약본이 완성된 것들만 보여줘...'"
-                  className="w-full bg-transparent text-[14px] text-slate-100 placeholder:text-slate-600 outline-none px-4 py-4 font-medium"
-                />
-                {searchQuery && (
-                  <button 
-                    onClick={() => setSearchQuery('')}
-                    className="p-1 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white mr-2"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
+            <div className="relative flex items-center bg-[#FAF9F6] rounded-md border border-[#E6E2D9] focus-within:border-[#161614] transition-colors overflow-hidden">
+              <Search className="w-4 h-4 text-[#8C877E] ml-4 shrink-0" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="본문(예: 로마서), 주제(예: 은혜), 설교 제목으로 검색..."
+                className="w-full bg-transparent text-[14px] text-[#161614] placeholder:text-[#8C877E] outline-none px-3.5 py-3"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="p-1.5 rounded hover:bg-[#EAE5DA] text-[#8C877E] hover:text-[#161614] mr-2"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
-            {/* 추천 칩 리스트 */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               {SUGGESTION_CHIPS.map(chip => (
                 <button
                   key={chip.label}
                   onClick={() => setSearchQuery(chip.query)}
-                  className={`text-[11px] px-3.5 py-1.5 rounded-xl border transition-all duration-300 font-semibold ${
+                  className={`text-[12px] px-3 py-1 rounded-md border transition-colors font-medium ${
                     searchQuery === chip.query
-                      ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/25'
-                      : 'bg-white/5 hover:bg-white/10 border-white/5 text-slate-400 hover:text-white'
+                      ? 'bg-[#161614] border-[#161614] text-white'
+                      : 'bg-[#FAF9F6] hover:bg-[#F4F1EA] border-[#E6E2D9] text-[#57534E] hover:text-[#161614]'
                   }`}
                 >
                   {chip.label}
@@ -202,140 +191,130 @@ export default function AdvancedDashboardPage() {
           </div>
         </section>
 
-        {/* ─── 2. Dashboard Insights (A1-A3: Pipeline, Activity, AI) ─── */}
-        <div className="space-y-5">
-          <PipelineVisualization projects={projects} />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <ActivityFeed projects={projects} />
-            <SmartRecommendations projects={projects} />
-          </div>
-        </div>
-
-        {/* ─── 3. Ministry Constellation (실시간 데이터 + 시간 스크럽) ─── */}
-        <section className="space-y-3">
-          <div className="flex items-center justify-between">
+        {/* ─── 2. Sermon Cards Section ─── */}
+        <section id="sermon-cards" className="space-y-4 scroll-mt-6">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E6E2D9]">
             <div className="flex items-center gap-2">
-              <Network className="w-5 h-5 text-purple-400" />
-              <h2 className="text-xs font-extrabold uppercase tracking-widest text-slate-500">사역의 별자리</h2>
-              <span className="text-[10px] text-slate-600 font-medium">· Ministry Constellation</span>
+              <Archive className="w-4 h-4 text-[#2F483B]" />
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">설교 자료 서재</h2>
             </div>
-            <span className="text-[10px] text-slate-600 font-medium">별을 클릭하면 아래 설교가 필터링됩니다 · 슬라이더로 시간을 이동하세요</span>
-          </div>
-
-          <MinistryConstellation
-            onSelectNode={(term) => {
-              setSearchQuery(term)
-              // Scroll to cards
-              setTimeout(() => {
-                document.getElementById('sermon-cards')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              }, 100)
-            }}
-          />
-        </section>
-
-        {/* ─── 4. Sermon Cards Section ─── */}
-        <section id="sermon-cards" className="space-y-5 scroll-mt-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Archive className="w-5 h-5 text-indigo-400" />
-              <h2 className="text-xs font-extrabold uppercase tracking-widest text-slate-500">설교 자료 카드</h2>
-            </div>
-            <span className="text-xs text-slate-500 font-bold">
-              {filteredSermons.length}개의 정렬 결과
+            <span className="text-[12.5px] text-[#8C877E] font-medium tabular-nums">
+              {filteredSermons.length}편
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredSermons.map(sermon => {
+          {filteredSermons.length === 0 ? (
+            <div className="rounded-xl bg-white border border-[#E6E2D9] p-12 text-center space-y-3">
+              <p className="font-editorial text-base font-medium text-[#161614]">
+                {searchQuery ? `"${searchQuery}"에 해당하는 설교 자료가 없습니다` : '아직 등록된 설교 자료가 없습니다'}
+              </p>
+              <p className="text-xs text-[#57534E]">
+                {searchQuery
+                  ? '다른 성경 본문이나 주제 키워드로 검색하거나 필터를 초기화해 보세요.'
+                  : '새 설교 프로젝트를 완료하면 이곳 서재에 자동으로 정리됩니다.'}
+              </p>
+              <div className="pt-1 flex items-center justify-center gap-2">
+                {searchQuery ? (
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    className="px-4 py-2 rounded-lg bg-[#F4F1EA] hover:bg-[#EAE5DA] border border-[#E6E2D9] text-xs font-medium text-[#161614] transition-colors"
+                  >
+                    전체 보기
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => router.push('/advanced/projects/new')}
+                    className="px-4 py-2 rounded-lg bg-[#2F483B] hover:bg-[#23382D] text-white text-xs font-medium transition-colors"
+                  >
+                    새 설교 시작하기
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredSermons.map(sermon => {
               const tone = getEmotionalTone(sermon)
               const theme = sermon.themeNames[0] || '은혜'
               return (
-                <div
+                <article
                   key={sermon.id}
-                  className="group relative rounded-2xl glass-dark border border-white/5 p-6 space-y-4 hover:border-indigo-500/30 transition-all duration-500 flex flex-col justify-between min-h-[300px]"
-                  style={{
-                    boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.4)'
-                  }}
+                  className="group rounded-md bg-white border border-[#E6E2D9] hover:border-[#CFC9BD] p-5 space-y-4 transition-colors flex flex-col justify-between min-h-[280px]"
                 >
                   <div className="space-y-3">
-                    {/* 상단 메타 정보 */}
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-slate-500">{sermon.sermonDate}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11.5px] font-medium text-[#8C877E] tabular-nums">{sermon.sermonDate}</span>
                       {sermon.seriesName && (
-                        <span className="text-[9px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-bold">
+                        <span className="text-[10.5px] px-2 py-0.5 rounded bg-[#F4F1EA] text-[#57534E] border border-[#E6E2D9] font-medium">
                           {sermon.seriesName}
                         </span>
                       )}
                     </div>
 
-                    {/* 타이틀 및 성경 구절 */}
-                    <div className="space-y-1">
-                      <h3 className="text-[16px] font-bold text-white group-hover:text-indigo-400 transition-colors leading-snug">
+                    <div className="space-y-1.5">
+                      <h3 className="font-editorial text-[16.5px] font-semibold text-[#161614] group-hover:text-[#2F483B] transition-colors leading-snug">
                         {sermon.title}
                       </h3>
-                      <div className="inline-block text-[11px] font-extrabold text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded">
+                      <div className="inline-block text-[11.5px] font-medium text-[#2F483B] bg-[#F2F6F4] border border-[#CFE0D6] px-2 py-0.5 rounded">
                         {sermon.passage}
                       </div>
                     </div>
 
-                    {/* 설교 요약 */}
-                    <p className="text-[12px] text-slate-400 leading-relaxed line-clamp-3 font-medium">
+                    <p className="text-[13px] text-[#57534E] leading-relaxed line-clamp-3">
                       {sermon.coreMessage}
                     </p>
                   </div>
 
-                  {/* 🚨 AI 생성 메타데이터 태그 (Theme, Tone, Audience, Keywords) */}
-                  <div className="space-y-3 pt-4 border-t border-white/5">
-                    <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-500 font-bold">
+                  <div className="space-y-3 pt-4 border-t border-[#EFECE5]">
+                    <div className="grid grid-cols-2 gap-1.5 text-[11.5px] text-[#57534E]">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-slate-600">주제:</span>
-                        <span className="text-purple-300 font-extrabold">{theme}</span>
+                        <span className="text-[#8C877E]">주제:</span>
+                        <span className="text-[#161614] font-medium">{theme}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-slate-600">감정 톤:</span>
-                        <span className="text-emerald-300 font-extrabold">{tone}</span>
+                        <span className="text-[#8C877E]">어조:</span>
+                        <span className="text-[#161614] font-medium">{tone}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-slate-600">회중:</span>
-                        <span className="text-blue-300 font-extrabold">{Array.isArray(sermon.audience) ? sermon.audience.join(', ') : (sermon.audience || '')}</span>
+                        <span className="text-[#8C877E]">회중:</span>
+                        <span className="text-[#161614] font-medium truncate">{Array.isArray(sermon.audience) ? sermon.audience.join(', ') : (sermon.audience || '')}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-slate-600">키워드:</span>
-                        <span className="text-amber-300 font-extrabold truncate">{sermon.tagNames.slice(0, 2).join(', ')}</span>
+                        <span className="text-[#8C877E]">태그:</span>
+                        <span className="text-[#161614] font-medium truncate">{sermon.tagNames.slice(0, 2).join(', ')}</span>
                       </div>
                     </div>
 
-                    {/* AI Action Panel (Hover Slide-Up / Grid Action buttons) */}
-                    <div className="pt-2">
-                      <div className="text-[9px] font-extrabold uppercase tracking-widest text-slate-600 mb-1.5">AI Action Panel</div>
-                      <div className="grid grid-cols-3 gap-1">
+                    <div className="pt-1">
+                      <div className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#8C877E] mb-1.5">사역 자료 정리</div>
+                      <div className="grid grid-cols-3 gap-1.5">
                         <button
                           onClick={() => handleAiAction(sermon, 'summary')}
-                          className="flex items-center justify-center gap-1 py-1.5 rounded-lg bg-white/5 hover:bg-indigo-600 text-[10px] text-slate-400 hover:text-white transition-all font-bold"
-                          title="설교 요약서 생성"
+                          className="flex items-center justify-center gap-1 py-1.5 rounded bg-[#FAF9F6] hover:bg-[#161614] border border-[#E6E2D9] text-[11px] text-[#57534E] hover:text-white transition-colors font-medium"
+                          title="설교 요약서 정리"
                         >
                           <FileCheck className="w-3 h-3" />
                           <span>요약</span>
                         </button>
                         <button
                           onClick={() => handleAiAction(sermon, 'questions')}
-                          className="flex items-center justify-center gap-1 py-1.5 rounded-lg bg-white/5 hover:bg-purple-600 text-[10px] text-slate-400 hover:text-white transition-all font-bold"
-                          title="소그룹 질문 생성"
+                          className="flex items-center justify-center gap-1 py-1.5 rounded bg-[#FAF9F6] hover:bg-[#161614] border border-[#E6E2D9] text-[11px] text-[#57534E] hover:text-white transition-colors font-medium"
+                          title="소그룹 질문 정리"
                         >
                           <Users className="w-3 h-3" />
                           <span>질문</span>
                         </button>
                         <button
                           onClick={() => handleAiAction(sermon, 'cardnews')}
-                          className="flex items-center justify-center gap-1 py-1.5 rounded-lg bg-white/5 hover:bg-pink-600 text-[10px] text-slate-400 hover:text-white transition-all font-bold"
-                          title="카드뉴스 템플릿 생성"
+                          className="flex items-center justify-center gap-1 py-1.5 rounded bg-[#FAF9F6] hover:bg-[#161614] border border-[#E6E2D9] text-[11px] text-[#57534E] hover:text-white transition-colors font-medium"
+                          title="카드뉴스 구성안"
                         >
-                          <Sparkles className="w-3 h-3" />
+                          <FileText className="w-3 h-3" />
                           <span>카드</span>
                         </button>
                         <button
                           onClick={() => handleAiAction(sermon, 'shorts')}
-                          className="flex items-center justify-center gap-1 py-1.5 rounded-lg bg-white/5 hover:bg-blue-600 text-[10px] text-slate-400 hover:text-white transition-all font-bold"
+                          className="flex items-center justify-center gap-1 py-1.5 rounded bg-[#FAF9F6] hover:bg-[#161614] border border-[#E6E2D9] text-[11px] text-[#57534E] hover:text-white transition-colors font-medium"
                           title="유튜브 쇼츠 대본"
                         >
                           <Globe className="w-3 h-3" />
@@ -343,8 +322,8 @@ export default function AdvancedDashboardPage() {
                         </button>
                         <button
                           onClick={() => handleAiAction(sermon, 'guide')}
-                          className="flex items-center justify-center gap-1 py-1.5 rounded-lg bg-white/5 hover:bg-emerald-600 text-[10px] text-slate-400 hover:text-white transition-all font-bold"
-                          title="토론 가이드 생성"
+                          className="flex items-center justify-center gap-1 py-1.5 rounded bg-[#FAF9F6] hover:bg-[#161614] border border-[#E6E2D9] text-[11px] text-[#57534E] hover:text-white transition-colors font-medium"
+                          title="토론 가이드"
                         >
                           <BookOpen className="w-3 h-3" />
                           <span>가이드</span>
@@ -352,70 +331,86 @@ export default function AdvancedDashboardPage() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </article>
               )
             })}
-          </div>
+            </div>
+          )}
         </section>
 
+        {/* ─── 3. Ministry Constellation (Obsidian Knowledge Graph) ─── */}
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E6E2D9]">
+            <div className="flex items-center gap-2">
+              <Network className="w-4 h-4 text-[#2F483B]" />
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">사역 지식 연결망</h2>
+            </div>
+            <span className="text-[12px] text-[#8C877E]">노드를 클릭하면 위 설교 목록이 필터링됩니다</span>
+          </div>
+
+          <MinistryConstellation
+            onSelectNode={(term) => {
+              setSearchQuery(term)
+              setTimeout(() => {
+                document.getElementById('sermon-cards')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }, 100)
+            }}
+          />
+        </section>
       </div>
 
-      {/* ─── AI Generation Modal ─── */}
+      {/* ─── Editorial Output Modal ─── */}
       {activeActionSermon && activeActionType && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#03050c]/80 backdrop-blur-md">
-          <div className="relative w-full max-w-2xl rounded-3xl glass-dark border border-white/10 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto scrollbar-thin">
-            {/* 닫기 버튼 */}
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#161614]/40 backdrop-blur-[2px]">
+          <div className="relative w-full max-w-2xl rounded-md bg-white border border-[#E6E2D9] shadow-xl p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto scrollbar-thin">
             <button
               onClick={() => {
                 setActiveActionSermon(null)
                 setActiveActionType(null)
               }}
-              className="absolute top-4 right-4 p-1.5 rounded-xl hover:bg-white/5 text-slate-400 hover:text-white transition-colors"
+              className="absolute top-4 right-4 p-1.5 rounded-md hover:bg-[#FAF9F6] text-[#8C877E] hover:text-[#161614] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
-            {/* 헤더 */}
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
-                <BrainCircuit className="w-5 h-5 text-indigo-400 animate-pulse" />
+            <div className="flex items-center gap-3 pb-4 border-b border-[#E6E2D9]">
+              <div className="w-10 h-10 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center">
+                <BookOpen className="w-5 h-5 text-[#2F483B]" />
               </div>
               <div>
-                <h4 className="text-[17px] font-bold text-white">Bunker 목양 컨텐츠 생성</h4>
-                <p className="text-[11px] text-slate-500 font-semibold">{activeActionSermon.title} · {activeActionSermon.passage}</p>
+                <h4 className="font-editorial text-[17px] font-semibold text-[#161614]">설교 자료 초안</h4>
+                <p className="text-[12.5px] text-[#57534E]">{activeActionSermon.title} · {activeActionSermon.passage}</p>
               </div>
             </div>
 
-            {/* 출력 화면 */}
-            <div className="bg-[#060a17] border border-white/5 rounded-2xl p-5 min-h-[250px] relative overflow-hidden flex flex-col justify-center">
+            <div className="bg-[#FAF9F6] border border-[#E6E2D9] rounded-md p-5 min-h-[240px] flex flex-col justify-center">
               {generating ? (
-                <div className="flex flex-col items-center justify-center space-y-4">
-                  <Loader2 className="w-8 h-8 text-indigo-400 animate-spin" />
+                <div className="flex flex-col items-center justify-center space-y-3">
+                  <Loader2 className="w-7 h-7 text-[#2F483B] animate-spin" />
                   <div className="text-center">
-                    <p className="text-[13px] font-bold text-slate-300">인공지능 가공 엔진 작동 중</p>
-                    <p className="text-[10.5px] text-slate-500">본문 문맥을 토대로 최적의 산출물을 조율하고 있습니다...</p>
+                    <p className="text-[13.5px] font-medium text-[#161614]">본문과 대지를 바탕으로 정리하고 있습니다</p>
+                    <p className="text-[12px] text-[#8C877E]">잠시만 기다려 주세요...</p>
                   </div>
                 </div>
               ) : (
-                <pre className="text-slate-300 text-xs sm:text-[13px] font-medium leading-relaxed font-sans whitespace-pre-wrap select-all">
+                <pre className="text-[#161614] text-[13.5px] leading-relaxed font-sans whitespace-pre-wrap select-all">
                   {modalOutput}
                 </pre>
               )}
             </div>
 
-            {/* 풋버튼 */}
             {!generating && (
               <div className="flex items-center justify-between pt-2">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-semibold">
-                  <ThumbsUp className="w-3.5 h-3.5 text-indigo-400" />
-                  텍스트를 드래그하거나 복사하여 즉시 활용할 수 있습니다.
+                <div className="flex items-center gap-1.5 text-[12px] text-[#57534E]">
+                  <ThumbsUp className="w-3.5 h-3.5 text-[#2F483B]" />
+                  텍스트를 복사해 주보나 노션에 바로 붙여넣으세요.
                 </div>
                 <button
                   onClick={() => {
                     navigator.clipboard.writeText(modalOutput)
                     alert('클립보드에 복사되었습니다.')
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[12px] shadow-lg shadow-indigo-600/15 transition-all"
+                  className="px-5 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white font-medium text-[13px] transition-colors"
                 >
                   클립보드 복사
                 </button>

@@ -54,39 +54,35 @@ export default function InspirationStrip({ totalNotes, weeklyCount, streak, last
           : `${Math.floor(lastGap / (60 * 24))}일 전`
 
   return (
-    <div className="relative shrink-0 border-b border-white/5 bg-[#04060f]/70 backdrop-blur-md">
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-indigo-500/5 via-transparent to-emerald-500/5" />
-      <div className="relative flex items-center gap-4 px-5 py-2.5">
-        <div className="flex items-center gap-2 min-w-0 flex-1">
-          <div className="relative shrink-0">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500/30 to-emerald-500/20 border border-white/10 flex items-center justify-center">
-              <span className="text-[11px] text-indigo-300">✦</span>
-            </div>
-            <div className="absolute inset-0 rounded-lg animate-pulse-dot bg-indigo-500/10" />
+    <div className="relative shrink-0 border-b border-[#E6E2D9] bg-white">
+      <div className="relative flex items-center gap-4 px-5 py-3">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
+          <div className="w-7 h-7 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center shrink-0">
+            <span className="text-[11px] text-[#2F483B] font-semibold">말씀</span>
           </div>
           {verse ? (
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-indigo-400/80 uppercase tracking-widest">오늘의 말씀</p>
-              <p className="text-xs text-slate-300 truncate font-medium leading-snug">
-                <span className="text-slate-100">&ldquo;{verse.text}&rdquo;</span>
-                <span className="text-slate-500 ml-1.5">— {verse.ref}</span>
+              <p className="text-[10.5px] font-semibold text-[#8C877E] uppercase tracking-[0.1em]">오늘의 말씀</p>
+              <p className="text-[13px] text-[#57534E] truncate leading-snug">
+                <span className="text-[#161614] font-medium">&ldquo;{verse.text}&rdquo;</span>
+                <span className="text-[#8C877E] ml-1.5">— {verse.ref}</span>
               </p>
             </div>
           ) : (
-            <div className="h-3 w-48 rounded bg-white/5 animate-pulse" />
+            <div className="h-3 w-48 rounded bg-[#F4F1EA] animate-pulse" />
           )}
         </div>
 
-        <div className="flex items-center gap-1 text-[10px] shrink-0">
-          <Stat label="전체" value={totalNotes} unit="개" color="text-slate-300" />
+        <div className="flex items-center gap-2 text-[11px] shrink-0">
+          <Stat label="전체" value={totalNotes} unit="편" color="text-[#161614]" />
           <Divider />
-          <Stat label="이번 주" value={weeklyCount} unit="회" color="text-emerald-400" pulse />
+          <Stat label="이번 주" value={weeklyCount} unit="회" color="text-[#2F483B]" />
           <Divider />
-          <Stat label="연속" value={streak} unit="일" color="text-amber-400" icon={Flame} />
+          <Stat label="연속" value={streak} unit="일" color="text-[#B45309]" icon={Flame} />
           <Divider />
           <div className="text-right min-w-[80px]">
-            <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">마지막 통찰</p>
-            <p className="text-[11px] text-slate-300 font-bold">{lastLabel}</p>
+            <p className="text-[10px] text-[#8C877E] font-medium">마지막 기록</p>
+            <p className="text-[12px] text-[#161614] font-semibold">{lastLabel}</p>
           </div>
         </div>
       </div>
@@ -94,19 +90,19 @@ export default function InspirationStrip({ totalNotes, weeklyCount, streak, last
   )
 }
 
-function Stat({ label, value, unit, color, pulse, icon: Icon }: { label: string; value: number; unit: string; color: string; pulse?: boolean; icon?: React.ComponentType<{ className?: string }> }) {
+function Stat({ label, value, unit, color, icon: Icon }: { label: string; value: number; unit: string; color: string; pulse?: boolean; icon?: React.ComponentType<{ className?: string }> }) {
   return (
-    <div className="text-right px-1">
-      <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">{label}</p>
-      <p className={`text-sm font-bold ${color} flex items-center justify-end gap-0.5`}>
+    <div className="text-right px-1.5">
+      <p className="text-[10px] text-[#8C877E] font-medium">{label}</p>
+      <p className={`text-sm font-semibold ${color} flex items-center justify-end gap-0.5 tabular-nums`}>
         {Icon && <Icon className="w-3 h-3" />}
-        <span className={pulse ? 'tabular-nums' : 'tabular-nums'}>{value}</span>
-        <span className="text-[9px] text-slate-500 font-bold">{unit}</span>
+        <span>{value}</span>
+        <span className="text-[10px] text-[#8C877E] font-normal">{unit}</span>
       </p>
     </div>
   )
 }
 
 function Divider() {
-  return <div className="w-px h-6 bg-white/5 mx-1" />
+  return <div className="w-px h-6 bg-[#E6E2D9] mx-0.5" />
 }

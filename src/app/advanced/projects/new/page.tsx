@@ -46,17 +46,17 @@ const StepIndicator = ({ step, current, label }: { step: number; current: number
   const isActive = step === current
   return (
     <div className="flex items-center gap-3">
-      <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold transition-all duration-300 ${
+      <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-semibold transition-all duration-200 ${
         isActive
-          ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/25'
+          ? 'bg-[#2F483B] text-white'
           : isComplete
-          ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-          : 'bg-white/5 text-slate-600 border border-white/5'
+          ? 'bg-[#2F483B]/15 text-[#2F483B] border border-[#2F483B]/30'
+          : 'bg-[#F4F1EA] text-[#8C877E] border border-[#E6E2D9]'
       }`}>
         {isComplete ? <Check className="w-4 h-4" /> : step}
       </div>
-      <span className={`text-sm font-bold transition-colors ${
-        isActive ? 'text-white' : isComplete ? 'text-emerald-400' : 'text-slate-600'
+      <span className={`text-xs font-semibold transition-colors ${
+        isActive ? 'text-[#161614]' : isComplete ? 'text-[#2F483B]' : 'text-[#8C877E]'
       }`}>
         {label}
       </span>
@@ -387,34 +387,31 @@ export default function NewProjectPage() {
   }
 
   return (
-    <div className="min-h-full pb-20">
-      <div className="max-w-[1100px] mx-auto px-6 py-8 space-y-10">
+    <div className="min-h-full pb-20 bg-[#FAF9F6] text-[#161614]">
+      <div className="max-w-[1100px] mx-auto px-6 py-8 space-y-8">
 
         {/* ── Page Header ── */}
-        <div className="flex items-end justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E6E2D9] pb-6">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-400 animate-pulse" />
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">새 설교 프로젝트</span>
-            </div>
-            <h1 className="text-2xl font-extrabold text-white tracking-tight">
+            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8C877E]">New Sermon Project</span>
+            <h1 className="font-editorial text-3xl font-semibold text-[#161614] tracking-tight">
               새 설교 프로젝트
             </h1>
-            <p className="text-[13px] text-slate-500 font-medium">
+            <p className="text-sm text-[#57534E]">
               성경 본문을 선택하고 새로운 설교 프로젝트를 시작하세요
             </p>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => router.push('/advanced/projects/expository/new')}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold text-amber-300 hover:text-amber-200 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-[#2F483B] bg-[#F4F1EA] hover:bg-[#EAE5DA] border border-[#E6E2D9] transition-all"
             >
               <BookOpen className="w-3.5 h-3.5" />
               성경 한 권 강해
             </button>
             <button
               onClick={() => router.push('/advanced/projects')}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-[12px] font-bold text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition-all"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-[#57534E] hover:text-[#161614] bg-white hover:bg-[#F4F1EA] border border-[#E6E2D9] transition-all"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               목록으로
@@ -425,47 +422,45 @@ export default function NewProjectPage() {
         {/* ── Progress Steps ── */}
         <div className="flex items-center gap-8 px-1">
           <StepIndicator step={1} current={1} label="본문 선택" />
-          <div className="flex-1 h-px bg-white/5" />
+          <div className="flex-1 h-px bg-[#E6E2D9]" />
           <StepIndicator step={2} current={1} label="기본 정보" />
-          <div className="flex-1 h-px bg-white/5" />
+          <div className="flex-1 h-px bg-[#E6E2D9]" />
           <StepIndicator step={3} current={1} label="생성" />
         </div>
 
         {/* ════════════════════════════════════════════ */}
         {/* STEP 1: 성경 본문 선택 */}
         {/* ════════════════════════════════════════════ */}
-        <section className="relative glass-dark rounded-3xl border border-white/5 p-6 sm:p-8 space-y-7 overflow-hidden">
-          <div className="absolute top-[-60px] right-[-60px] w-40 h-40 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-
+        <section className="bg-white rounded-xl border border-[#E6E2D9] p-6 sm:p-8 space-y-7 shadow-xs">
           {/* Section Header */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-sm font-bold text-white shadow-lg shadow-indigo-600/20">
+            <div className="w-8 h-8 rounded-lg bg-[#2F483B] flex items-center justify-center text-xs font-semibold text-white">
               1
             </div>
             <div>
-              <h2 className="text-base font-extrabold text-white">성경 본문 선택</h2>
-              <p className="text-[11px] text-slate-500 font-medium">설교할 말씀의 책과 장, 절을 선택하세요</p>
+              <h2 className="font-editorial text-lg font-semibold text-[#161614]">성경 본문 선택</h2>
+              <p className="text-xs text-[#57534E]">설교할 말씀의 책과 장, 절을 선택하세요</p>
             </div>
           </div>
 
           {/* 구약/신약 Tabs */}
-          <div className="flex gap-1.5 bg-[#050a18] rounded-xl p-1 border border-white/5 w-fit">
+          <div className="flex gap-1 bg-[#F4F1EA] rounded-lg p-1 border border-[#E6E2D9] w-fit">
             <button
               onClick={() => { setTestament('OT'); setSelectedBook(null) }}
-              className={`px-5 py-1.5 rounded-lg text-[12px] font-bold transition-all ${
+              className={`px-4 py-1.5 rounded-md text-xs font-medium transition-all ${
                 testament === 'OT'
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                  : 'text-slate-500 hover:text-slate-300'
+                  ? 'bg-white text-[#161614] border border-[#E6E2D9] shadow-xs'
+                  : 'text-[#57534E] hover:text-[#161614]'
               }`}
             >
               구약 (39권)
             </button>
             <button
               onClick={() => { setTestament('NT'); setSelectedBook(null) }}
-              className={`px-5 py-1.5 rounded-lg text-[12px] font-bold transition-all ${
+              className={`px-4 py-1.5 rounded-md text-xs font-medium transition-all ${
                 testament === 'NT'
-                  ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                  : 'text-slate-500 hover:text-slate-300'
+                  ? 'bg-white text-[#161614] border border-[#E6E2D9] shadow-xs'
+                  : 'text-[#57534E] hover:text-[#161614]'
               }`}
             >
               신약 (27권)
@@ -474,7 +469,7 @@ export default function NewProjectPage() {
 
           {/* Book Grid */}
           <div className="space-y-2.5">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">성경 권 선택</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C877E]">성경 권 선택</span>
             <div className="grid grid-cols-7 sm:grid-cols-8 md:grid-cols-10 gap-1.5">
               {books.map(book => {
                 const isSelected = selectedBook?.id === book.id
@@ -483,20 +478,19 @@ export default function NewProjectPage() {
                     key={book.id}
                     onClick={() => setSelectedBook(isSelected ? null : book)}
                     className={`
-                      relative group px-1 py-2 rounded-xl text-[12px] font-bold transition-all duration-200
+                      relative group px-1 py-2 rounded-lg text-xs font-medium transition-all duration-150
                       ${isSelected
-                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 border border-indigo-500'
-                        : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-slate-200 border border-transparent hover:border-white/10'
+                        ? 'bg-[#2F483B] text-white border border-[#2F483B]'
+                        : 'bg-[#FAF9F6] text-[#57534E] hover:bg-[#F4F1EA] hover:text-[#161614] border border-[#E6E2D9]'
                       }
                     `}
                     title={book.name}
                   >
-                    <span className="block text-[13px]">{book.abbr}</span>
-                    <span className="block text-[8px] opacity-50 mt-0.5">{book.chapters}장</span>
+                    <span className="block text-xs font-semibold">{book.abbr}</span>
+                    <span className="block text-[9px] opacity-70 mt-0.5">{book.chapters}장</span>
                     {/* Tooltip on hover */}
-                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 rounded-lg bg-[#0c1025] border border-white/10 text-[11px] text-slate-200 font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl z-20">
+                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-1 rounded-md bg-[#161614] text-[11px] text-white font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md z-20">
                       {book.name}
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#0c1025]" />
                     </div>
                   </button>
                 )
@@ -508,13 +502,13 @@ export default function NewProjectPage() {
           {selectedBook && (
             <div className="animate-fade-in space-y-5">
               {/* Selected Book Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-[13px] font-bold">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#2F483B]/10 border border-[#2F483B]/25 text-[#2F483B] text-xs font-semibold">
                 <BookOpen className="w-4 h-4" />
                 {selectedBook.name}
-                <span className="text-slate-500 font-medium">· {selectedBook.chapters}장</span>
+                <span className="text-[#57534E] font-medium">· {selectedBook.chapters}장</span>
                 <button
                   onClick={() => setSelectedBook(null)}
-                  className="ml-1 p-0.5 rounded hover:bg-white/10 text-slate-500 hover:text-white transition-colors"
+                  className="ml-1 p-0.5 rounded hover:bg-[#2F483B]/10 text-[#57534E] hover:text-[#161614] transition-colors"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -523,7 +517,7 @@ export default function NewProjectPage() {
               {/* Chapter & Verse Inputs */}
               <div className="flex flex-wrap items-end gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#8C877E] flex items-center gap-1">
                     <Hash className="w-3 h-3" />
                     장
                   </label>
@@ -534,11 +528,11 @@ export default function NewProjectPage() {
                     value={chapter}
                     onChange={e => setChapter(e.target.value.replace(/\D/g, '').slice(0, 3))}
                     placeholder={`1-${selectedBook.chapters}`}
-                    className="w-20 text-[13px] bg-[#0c1020] border border-white/5 rounded-xl px-3 py-2 text-slate-200 placeholder:text-slate-600 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all font-medium"
+                    className="w-20 text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-3 py-2 text-[#161614] placeholder:text-[#8C877E] outline-none focus:border-[#2F483B] transition-all font-medium"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#8C877E] flex items-center gap-1">
                     <span className="w-3 h-3 flex items-center justify-center text-[9px]">시</span>
                     절 (시작)
                   </label>
@@ -548,14 +542,14 @@ export default function NewProjectPage() {
                     value={verseStart}
                     onChange={e => setVerseStart(e.target.value.replace(/\D/g, '').slice(0, 3))}
                     placeholder="1"
-                    className="w-20 text-[13px] bg-[#0c1020] border border-white/5 rounded-xl px-3 py-2 text-slate-200 placeholder:text-slate-600 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all font-medium"
+                    className="w-20 text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-3 py-2 text-[#161614] placeholder:text-[#8C877E] outline-none focus:border-[#2F483B] transition-all font-medium"
                   />
                 </div>
-                <div className="flex items-center text-slate-600 pb-2">
+                <div className="flex items-center text-[#8C877E] pb-2">
                   <span className="text-lg">~</span>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#8C877E] flex items-center gap-1">
                     <span className="w-3 h-3 flex items-center justify-center text-[9px]">시</span>
                     절 (끝)
                   </label>
@@ -565,19 +559,19 @@ export default function NewProjectPage() {
                     value={verseEnd}
                     onChange={e => setVerseEnd(e.target.value.replace(/\D/g, '').slice(0, 3))}
                     placeholder="선택"
-                    className="w-20 text-[13px] bg-[#0c1020] border border-white/5 rounded-xl px-3 py-2 text-slate-200 placeholder:text-slate-600 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all font-medium"
+                    className="w-20 text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-3 py-2 text-[#161614] placeholder:text-[#8C877E] outline-none focus:border-[#2F483B] transition-all font-medium"
                   />
                 </div>
 
                 {/* Passage Preview Badge */}
                 {passageDisplay && (
                   <div className="ml-2 pb-1 flex items-center gap-2">
-                    <div className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 text-indigo-300 text-[14px] font-extrabold shadow-lg animate-scale">
+                    <div className="px-4 py-2 rounded-lg bg-[#F4F1EA] border border-[#2F483B]/25 text-[#2F483B] text-sm font-semibold">
                       {passageDisplay}
                     </div>
                     <button
                       onClick={handleAddPassage}
-                      className="flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[12px] font-bold transition-all"
+                      className="flex items-center gap-1 px-3 py-2 rounded-lg bg-[#2F483B]/10 hover:bg-[#2F483B]/20 border border-[#2F483B]/25 text-[#2F483B] text-xs font-medium transition-all"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       추가
@@ -588,22 +582,22 @@ export default function NewProjectPage() {
 
               {/* Selected Passages List */}
               {selectedPassages.length > 0 && (
-                <div className="animate-fade-in mt-4 p-4 rounded-xl bg-[#050a18] border border-white/5">
+                <div className="animate-fade-in mt-4 p-4 rounded-lg bg-[#FAF9F6] border border-[#E6E2D9]">
                   <div className="flex items-center gap-2 mb-3">
-                    <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">선택된 본문 ({selectedPassages.length}개)</span>
+                    <BookOpen className="w-3.5 h-3.5 text-[#2F483B]" />
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">선택된 본문 ({selectedPassages.length}개)</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {selectedPassages.map((p, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-[12px] font-bold"
+                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[#E6E2D9] text-[#161614] text-xs font-medium"
                       >
-                        <span className="w-4 h-4 rounded-full bg-indigo-500/20 text-[9px] flex items-center justify-center">{i + 1}</span>
+                        <span className="w-4 h-4 rounded-full bg-[#2F483B]/10 text-[#2F483B] text-[10px] font-semibold flex items-center justify-center">{i + 1}</span>
                         {p.passage}
                         <button
                           onClick={() => handleRemovePassage(i)}
-                          className="ml-1 p-0.5 rounded hover:bg-white/10 text-slate-500 hover:text-white transition-colors"
+                          className="ml-1 p-0.5 rounded hover:bg-[#F4F1EA] text-[#8C877E] hover:text-[#161614] transition-colors"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -616,17 +610,17 @@ export default function NewProjectPage() {
           )}
 
           {/* Recent Passages Quick Select */}
-          <div className="space-y-3 pt-2 border-t border-white/5">
+          <div className="space-y-3 pt-4 border-t border-[#E6E2D9]">
             <div className="flex items-center gap-2">
-              <Clock className="w-3.5 h-3.5 text-slate-500" />
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">최근 연구한 본문</span>
+              <Clock className="w-3.5 h-3.5 text-[#8C877E]" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C877E]">최근 연구한 본문</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {recentPassages.map(p => (
                 <button
                   key={p.id}
                   onClick={() => handleQuickPassage(p.book, p.chapter, p.verseStart, p.verseEnd)}
-                  className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-indigo-500/15 border border-white/5 hover:border-indigo-500/30 text-[12px] font-bold text-slate-400 hover:text-indigo-300 transition-all"
+                  className="px-3 py-1.5 rounded-lg bg-[#FAF9F6] hover:bg-[#F4F1EA] border border-[#E6E2D9] hover:border-[#2F483B]/35 text-xs font-medium text-[#57534E] hover:text-[#2F483B] transition-all"
                 >
                   {p.display}
                 </button>
@@ -638,23 +632,21 @@ export default function NewProjectPage() {
         {/* ════════════════════════════════════════════ */}
         {/* STEP 2: 기본 정보 입력 */}
         {/* ════════════════════════════════════════════ */}
-        <section className="relative glass-dark rounded-3xl border border-white/5 p-6 sm:p-8 space-y-7 overflow-hidden">
-          <div className="absolute top-[-60px] left-[-60px] w-40 h-40 bg-purple-500/5 rounded-full blur-3xl pointer-events-none" />
-
+        <section className="bg-white rounded-xl border border-[#E6E2D9] p-6 sm:p-8 space-y-7 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-slate-600/50 flex items-center justify-center text-sm font-bold text-slate-400 border border-white/5">
+            <div className="w-8 h-8 rounded-lg bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center text-xs font-semibold text-[#161614]">
               2
             </div>
             <div>
-              <h2 className="text-base font-extrabold text-white">기본 정보 입력</h2>
-              <p className="text-[11px] text-slate-500 font-medium">설교 프로젝트의 기본 정보를 입력하세요</p>
+              <h2 className="font-editorial text-lg font-semibold text-[#161614]">기본 정보 입력</h2>
+              <p className="text-xs text-[#57534E]">설교 프로젝트의 기본 정보를 입력하세요</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Title */}
             <div className="md:col-span-2 space-y-1.5">
-              <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#8C877E] flex items-center gap-1">
                 <MessageSquare className="w-3 h-3" />
                 설교 제목
               </label>
@@ -663,19 +655,19 @@ export default function NewProjectPage() {
                   type="text"
                   value={title}
                   onChange={e => setTitle(e.target.value)}
-                  placeholder="설교 제목을 입력하거나 AI 추천을 받아보세요"
-                  className="flex-1 text-[13px] bg-[#0c1020] border border-white/5 rounded-xl px-4 py-2.5 text-slate-200 placeholder:text-slate-600 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all font-medium"
+                  placeholder="설교 제목을 입력하거나 본문 기반 추천을 받아보세요"
+                  className="flex-1 text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-4 py-2.5 text-[#161614] placeholder:text-[#8C877E] outline-none focus:border-[#2F483B] transition-all font-medium"
                 />
                 {(selectedBook || selectedPassages.length > 0) && (
                   <button
                     onClick={handleSuggest}
-                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-[11px] font-bold transition-all shrink-0"
-                    title={selectedPassages.length > 1 ? `AI 제목 추천 (다중 본문 ${selectedPassages.length}개 통합)` : 'AI 제목 추천'}
+                    className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#F4F1EA] hover:bg-[#EAE5DA] border border-[#E6E2D9] text-[#2F483B] text-xs font-medium transition-all shrink-0"
+                    title={selectedPassages.length > 1 ? `제목 추천 (다중 본문 ${selectedPassages.length}개 통합)` : '제목 추천'}
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    AI 추천
+                    <BookOpen className="w-3.5 h-3.5" />
+                    제목 추천
                     {selectedPassages.length > 1 && (
-                      <span className="px-1.5 py-0.5 rounded bg-indigo-500/30 text-[9px] font-bold">
+                      <span className="px-1.5 py-0.5 rounded bg-[#2F483B]/15 text-[10px] font-semibold">
                         ×{selectedPassages.length}
                       </span>
                     )}
@@ -683,17 +675,17 @@ export default function NewProjectPage() {
                 )}
               </div>
 
-              {/* AI 추천 패널 */}
+              {/* 제목 추천 패널 */}
               {showSuggestions && selectedBook && (
-                <div className="animate-fade-in mt-3 rounded-2xl bg-[#060b1a] border border-indigo-500/20 p-4 space-y-3">
+                <div className="animate-fade-in mt-3 rounded-xl bg-[#FAF9F6] border border-[#E6E2D9] p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Lightbulb className="w-4 h-4 text-amber-400" />
-                      <span className="text-[11px] font-extrabold text-slate-300">AI 제목 추천 5가지</span>
+                      <Lightbulb className="w-4 h-4 text-[#2F483B]" />
+                      <span className="text-xs font-semibold text-[#161614]">제목 추천 5가지</span>
                     </div>
                     <button
                       onClick={() => setShowSuggestions(false)}
-                      className="p-0.5 rounded hover:bg-white/10 text-slate-500 hover:text-white transition-colors"
+                      className="p-0.5 rounded hover:bg-[#EAE5DA] text-[#8C877E] hover:text-[#161614] transition-colors"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -701,15 +693,15 @@ export default function NewProjectPage() {
 
                   {suggesting ? (
                     <div className="flex items-center justify-center gap-2 py-6">
-                      <Loader2 className="w-4 h-4 text-indigo-400 animate-spin" />
-                      <span className="text-[12px] text-slate-500 font-medium">본문을 분석하여 제목을 추천 중...</span>
+                      <Loader2 className="w-4 h-4 text-[#2F483B] animate-spin" />
+                      <span className="text-xs text-[#57534E] font-medium">본문을 분석하여 제목을 추천 중...</span>
                     </div>
                   ) : suggestions.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-6 text-center">
-                      <p className="text-[12px] text-slate-400 font-medium">추천 제목을 생성하지 못했습니다.</p>
+                      <p className="text-xs text-[#57534E] font-medium">추천 제목을 생성하지 못했습니다.</p>
                       <button
                         onClick={handleSuggest}
-                        className="mt-2 text-[11px] text-indigo-400 hover:text-indigo-300 font-bold transition-colors"
+                        className="mt-2 text-xs text-[#2F483B] hover:underline font-semibold transition-colors"
                       >
                         다시 시도
                       </button>
@@ -723,20 +715,20 @@ export default function NewProjectPage() {
                           <button
                             key={i}
                             onClick={() => { setTitle(s.title); setShowSuggestions(false) }}
-                            className="w-full text-left p-3 rounded-xl bg-white/5 hover:bg-indigo-500/10 border border-white/5 hover:border-indigo-500/30 transition-all group"
+                            className="w-full text-left p-3 rounded-lg bg-white hover:bg-[#F4F1EA] border border-[#E6E2D9] hover:border-[#2F483B]/35 transition-all group"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2">
-                                  <span className="w-5 h-5 rounded-full bg-indigo-500/10 text-indigo-300 text-[10px] font-bold flex items-center justify-center shrink-0">
+                                  <span className="w-5 h-5 rounded-full bg-[#F4F1EA] text-[#2F483B] text-[10px] font-semibold flex items-center justify-center shrink-0">
                                     {i + 1}
                                   </span>
-                                  <StyleIcon className={`w-3 h-3 ${styleMeta.color} shrink-0`} />
-                                  <span className="text-[13px] font-bold text-slate-200 group-hover:text-indigo-300 transition-colors">
+                                  <StyleIcon className="w-3 h-3 text-[#2F483B] shrink-0" />
+                                  <span className="text-xs font-semibold text-[#161614] group-hover:text-[#2F483B] transition-colors">
                                     {s.title}
                                   </span>
                                 </div>
-                                <p className="text-[11px] text-slate-500 mt-1.5 ml-7 leading-relaxed">
+                                <p className="text-[11px] text-[#57534E] mt-1.5 ml-7 leading-relaxed">
                                   {s.reason}
                                 </p>
                                 {s.passages_used && s.passages_used.length > 0 && (
@@ -744,7 +736,7 @@ export default function NewProjectPage() {
                                     {s.passages_used.map((ref, j) => (
                                       <span
                                         key={j}
-                                        className="inline-flex items-center px-1.5 py-0.5 rounded bg-purple-500/10 border border-purple-500/20 text-purple-300 text-[9.5px] font-semibold tabular-nums"
+                                        className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#F4F1EA] border border-[#E6E2D9] text-[#57534E] text-[10px] font-medium tabular-nums"
                                       >
                                         {ref}
                                       </span>
@@ -752,7 +744,7 @@ export default function NewProjectPage() {
                                   </div>
                                 )}
                               </div>
-                              <div className="shrink-0 mt-0.5 px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                              <div className="shrink-0 mt-0.5 px-2.5 py-1 rounded-md bg-[#2F483B]/10 text-[#2F483B] text-[10px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
                                 적용
                               </div>
                             </div>
@@ -767,7 +759,7 @@ export default function NewProjectPage() {
 
             {/* Sermon Date */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#8C877E] flex items-center gap-1">
                 <Calendar className="w-3 h-3" />
                 설교 날짜
               </label>
@@ -775,36 +767,30 @@ export default function NewProjectPage() {
                 type="date"
                 value={sermonDate}
                 onChange={e => setSermonDate(e.target.value)}
-                className="w-full text-[13px] bg-[#0c1020] border border-white/5 rounded-xl px-4 py-2.5 text-slate-200 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all font-medium [color-scheme:dark]"
+                className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-4 py-2.5 text-[#161614] outline-none focus:border-[#2F483B] transition-all font-medium"
               />
             </div>
 
             {/* Season */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#8C877E] flex items-center gap-1">
                 <Layers className="w-3 h-3" />
                 교회 절기
               </label>
               <select
                 value={season}
                 onChange={e => setSeason(e.target.value)}
-                className="w-full text-[13px] bg-[#0c1020] border border-white/5 rounded-xl px-4 py-2.5 text-slate-200 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all font-medium appearance-none cursor-pointer"
-                style={{
-                  backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
-                  backgroundPosition: 'right 12px center',
-                  backgroundRepeat: 'no-repeat',
-                  backgroundSize: '18px 18px',
-                }}
+                className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-4 py-2.5 text-[#161614] outline-none focus:border-[#2F483B] transition-all font-medium cursor-pointer"
               >
                 {SEASONS.map(s => (
-                  <option key={s} value={s} className="bg-[#0c1020]">{s}</option>
+                  <option key={s} value={s}>{s}</option>
                 ))}
               </select>
             </div>
 
             {/* Preacher */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#8C877E] flex items-center gap-1">
                 <User className="w-3 h-3" />
                 설교자
               </label>
@@ -812,52 +798,40 @@ export default function NewProjectPage() {
                 type="text"
                 value={preacher}
                 onChange={e => setPreacher(e.target.value)}
-                className="w-full text-[13px] bg-[#0c1020] border border-white/5 rounded-xl px-4 py-2.5 text-slate-200 placeholder:text-slate-600 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all font-medium"
+                className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-4 py-2.5 text-[#161614] placeholder:text-[#8C877E] outline-none focus:border-[#2F483B] transition-all font-medium"
               />
             </div>
 
             {/* Sermon Type */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#8C877E] flex items-center gap-1">
                 <Zap className="w-3 h-3" />
                 설교 유형
               </label>
               <select
                 value={sermonType}
                 onChange={e => setSermonType(e.target.value)}
-                className="w-full text-[13px] bg-[#0c1020] border border-white/5 rounded-xl px-4 py-2.5 text-slate-200 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all font-medium appearance-none cursor-pointer"
-                style={{
-                  backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
-                  backgroundPosition: 'right 12px center',
-                  backgroundRepeat: 'no-repeat',
-                  backgroundSize: '18px 18px',
-                }}
+                className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-4 py-2.5 text-[#161614] outline-none focus:border-[#2F483B] transition-all font-medium cursor-pointer"
               >
                 {SERMON_TYPES.map(t => (
-                  <option key={t} value={t} className="bg-[#0c1020]">{t}</option>
+                  <option key={t} value={t}>{t}</option>
                 ))}
               </select>
             </div>
 
             {/* Audience */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 flex items-center gap-1">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#8C877E] flex items-center gap-1">
                 <HelpCircle className="w-3 h-3" />
                 회중
               </label>
               <select
                 value={audience}
                 onChange={e => setAudience(e.target.value)}
-                className="w-full text-[13px] bg-[#0c1020] border border-white/5 rounded-xl px-4 py-2.5 text-slate-200 outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all font-medium appearance-none cursor-pointer"
-                style={{
-                  backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`,
-                  backgroundPosition: 'right 12px center',
-                  backgroundRepeat: 'no-repeat',
-                  backgroundSize: '18px 18px',
-                }}
+                className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-lg px-4 py-2.5 text-[#161614] outline-none focus:border-[#2F483B] transition-all font-medium cursor-pointer"
               >
                 {AUDIENCE_OPTIONS.map(a => (
-                  <option key={a} value={a} className="bg-[#0c1020]">{a}</option>
+                  <option key={a} value={a}>{a}</option>
                 ))}
               </select>
             </div>
@@ -865,69 +839,66 @@ export default function NewProjectPage() {
         </section>
 
         {/* ════════════════════════════════════════════ */}
-        {/* STEP 3: AI 옵션 & 생성 */}
+        {/* STEP 3: 연구 옵션 & 생성 */}
         {/* ════════════════════════════════════════════ */}
-        <section className="relative glass-dark rounded-3xl border border-white/5 p-6 sm:p-8 space-y-7 overflow-hidden">
-          <div className="absolute bottom-[-60px] right-[-60px] w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
-
+        <section className="bg-white rounded-xl border border-[#E6E2D9] p-6 sm:p-8 space-y-7 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-slate-600/50 flex items-center justify-center text-sm font-bold text-slate-400 border border-white/5">
+            <div className="w-8 h-8 rounded-lg bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center text-xs font-semibold text-[#161614]">
               3
             </div>
             <div>
-              <h2 className="text-base font-extrabold text-white">AI 옵션 & 생성</h2>
-              <p className="text-[11px] text-slate-500 font-medium">AI의 도움을 설정하고 프로젝트를 생성하세요</p>
+              <h2 className="font-editorial text-lg font-semibold text-[#161614]">연구 옵션 & 생성</h2>
+              <p className="text-xs text-[#57534E]">초기 연구 구성을 설정하고 프로젝트를 생성하세요</p>
             </div>
           </div>
 
-          {/* AI Toggle Card */}
-          <div className="relative rounded-2xl bg-white/5 border border-white/5 p-5 space-y-4">
+          {/* Research Toggle Card */}
+          <div className="rounded-xl bg-[#FAF9F6] border border-[#E6E2D9] p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
-                  aiEnabled ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'bg-white/5 text-slate-500 border border-white/5'
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all ${
+                  aiEnabled ? 'bg-[#2F483B]/10 text-[#2F483B] border border-[#2F483B]/25' : 'bg-[#F4F1EA] text-[#8C877E] border border-[#E6E2D9]'
                 }`}>
                   <BrainCircuit className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[14px] font-bold text-white">AI와 함께 시작하기</p>
-                  <p className="text-[11px] text-slate-500 font-medium">프로젝트 생성 후 AI가 자동으로 본문을 분석합니다</p>
+                  <p className="text-sm font-semibold text-[#161614]">자동 본문 연구와 함께 시작하기</p>
+                  <p className="text-xs text-[#57534E]">프로젝트 생성 후 본문 배경과 대지 초안을 함께 준비합니다</p>
                 </div>
               </div>
               <button
                 onClick={() => setAiEnabled(!aiEnabled)}
                 className={`relative w-12 h-6 rounded-full transition-all duration-300 ${
-                  aiEnabled ? 'bg-indigo-600' : 'bg-white/10'
+                  aiEnabled ? 'bg-[#2F483B]' : 'bg-[#D5CFC4]'
                 }`}
               >
-                <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-md transition-all duration-300 ${
+                <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-all duration-300 ${
                   aiEnabled ? 'left-[26px]' : 'left-0.5'
                 }`} />
               </button>
             </div>
 
-            {/* AI Preview - what it will do */}
             {aiEnabled && (
-              <div className="animate-fade-in grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-white/5">
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-indigo-500/5 border border-indigo-500/10">
-                  <BookOpen className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+              <div className="animate-fade-in grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-[#E6E2D9]">
+                <div className="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-[#E6E2D9]">
+                  <BookOpen className="w-4 h-4 text-[#2F483B] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-[11px] font-bold text-slate-200">본문 분석</p>
-                    <p className="text-[10px] text-slate-500">원어 분석, 배경 설명, 구조 개요 자동 생성</p>
+                    <p className="text-xs font-semibold text-[#161614]">본문 분석</p>
+                    <p className="text-[11px] text-[#57534E]">원어 분석, 배경 설명, 구조 개요</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-purple-500/5 border border-purple-500/10">
-                  <Layers className="w-4 h-4 text-purple-400 mt-0.5 shrink-0" />
+                <div className="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-[#E6E2D9]">
+                  <Layers className="w-4 h-4 text-[#2F483B] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-[11px] font-bold text-slate-200">대지 초안</p>
-                    <p className="text-[10px] text-slate-500">본문 기반 3-4개 대지와 소제목 제안</p>
+                    <p className="text-xs font-semibold text-[#161614]">대지 초안</p>
+                    <p className="text-[11px] text-[#57534E]">본문 기반 3-4개 대지와 소제목</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/10">
-                  <Sparkles className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                <div className="flex items-start gap-2.5 p-3 rounded-lg bg-white border border-[#E6E2D9]">
+                  <MessageSquare className="w-4 h-4 text-[#2F483B] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-[11px] font-bold text-slate-200">제목 추천</p>
-                    <p className="text-[10px] text-slate-500">설교 제목 5개 후보 자동 생성</p>
+                    <p className="text-xs font-semibold text-[#161614]">제목 제안</p>
+                    <p className="text-[11px] text-[#57534E]">설교 제목 5개 후보 자동 구성</p>
                   </div>
                 </div>
               </div>
@@ -937,24 +908,24 @@ export default function NewProjectPage() {
           {/* Summary & Create */}
           <div className="space-y-4">
             {/* Creation Summary */}
-            <div className="flex flex-wrap items-center gap-3 text-[12px] text-slate-400 font-medium">
-              <span className="text-slate-500">요약:</span>
+            <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#57534E] font-medium">
+              <span className="text-[#8C877E]">요약:</span>
               {selectedPassages.length > 0 ? (
-                <span className="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 font-bold">
+                <span className="px-2.5 py-1 rounded-md bg-[#F4F1EA] text-[#161614] font-semibold">
                   본문 {selectedPassages.length}개
                 </span>
               ) : (
-                <span className="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 font-bold">
+                <span className="px-2.5 py-1 rounded-md bg-[#F4F1EA] text-[#161614] font-semibold">
                   {passageDisplay || '본문 미선택'}
                 </span>
               )}
               {title && (
-                <span className="px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 font-bold">
+                <span className="px-2.5 py-1 rounded-md bg-[#F4F1EA] text-[#161614] font-semibold">
                   {title}
                 </span>
               )}
-              <span className="text-slate-600">{sermonDate}</span>
-              <span className="text-slate-600">{sermonType}</span>
+              <span className="text-[#8C877E]">{sermonDate}</span>
+              <span className="text-[#8C877E]">{sermonType}</span>
             </div>
 
             {/* Create Button */}
@@ -962,31 +933,31 @@ export default function NewProjectPage() {
               onClick={handleCreate}
               disabled={!isFormValid}
               className={`
-                w-full flex items-center justify-center gap-2.5 py-3.5 rounded-2xl text-[15px] font-extrabold transition-all duration-300
+                w-full flex items-center justify-center gap-2.5 py-3.5 rounded-lg text-sm font-medium transition-all duration-200
                 ${isFormValid
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-600/25 hover:shadow-indigo-600/40 hover:-translate-y-0.5'
-                  : 'bg-white/5 text-slate-600 cursor-not-allowed border border-white/5'
+                  ? 'bg-[#2F483B] hover:bg-[#23382D] text-white'
+                  : 'bg-[#F4F1EA] text-[#8C877E] cursor-not-allowed border border-[#E6E2D9]'
                 }
               `}
             >
               {isFormValid ? (
                 <>
-                  <Zap className="w-5 h-5" />
+                  <Zap className="w-4 h-4" />
                   {selectedPassages.length > 0
                     ? `${selectedPassages.length}개 본문 프로젝트 생성하기`
-                    : aiEnabled ? 'AI와 함께 프로젝트 생성하기' : '프로젝트 생성하기'
+                    : '프로젝트 생성하기'
                   }
-                  <ChevronRight className="w-5 h-5" />
+                  <ChevronRight className="w-4 h-4" />
                 </>
               ) : (
                 <>
-                  <Plus className="w-5 h-5" />
+                  <Plus className="w-4 h-4" />
                   본문과 제목을 입력해주세요
                 </>
               )}
             </button>
 
-            <p className="text-center text-[10px] text-slate-600 font-medium">
+            <p className="text-center text-[11px] text-[#8C877E]">
               프로젝트를 생성하면 연구 단계로 자동 설정되며, 언제든지 수정할 수 있습니다
             </p>
           </div>
@@ -994,10 +965,10 @@ export default function NewProjectPage() {
       </div>
 
       {toast && (
-        <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border backdrop-blur-md text-xs font-bold transition-all ${
+        <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg border shadow-md text-xs font-medium transition-all ${
           toast.kind === 'success'
-            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-            : 'bg-red-500/10 border-red-500/30 text-red-300'
+            ? 'bg-white border-[#2F483B]/30 text-[#2F483B]'
+            : 'bg-rose-50 border-rose-200 text-rose-700'
         }`}>
           {toast.text}
         </div>

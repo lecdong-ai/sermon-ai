@@ -150,18 +150,18 @@ export default function MiniCalendar({ contis, selectedDate, onDateSelect }: Pro
               disabled={!isCurrentMonth}
               aria-label={`${d.getMonth() + 1}월 ${d.getDate()}일${dayContis.length > 0 ? `, 콘티 ${dayContis.length}개` : ''}`}
               aria-pressed={isSelected}
-              className={`relative flex flex-col items-center justify-center h-9 rounded-xl text-[12px] font-semibold tabular-nums transition-all ${
+              className={`relative flex flex-col items-center justify-center w-9 h-9 mx-auto rounded-lg text-[12px] font-semibold tabular-nums transition-all ${
                 !isCurrentMonth
-                  ? 'text-[#313B52] cursor-default'
+                  ? 'text-[#B8B2A6] cursor-default'
                   : isSelected
-                  ? 'bg-[#F5B942] text-[#0B1020] font-bold shadow-[0_2px_10px_rgba(245,185,66,0.3)]'
+                  ? 'bg-[#2F483B] text-white font-bold shadow-xs'
                   : isToday
-                  ? 'bg-[#F5B942]/10 text-[#F5B942] ring-1 ring-[#F5B942]/45'
+                  ? 'bg-[#F2F6F4] text-[#2F483B] ring-1 ring-[#2F483B]/45 font-bold'
                   : dayOfWeek === 0
-                  ? 'text-rose-300/90 hover:bg-white/[0.06]'
+                  ? 'text-rose-700 hover:bg-[#F4F1EA]'
                   : dayOfWeek === 6
-                  ? 'text-sky-300/90 hover:bg-white/[0.06]'
-                  : 'text-[#D6DCE8] hover:bg-white/[0.06]'
+                  ? 'text-sky-700 hover:bg-[#F4F1EA]'
+                  : 'text-[#161614] hover:bg-[#F4F1EA]'
               }`}
             >
               <span className="leading-none">{d.getDate()}</span>

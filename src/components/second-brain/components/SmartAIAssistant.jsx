@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PenTool, Copy, Check, Plus, RefreshCw, FileText, Sparkles } from 'lucide-react';
+import { PenTool, Copy, Check, Plus, RefreshCw, FileText } from 'lucide-react';
 import { generateMinistryContent, classifyPARA } from '../utils/aiGenerator';
 import {
   formatProjectForNotion,
@@ -130,7 +130,7 @@ export default function SmartAIAssistant({
               onChange={(e) => setSelectedType(e.target.value)}
               className="control-select"
             >
-              <option value="auto">자동 분석 (추천)</option>
+              <option value="auto">문맥에 맞게 분류</option>
               <option value="Project">프로젝트 (Projects)</option>
               <option value="Area">책임 영역 (Areas)</option>
               <option value="Resource">사역 지식 (Resources)</option>
@@ -151,7 +151,7 @@ export default function SmartAIAssistant({
             ) : (
               <>
                 <FileText size={14} />
-                <span>사역 아웃라인 생성</span>
+                <span>초안 정리하기</span>
               </>
             )}
           </button>
@@ -159,7 +159,7 @@ export default function SmartAIAssistant({
 
         {/* Quick prompt suggestions */}
         <div className="quick-chips-wrap">
-          <span className="chips-label">원클릭 추천 주제:</span>
+          <span className="chips-label">자주 쓰는 주제:</span>
           <div className="chips-list">
             {SAMPLE_PROMPTS.map((p, idx) => (
               <button
@@ -167,7 +167,7 @@ export default function SmartAIAssistant({
                 type="button"
                 onClick={() => handleQuickPrompt(p.text)}
                 className="chip-btn"
-                title={`클릭 시 '${p.text}' 초안 즉시 생성`}
+                title={`클릭 시 '${p.text}' 초안을 정리합니다`}
               >
                 <span className="chip-tag">{p.tag}</span>
                 <span>{p.text}</span>

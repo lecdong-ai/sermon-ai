@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import Link from 'next/link'
 import type { SheetProject, SheetOrientation, SheetPage, UploadedImage, CanvasElementData, ContiSet, ContiItem } from '@/types/conti'
 import { loadMockSheetProject, saveMockSheetProject } from '@/lib/conti/mockStorage'
 import { saveImageBlob, loadImageBlob, deleteImageBlob } from '@/lib/conti/imageStorage'
@@ -9,7 +10,7 @@ import WorshipTypeBadge from './WorshipTypeBadge'
 import {
   ArrowLeft, Download, RotateCcw, ZoomIn, ZoomOut,
   FolderOpen, Plus, Trash2, Scissors,
-  LayoutGrid, Type, Music, FileText,
+  LayoutGrid, Type, Music, FileText, Users,
 } from 'lucide-react'
 import NotionCopyButton from '@/components/NotionCopyButton'
 import { formatContiForNotion } from '@/lib/notionClipboard'
@@ -27,7 +28,8 @@ function generateId(): string {
 export default function ContiSheetEditor({ conti, items, onClose }: Props) {
   const [project, setProject] = useState<SheetProject | null>(null)
   const [currentPageIdx, setCurrentPageIdx] = useState(0)
-  const [zoom, setZoom] = useState(80)
+  const [zoom, setZoom] = useState(70)
+  const [mobilePane, setMobilePane] = useState<'tools' | 'canvas' | 'pages'>('canvas')
   const [selectedElementId, setSelectedElementId] = useState<string | null>(null)
   const [uploadedImages, setUploadedImages] = useState<UploadedImage[]>([])
   const [cropMode, setCropMode] = useState(false)
@@ -645,6 +647,15 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
             </button>
           </div>
 
+          {/* 팀 배정 */}
+          <Link
+            href="/conti/teams"
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-[#131B2E] hover:bg-[#18223A] text-[#A3ADC2] hover:text-[#F8F6F1] text-[12px] font-semibold transition-colors border border-white/[0.08]"
+          >
+            <Users className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">팀 배정</span>
+          </Link>
+
           {/* 노션 세컨드 브레인 복사 */}
           <NotionCopyButton
             data={() => formatContiForNotion(conti, items)}
@@ -664,10 +675,34 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
         </div>
       </div>
 
+      {/* ─── 모바일 패널 전환 탭 ─── */}
+      <div className="md:hidden flex items-center gap-1 px-3 py-2 bg-[#FAF9F6] border-b border-[#E6E2D9]">
+        {(
+          [
+            { id: 'tools', label: '악보 도구' },
+            { id: 'canvas', label: 'A4 편집기' },
+            { id: 'pages', label: `페이지 (${project?.pages.length || 1})` },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setMobilePane(tab.id)}
+            className={`flex-1 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              mobilePane === tab.id
+                ? 'bg-[#2F483B] text-white'
+                : 'bg-white text-[#57534E] border border-[#E6E2D9]'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
       {/* ─── 본문 ─── */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* 왼쪽: 악보 이미지 & 텍스트 도구 */}
-        <div className="w-56 lg:w-60 flex-shrink-0 border-r border-white/[0.08] bg-[#101626] flex flex-col">
+        <div className={`${mobilePane === 'tools' ? 'flex w-full' : 'hidden'} md:flex md:w-56 lg:w-60 flex-shrink-0 border-r border-white/[0.08] bg-[#101626] flex-col`}>
           <div className="p-3 border-b border-white/[0.08] space-y-2">
             <label className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl border border-dashed border-white/[0.18] bg-[#131B2E]/60 hover:bg-[#18223A] hover:border-[#F5B942]/50 cursor-pointer transition-all text-[#A3ADC2] hover:text-[#F5B942]">
               <FolderOpen className="w-4 h-4" />
@@ -753,9 +788,9 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
 
         {/* 중앙: A4 캔버스 스테이지 */}
         <div
-          className="flex-1 overflow-auto bg-[#090D18] p-6 sm:p-8"
+          className={`${mobilePane === 'canvas' ? 'block' : 'hidden'} md:block flex-1 min-w-0 overflow-auto bg-[#F4F1EA] p-4 sm:p-8`}
           style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(rgba(22,22,20,0.06) 1px, transparent 1px)',
             backgroundSize: '20px 20px',
           }}
         >
@@ -779,7 +814,7 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
         </div>
 
         {/* 오른쪽: 페이지 네비게이터 */}
-        <div className="w-48 lg:w-52 flex-shrink-0 border-l border-white/[0.08] bg-[#101626] flex flex-col">
+        <div className={`${mobilePane === 'pages' ? 'flex w-full' : 'hidden'} md:flex md:w-48 lg:w-52 flex-shrink-0 border-l border-white/[0.08] bg-[#101626] flex-col`}>
           <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/[0.08]">
             <div className="flex items-center gap-1.5">
               <span className="text-[11.5px] font-bold text-[#F8F6F1]">페이지</span>

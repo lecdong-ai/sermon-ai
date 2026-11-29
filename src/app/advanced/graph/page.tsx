@@ -100,16 +100,15 @@ export default function GraphPage() {
   const [loading, setLoading] = useState(true)
   const [viewMode, setViewMode] = useState<'graph' | 'reading'>('graph')
   const [refreshNotice, setRefreshNotice] = useState<string | null>(null)
-  const isDark = true
+  const isDark = false
 
-  // Fetch graph data: API + localStorage + insights
+  // Fetch graph data: API + localStorage (notes/insights from /advanced/notes are intentionally excluded)
   const fetchGraphData = useCallback(() => {
     setLoading(true)
     Promise.all([
       fetch('/api/graph').then(r => r.json()).catch(() => ({ success: false })),
       Promise.resolve(getCustomProjects()),
-      fetch('/api/insights').then(r => r.json()).catch(() => ({ success: false, data: [] })),
-    ]).then(([json, customProjects, insightsJson]) => {
+    ]).then(([json, customProjects]) => {
       const apiNodes: GraphNode[] = json.success && json.data ? json.data.nodes : []
       const apiEdges: GraphEdge[] = json.success && json.data ? json.data.edges : []
       const nodesMap = new Map<string, GraphNode>()
@@ -196,46 +195,6 @@ export default function GraphPage() {
             }
             addEdge(sid, wid, '원어', 1)
           }
-        }
-      }
-
-      // Notes (insights) integration
-      const insights: any[] = insightsJson?.success && Array.isArray(insightsJson.data) ? insightsJson.data : []
-      for (const insight of insights) {
-        if (!insight.id) continue
-        const nid = `note-${insight.id}`
-        const noteTypeLabel = NOTE_TYPE_LABELS[insight.type as keyof typeof NOTE_TYPE_LABELS] || insight.type || '노트'
-        addNode({
-          id: nid,
-          label: insight.title || '통찰',
-          type: 'note',
-          subtitle: noteTypeLabel,
-          detail: insight.summary || insight.content?.slice(0, 200) || '',
-          size: 3,
-          createdAt: insight.createdAt,
-        })
-
-        // Direct project links
-        for (const pid of (insight.projectIds || [])) {
-          addEdge(`sermon-${pid}`, nid, '통찰', 1)
-        }
-        // Connection-based links
-        const conns = Array.isArray(insight.connections) ? insight.connections : []
-        for (const c of conns) {
-          if (!c?.type || !c?.id) continue
-          if (c.type === 'word') addEdge(`word-${c.id}`, nid, '통찰', 1)
-          if (c.type === 'passage') addEdge(`passage-${c.id}`, nid, '통찰', 1)
-          if (c.type === 'project') addEdge(`sermon-${c.id}`, nid, '통찰', 1)
-          if (c.type === 'series') addEdge(`series-${c.id}`, nid, '통찰', 1)
-          if (c.type === 'theme') {
-            const tid = `theme-${c.id}`
-            if (!nodesMap.has(tid)) addNode({ id: tid, label: c.id, type: 'theme', subtitle: '주제', detail: '통찰 노트 참조', size: 3 })
-            addEdge(tid, nid, '통찰', 1)
-          }
-        }
-        // Series links
-        for (const sid of (insight.seriesIds || [])) {
-          addEdge(`series-${sid}`, nid, '통찰', 1)
         }
       }
 
@@ -602,7 +561,7 @@ export default function GraphPage() {
             nodes={filteredNodes}
             edges={filteredEdges}
             onSelectNode={setSelectedNode}
-            theme="dark"
+            theme="light"
           />
         ) : (
           <GraphCanvas
@@ -616,7 +575,7 @@ export default function GraphPage() {
             neighborIds={neighborIds}
             onSelectNode={setSelectedNode}
             onHoverNode={setHoveredNode}
-            theme="dark"
+            theme="light"
           />
         )}
       </div>
@@ -633,7 +592,7 @@ export default function GraphPage() {
             if (n) setSelectedNode(n)
           }}
           router={router}
-          theme="dark"
+          theme="light"
         />
       )}
     </div>
@@ -859,6 +818,16 @@ const GraphCanvas = ({
   const svgRef = useRef<SVGSVGElement>(null)
   const dragState = useRef<{ type: 'node' | 'pan' | null; nodeId?: string; startX: number; startY: number; origX?: number; origY?: number } | null>(null)
   const [hoveredEdge, setHoveredEdge] = useState<string | null>(null)
+  // Obsidian-style Graph Display & Physics Controls
+  const [showSettings, setShowSettings] = useState(false)
+  const [nodeScale, setNodeScale] = useState(1)
+  const [repelStrength, setRepelStrength] = useState(2600)
+  const [linkDistance, setLinkDistance] = useState(125)
+  const [showAllLabels, setShowAllLabels] = useState(false)
+  const repelRef = useRef(repelStrength)
+  repelRef.current = repelStrength
+  const linkDistRef = useRef(linkDistance)
+  linkDistRef.current = linkDistance
 
   const nodeIds = nodes.map(n => n.id).sort().join(',')
 
@@ -875,6 +844,7 @@ const GraphCanvas = ({
   const rafRef = useRef<number>(0)
 
   // Initialize positions when nodes change (fixed coordinate space: 1200x800)
+  // Pre-settle synchronously in type-based concentric rings so there is no initial explosion
   useEffect(() => {
     if (nodes.length === 0) return
     if (prevNodeIds.current === nodeIds) return
@@ -882,31 +852,76 @@ const GraphCanvas = ({
 
     const centerX = 600
     const centerY = 400
-    const radius = 280
+    const ringRadiusByType: Record<string, number> = {
+      series: 110,
+      sermon: 190,
+      theme: 260,
+      passage: 290,
+      word: 350,
+      note: 370,
+    }
     const existing = simRef.current
     const map = new Map<string, SimState>()
 
     nodes.forEach((node, i) => {
       const prev = existing.get(node.id)
       const angle = (2 * Math.PI * i) / nodes.length - Math.PI / 2
+      const r = ringRadiusByType[node.type] ?? 260
       map.set(node.id, prev ? { ...prev, pinned: false } : {
         id: node.id,
-        x: centerX + radius * Math.cos(angle) + (Math.random() - 0.5) * 50,
-        y: centerY + radius * Math.sin(angle) + (Math.random() - 0.5) * 50,
+        x: centerX + r * Math.cos(angle),
+        y: centerY + r * Math.sin(angle),
         vx: 0, vy: 0,
         pinned: false,
       })
     })
-    simRef.current = map
 
+    // Run 90 synchronous relaxation ticks with collision avoidance so graph opens already settled
+    const entries = Array.from(map.values())
+    for (let step = 0; step < 90; step++) {
+      const alpha = Math.pow(0.97, step)
+      entries.forEach(e => { e.vx *= 0.6; e.vy *= 0.6 })
+      for (let i = 0; i < entries.length; i++) {
+        for (let j = i + 1; j < entries.length; j++) {
+          const a = entries[i], b = entries[j]
+          const dx = a.x - b.x, dy = a.y - b.y
+          const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 12)
+          const repulsion = (2800 / (dist * dist)) * alpha
+          const minDist = 46
+          const collision = dist < minDist ? ((minDist - dist) / dist) * 0.45 : 0
+          const fx = (dx / dist) * repulsion + dx * collision
+          const fy = (dy / dist) * repulsion + dy * collision
+          a.vx += fx; a.vy += fy
+          b.vx -= fx; b.vy -= fy
+        }
+      }
+      edges.forEach(edge => {
+        const s = map.get(edge.source), t = map.get(edge.target)
+        if (!s || !t) return
+        const dx = s.x - t.x, dy = s.y - t.y
+        const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 12)
+        const force = (dist - 140) * 0.01 * alpha * edge.weight
+        const fx = (dx / dist) * force, fy = (dy / dist) * force
+        s.vx -= fx; s.vy -= fy
+        t.vx += fx; t.vy += fy
+      })
+      entries.forEach(e => {
+        e.vx += (centerX - e.x) * 0.005 * alpha
+        e.vy += (centerY - e.y) * 0.005 * alpha
+        e.x += e.vx
+        e.y += e.vy
+      })
+    }
+
+    simRef.current = map
     const initial: Record<string, { x: number; y: number }> = {}
     nodes.forEach(n => {
       const s = map.get(n.id)
       if (s) initial[n.id] = { x: s.x, y: s.y }
     })
     setPositions(initial)
-    alphaRef.current = 1
-  }, [nodeIds])
+    alphaRef.current = 0.05
+  }, [nodeIds, nodes, edges])
 
   // Continuous rAF simulation — pauses when not visible
   useEffect(() => {
@@ -932,9 +947,9 @@ const GraphCanvas = ({
       if (alpha > ALPHA_AT_REST) {
         entries.forEach(e => { e.vx *= 0.6; e.vy *= 0.6 })
 
-        const REPULSION = 1600
+        const REPULSION = repelRef.current
         const ATTRACTION = 0.01
-        const IDEAL_LENGTH = 85
+        const IDEAL_LENGTH = linkDistRef.current
         const GRAVITY = 0.005
 
         for (let i = 0; i < entries.length; i++) {
@@ -974,26 +989,11 @@ const GraphCanvas = ({
         })
 
         alphaRef.current *= ALPHA_DECAY
-      } else {
-        // Obsidian-like: almost static, barely perceptible drift
-        const t = frameCount * 0.003
-        entries.forEach(e => {
-          if (!e.pinned) {
-            const phase = e.id.charCodeAt(3) * 0.7
-            // Tiny direct position offset — no velocity accumulation
-            e.x += Math.sin(t + phase) * 0.03
-            e.y += Math.cos(t * 0.8 + phase) * 0.02
-            // Very gentle centering
-            e.x += (cX - e.x) * 0.0001
-            e.y += (cY - e.y) * 0.0001
-          }
-        })
-      }
-
-      if (frameCount % 2 === 0) {
-        const next: Record<string, { x: number; y: number }> = {}
-        currentMap.forEach((v, k) => { next[k] = { x: v.x, y: v.y } })
-        setPositions(next)
+        if (frameCount % 2 === 0) {
+          const next: Record<string, { x: number; y: number }> = {}
+          currentMap.forEach((v, k) => { next[k] = { x: v.x, y: v.y } })
+          setPositions(next)
+        }
       }
 
       rafRef.current = requestAnimationFrame(tick)
@@ -1083,7 +1083,7 @@ const GraphCanvas = ({
 
   const resetView = () => setViewTransform({ x: 0, y: 0, scale: 1 })
 
-  // Active focus: hovered node takes precedence or fallback to selected node
+  // Obsidian-style focus: gentle 0.25 fade (no harsh 0.04 strobing), no size jumping
   const activeFocusId = hoveredNodeId || selectedNodeId
   const activeNeighborSet = useMemo(() => {
     if (!activeFocusId) return new Set<string>()
@@ -1096,32 +1096,41 @@ const GraphCanvas = ({
   }, [activeFocusId, edges])
 
   const edgeOpacity = (edge: GraphEdge) => {
-    if (hoveredEdge === `${edge.source}-${edge.target}`) return 0.95
-    if (!activeFocusId) return isDark ? 0.22 : 0.25
-    const isConnected = edge.source === activeFocusId || edge.target === activeFocusId
-    return isConnected ? 0.95 : 0.04
+    if (hoveredEdge === `${edge.source}-${edge.target}`) return 1
+    if (activeFocusId) {
+      const isConnected = edge.source === activeFocusId || edge.target === activeFocusId
+      return isConnected ? 0.92 : 0.2
+    }
+    return isDark ? 0.28 : 0.6
   }
 
   const nodeOpacity = (nodeId: string) => {
     if (!activeFocusId) return 1
     if (nodeId === activeFocusId) return 1
-    return activeNeighborSet.has(nodeId) ? 0.95 : 0.12
+    return activeNeighborSet.has(nodeId) ? 1 : 0.28
   }
 
   const nodeRadius = (node: GraphNode) => {
-    // Obsidian: delicate small luminescent pips
     const conn = node.connectionCount || 1
-    const base = Math.max(4.5, Math.min(10, 4.5 + conn * 0.7))
-    if (node.id === activeFocusId) return base * 1.35
-    if (activeNeighborSet.has(node.id)) return base * 1.15
+    const base = Math.max(4.5, Math.min(11, 4.2 + conn * 0.75)) * nodeScale
+    if (node.id === selectedNodeId) return base * 1.15
     return base
   }
 
   const isDark = theme === 'dark'
-  const bgClass = isDark ? 'bg-[#0B0D14]' : 'bg-[#F9FAFB]'
-  const edgeColor = isDark ? '#374151' : '#9CA3AF'
-  const edgeHighlight = isDark ? '#34D399' : '#059669'
+  const bgClass = isDark ? 'bg-[#0B0D14]' : 'bg-[#FAF9F6]'
+  const edgeColor = isDark ? '#374151' : '#D5CFC3'
+  const edgeHighlight = isDark ? '#34D399' : '#2F483B'
+  const EDITORIAL_NODE_COLORS: Record<string, string> = {
+    sermon: '#2F483B',
+    passage: '#B45309',
+    theme: '#625680',
+    word: '#24407A',
+    note: '#B44332',
+    series: '#0F766E',
+  }
   const nodeFill = (node: GraphNode) => {
+    if (!isDark) return EDITORIAL_NODE_COLORS[node.type] || '#2F483B'
     return NODE_COLORS[node.type] || '#A78BFA'
   }
 
@@ -1162,40 +1171,47 @@ const GraphCanvas = ({
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          <filter id={`paperShadow-${theme}`} x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="2" floodColor="#161614" floodOpacity="0.14" />
+          </filter>
         </defs>
         <g transform={`translate(${viewTransform.x}, ${viewTransform.y}) scale(${viewTransform.scale})`}>
-          {/* Obsidian Filament Edges */}
+          {/* Obsidian Crisp Filament Edges */}
           {edges.map(edge => {
             const s = positions[edge.source], t = positions[edge.target]
             if (!s || !t) return null
             const edgeKey = `${edge.source}-${edge.target}`
             const isHighlighted = hoveredEdge === edgeKey
             const isConnected = activeFocusId && (edge.source === activeFocusId || edge.target === activeFocusId)
-            const edgeTypeStyle = EDGE_STYLES[edge.type || 'other']
-            const strokeColor = isConnected
-              ? (isDark ? '#34D399' : '#059669')
-              : (isDark ? (edgeTypeStyle?.color || edgeColor) : (edgeTypeStyle?.color || edgeColor))
-            const strokeWidth = isConnected ? 1.6 : (isHighlighted ? 1.4 : 0.75)
+            const strokeColor = isConnected || isHighlighted ? edgeHighlight : edgeColor
+            const strokeWidth = isConnected ? 1.6 : (isHighlighted ? 1.5 : 0.9)
             const op = edgeOpacity(edge)
 
             return (
               <g key={edgeKey}>
-                <line x1={s.x} y1={s.y} x2={t.x} y2={t.y}
+                <line
+                  x1={s.x} y1={s.y} x2={t.x} y2={t.y}
                   stroke={strokeColor}
                   strokeWidth={strokeWidth}
+                  strokeDasharray={edge.type === 'reference' ? '3,3' : undefined}
                   opacity={op}
-                  className="transition-all duration-200"
-                  style={{ cursor: 'pointer' }}
-                  filter={isConnected ? `url(#obsidianNeonGlow-${theme})` : undefined}
+                  className="cursor-pointer"
                   onMouseEnter={() => setHoveredEdge(edgeKey)}
-                  onMouseLeave={() => setHoveredEdge(null)} />
-                {/* Edge label on hover or connected */}
+                  onMouseLeave={() => setHoveredEdge(null)}
+                />
                 {(isHighlighted || (isConnected && edge.label)) && op > 0.3 && (
-                  <text x={(s.x + t.x) / 2} y={(s.y + t.y) / 2 - 4}
-                    textAnchor="middle" fill={isDark ? '#E5E7EB' : '#374151'} fontSize={8}
-                    stroke={isDark ? '#0B0D14' : '#FFFFFF'} strokeWidth={2.5} paintOrder="stroke"
-                    className="pointer-events-none select-none font-medium"
-                    style={{ fontFamily: 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif' }}>
+                  <text
+                    x={(s.x + t.x) / 2}
+                    y={(s.y + t.y) / 2 - 4}
+                    textAnchor="middle"
+                    fill={isDark ? '#E5E7EB' : '#2F483B'}
+                    fontSize={8.5}
+                    stroke={isDark ? '#0B0D14' : '#FAF9F6'}
+                    strokeWidth={3}
+                    paintOrder="stroke"
+                    className="pointer-events-none select-none font-semibold"
+                    style={{ fontFamily: 'var(--font-noto-sans-kr), Pretendard, sans-serif' }}
+                  >
                     {edge.label}
                   </text>
                 )}
@@ -1203,16 +1219,17 @@ const GraphCanvas = ({
             )
           })}
 
-          {/* Obsidian Luminescent Nodes */}
+          {/* Obsidian Nodes & Centered Bottom Labels */}
           {nodes.map(node => {
             const pos = positions[node.id]
             if (!pos) return null
             const r = nodeRadius(node)
             const isSelected = node.id === selectedNodeId
-            const isHovered = node.id === hoveredNodeId
             const isFocused = node.id === activeFocusId
+            const isNeighbor = activeNeighborSet.has(node.id)
             const opacity = nodeOpacity(node.id)
             const fill = nodeFill(node)
+            const showLabel = showAllLabels || isFocused || isNeighbor || viewTransform.scale >= 0.9 || (node.connectionCount || 0) >= 2
 
             return (
               <g key={node.id} data-node-id={node.id}
@@ -1220,84 +1237,59 @@ const GraphCanvas = ({
                 onMouseEnter={() => onHoverNode(node.id)}
                 onMouseLeave={() => onHoverNode(null)}
                 style={{ cursor: 'pointer' }}
-                className="transition-opacity duration-200"
                 opacity={opacity}
               >
-                {/* Selected pulse ripple */}
+                {/* Selected outer ring */}
                 {isSelected && (
-                  <circle cx={pos.x} cy={pos.y} r={r + 6} fill="none"
-                    stroke={fill} strokeWidth={1.5} opacity={0.6}>
-                    <animate attributeName="r" values={`${r + 4};${r + 14};${r + 4}`} dur="2.4s" repeatCount="indefinite" />
-                    <animate attributeName="opacity" values="0.7;0.1;0.7" dur="2.4s" repeatCount="indefinite" />
-                  </circle>
-                )}
-                {/* Recent created node indicator */}
-                {isRecentNode(node) && (
                   <circle cx={pos.x} cy={pos.y} r={r + 4} fill="none"
-                    stroke={fill} strokeWidth={1} opacity={0.8}>
-                    <animate attributeName="r" values={`${r + 4};${r + 10};${r + 4}`} dur="2s" repeatCount="indefinite" />
-                    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite" />
-                  </circle>
+                    stroke={fill} strokeWidth={1.5} opacity={0.8} />
                 )}
 
-                {/* Ambient Aura Glow */}
-                <circle cx={pos.x} cy={pos.y} r={r * 2.4} fill={fill}
-                  opacity={isFocused ? 0.45 : (isDark ? 0.16 : 0.12)}
-                  filter={`url(#obsidianGlow-${theme})`} />
+                {/* Obsidian Solid Circle Node */}
+                <circle
+                  cx={pos.x}
+                  cy={pos.y}
+                  r={r}
+                  fill={fill}
+                  stroke={isFocused ? '#161614' : (isDark ? 'rgba(255,255,255,0.2)' : '#FAF9F6')}
+                  strokeWidth={isFocused ? 2 : 1.25}
+                />
 
-                {/* Core Luminescent Pip */}
-                <circle cx={pos.x} cy={pos.y} r={r} fill={fill}
-                  stroke={isFocused ? '#FFFFFF' : (isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)')}
-                  strokeWidth={isFocused ? 1.5 : 0.75}
-                  filter={isFocused ? `url(#obsidianNeonGlow-${theme})` : undefined} />
-
-                {/* Obsidian Inline Typography Label */}
-                <text
-                  x={pos.x + r + 5}
-                  y={pos.y + 3.5}
-                  textAnchor="start"
-                  fill={isDark ? (isFocused ? '#FFFFFF' : '#D1D5DB') : (isFocused ? '#111827' : '#374151')}
-                  stroke={isDark ? '#0B0D14' : '#FFFFFF'}
-                  strokeWidth={3}
-                  paintOrder="stroke"
-                  fontSize={isFocused ? 11 : 9.5}
-                  fontWeight={isFocused ? 600 : 500}
-                  className="pointer-events-none select-none transition-all duration-200"
-                  style={{ fontFamily: 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif' }}
-                >
-                  {node.label}
-                </text>
-
-                {/* Subtitle pill when hovered or selected */}
-                {(isHovered || isSelected) && node.subtitle && (
+                {/* Obsidian Centered Label Below Node */}
+                {showLabel && (
                   <text
-                    x={pos.x + r + 5}
-                    y={pos.y + 16}
-                    textAnchor="start"
-                    fill={isDark ? '#9CA3AF' : '#6B7280'}
-                    stroke={isDark ? '#0B0D14' : '#FFFFFF'}
-                    strokeWidth={2.5}
+                    x={pos.x}
+                    y={pos.y + r + 13}
+                    textAnchor="middle"
+                    fill={isDark ? (isFocused ? '#FFFFFF' : '#D1D5DB') : (isFocused ? '#161614' : '#57534E')}
+                    stroke={isDark ? '#0B0D14' : '#FAF9F6'}
+                    strokeWidth={3.5}
                     paintOrder="stroke"
-                    fontSize={8}
+                    fontSize={isFocused ? 11 : 9.5}
+                    fontWeight={isFocused ? 700 : 500}
                     className="pointer-events-none select-none"
-                    style={{ fontFamily: 'Pretendard, -apple-system, BlinkMacSystemFont, sans-serif' }}
+                    style={{ fontFamily: 'var(--font-noto-sans-kr), Pretendard, sans-serif' }}
                   >
-                    {node.subtitle}
+                    {node.label}
                   </text>
                 )}
 
-                {/* Small connection count badge for high degree nodes */}
-                {(node.connectionCount || 0) > 3 && (
-                  <g pointerEvents="none">
-                    <circle cx={pos.x - r * 0.7} cy={pos.y - r * 0.7} r={r * 0.45}
-                      fill={isDark ? '#111827' : '#FFFFFF'} stroke={fill} strokeWidth={1} />
-                    <text x={pos.x - r * 0.7} y={pos.y - r * 0.7 + 2.5}
-                      textAnchor="middle" fill={fill}
-                      fontSize={Math.max(6.5, r * 0.55)} fontWeight="700"
-                      style={{ fontFamily: 'Pretendard, -apple-system, sans-serif' }}>
-                      {node.connectionCount}
-                    </text>
-                  </g>
+                {/* Subtitle on focused node */}
+                {isFocused && node.subtitle && (
+                  <text
+                    x={pos.x}
+                    y={pos.y + r + 25}
+                    textAnchor="middle"
+                    fill={isDark ? '#9CA3AF' : '#8C877E'}
+                    stroke={isDark ? '#0B0D14' : '#FAF9F6'}
+                    strokeWidth={3}
+                    paintOrder="stroke"
+                    fontSize={8.5}
+                    className="pointer-events-none select-none"
+                    style={{ fontFamily: 'var(--font-noto-sans-kr), Pretendard, sans-serif' }}
+                  >
+                    {node.subtitle}
+                  </text>
                 )}
               </g>
             )
@@ -1305,11 +1297,122 @@ const GraphCanvas = ({
         </g>
       </svg>
 
+      {/* Top-Right Obsidian Graph Settings Panel */}
+      <div className="absolute top-3 right-3 z-20 flex flex-col items-end gap-2">
+        <button
+          onClick={() => setShowSettings(v => !v)}
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-[11.5px] font-medium shadow-sm transition-colors ${
+            showSettings
+              ? 'bg-[#161614] border-[#161614] text-white'
+              : 'bg-white border-[#E6E2D9] text-[#57534E] hover:text-[#161614]'
+          }`}
+          title="그래프 표시 및 물리 설정"
+        >
+          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          <span>그래프 설정</span>
+        </button>
+
+        {showSettings && (
+          <div className="w-60 bg-white border border-[#E6E2D9] rounded-md shadow-lg p-4 space-y-3.5 text-[#161614]">
+            <div className="flex items-center justify-between pb-2 border-b border-[#EFECE5]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8C877E]">표시 · 물리 설정</span>
+              <button
+                onClick={() => {
+                  setNodeScale(1)
+                  setRepelStrength(2600)
+                  setLinkDistance(125)
+                  setShowAllLabels(false)
+                  alphaRef.current = 0.8
+                }}
+                className="text-[11px] text-[#2F483B] hover:underline font-medium"
+              >
+                기본값
+              </button>
+            </div>
+
+            <label className="flex items-center justify-between text-[12px] cursor-pointer">
+              <span className="text-[#57534E] font-medium">모든 라벨 표시</span>
+              <input
+                type="checkbox"
+                checked={showAllLabels}
+                onChange={e => setShowAllLabels(e.target.checked)}
+                className="accent-[#2F483B]"
+              />
+            </label>
+
+            <div className="space-y-1">
+              <div className="flex justify-between text-[11.5px]">
+                <span className="text-[#57534E]">노드 크기</span>
+                <span className="text-[#8C877E] tabular-nums">{nodeScale.toFixed(1)}x</span>
+              </div>
+              <input
+                type="range" min="0.7" max="1.6" step="0.1"
+                value={nodeScale}
+                onChange={e => setNodeScale(parseFloat(e.target.value))}
+                className="w-full accent-[#2F483B]"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex justify-between text-[11.5px]">
+                <span className="text-[#57534E]">반발력 (간격)</span>
+                <span className="text-[#8C877E] tabular-nums">{repelStrength}</span>
+              </div>
+              <input
+                type="range" min="1200" max="5000" step="200"
+                value={repelStrength}
+                onChange={e => { setRepelStrength(parseInt(e.target.value, 10)); alphaRef.current = 0.6 }}
+                className="w-full accent-[#2F483B]"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex justify-between text-[11.5px]">
+                <span className="text-[#57534E]">연결선 거리</span>
+                <span className="text-[#8C877E] tabular-nums">{linkDistance}px</span>
+              </div>
+              <input
+                type="range" min="70" max="220" step="10"
+                value={linkDistance}
+                onChange={e => { setLinkDistance(parseInt(e.target.value, 10)); alphaRef.current = 0.6 }}
+                className="w-full accent-[#2F483B]"
+              />
+            </div>
+
+            <button
+              onClick={() => { alphaRef.current = 0.9 }}
+              className="w-full py-1.5 rounded bg-[#F4F1EA] hover:bg-[#EAE5DA] border border-[#E6E2D9] text-[12px] font-medium text-[#161614] transition-colors"
+            >
+              물리 배치 다시 정렬
+            </button>
+          </div>
+        )}
+      </div>
+
       {/* Controls */}
-      <div className="absolute bottom-4 right-4 flex flex-col gap-1.5 z-20">
-        <button onClick={resetView}
-          className={`${isDark ? 'bg-[#1a1a2e] border-white/10 text-white/40' : 'bg-white border-paper-200 text-paper-500'} text-[11px] px-3 py-1.5 rounded-lg shadow-sm hover:${isDark ? 'bg-[#222240]' : 'bg-paper-50'} transition-colors`}>
-          초기화
+      <div className="absolute bottom-4 right-4 flex items-center gap-1.5 z-20 bg-white border border-[#E6E2D9] rounded-md p-1 shadow-sm">
+        <button
+          onClick={() => setViewTransform(prev => ({ ...prev, scale: Math.min(5, prev.scale * 1.15) }))}
+          className="px-2 py-1 text-xs font-medium text-[#57534E] hover:text-[#161614] hover:bg-[#FAF9F6] rounded transition-colors"
+          title="확대"
+        >
+          +
+        </button>
+        <button
+          onClick={() => setViewTransform(prev => ({ ...prev, scale: Math.max(0.2, prev.scale * 0.85) }))}
+          className="px-2 py-1 text-xs font-medium text-[#57534E] hover:text-[#161614] hover:bg-[#FAF9F6] rounded transition-colors"
+          title="축소"
+        >
+          −
+        </button>
+        <div className="w-px h-4 bg-[#E6E2D9]" />
+        <button
+          onClick={resetView}
+          className="text-[11.5px] font-medium px-2.5 py-1 rounded text-[#57534E] hover:text-[#161614] hover:bg-[#FAF9F6] transition-colors"
+        >
+          화면 맞춤
         </button>
       </div>
     </div>

@@ -44,14 +44,14 @@ interface SimNode {
   fy?: number | null
 }
 
-// ─── Obsidian Knowledge Graph Color Palette ───
+// ─── Editorial Archive Knowledge Graph Color Palette ───
 const TYPE_COLOR: Record<string, string> = {
-  sermon: '#34D399',  // Obsidian Emerald (설교)
-  passage: '#FBBF24', // Obsidian Amber/Gold (본문)
-  theme: '#A78BFA',   // Obsidian Lavender (주제)
-  word: '#38BDF8',    // Obsidian Cyan (원어)
-  note: '#FB7185',    // Obsidian Rose (통찰)
-  series: '#818CF8',  // Obsidian Indigo (시리즈)
+  sermon: '#2F483B',  // Forest Sage (설교)
+  passage: '#B45309', // Warm Amber (본문)
+  theme: '#6D28D9',   // Deep Plum (주제)
+  word: '#0369A1',    // Classic Slate Blue (원어)
+  note: '#BE123C',    // Burgundy Rose (통찰)
+  series: '#4338CA',  // Editorial Indigo (시리즈)
 }
 
 const TYPE_LABEL: Record<string, string> = {
@@ -68,7 +68,7 @@ interface MinistryConstellationProps {
   height?: number
 }
 
-export default function MinistryConstellation({ onSelectNode, height = 360 }: MinistryConstellationProps) {
+export default function MinistryConstellation({ onSelectNode, height = 420 }: MinistryConstellationProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const simRef = useRef<Simulation<SimNode, undefined> | null>(null)
@@ -260,7 +260,7 @@ export default function MinistryConstellation({ onSelectNode, height = 360 }: Mi
       return { n, conns, recency, score }
     })
     scored.sort((a, b) => b.score - a.score)
-    return scored.slice(0, 26).map((s) => ({ ...s.n, _conns: s.conns, _recency: s.recency }))
+    return scored.slice(0, 18).map((s) => ({ ...s.n, _conns: s.conns, _recency: s.recency }))
   }, [allNodes, allEdges])
 
   const topNodeIds = useMemo(() => new Set(topNodes.map((t) => t.id)), [topNodes])
@@ -329,18 +329,26 @@ export default function MinistryConstellation({ onSelectNode, height = 360 }: Mi
     edgesRef.current = simEdges
     nodeMapRef.current = nodeMap
 
-    // Obsidian Physics tuning: gentle repulsion, subtle center gravity, clear link distance
+    // Editorial Cartography Physics: generous repulsion & collision so labels never overlap
     const sim = forceSimulation<SimNode>(simNodes)
-      .force('charge', forceManyBody<SimNode>().strength(-140))
-      .force('center', forceCenter(centerX, centerY).strength(0.04))
+      .force('charge', forceManyBody<SimNode>().strength(-320))
+      .force('center', forceCenter(centerX, centerY).strength(0.06))
       .force('link', forceLink<SimNode, { source: string; target: string; weight: number }>(simEdges as any)
         .id((d: any) => d.id)
-        .distance(75)
-        .strength(0.35))
-      .force('collide', forceCollide<SimNode>().radius((d) => d.r + 14).strength(0.8))
-      .alpha(0.9)
-      .alphaDecay(0.02)
-      .on('tick', () => setTick((t) => (t + 1) % 1000000))
+        .distance(105)
+        .strength(0.3))
+      .force('collide', forceCollide<SimNode>().radius((d) => d.r + 34).strength(0.9))
+      .alpha(0.95)
+      .alphaDecay(0.025)
+      .on('tick', () => {
+        const w = sizeRef.current.w
+        const h = sizeRef.current.h
+        simNodes.forEach((n) => {
+          n.x = Math.max(44, Math.min(w - 135, n.x))
+          n.y = Math.max(54, Math.min(h - 54, n.y))
+        })
+        setTick((t) => (t + 1) % 1000000)
+      })
 
     simRef.current = sim
 
@@ -487,39 +495,34 @@ export default function MinistryConstellation({ onSelectNode, height = 360 }: Mi
   }, [hoveredId, adjMap])
 
   return (
-    <div className="space-y-2">
-      {/* ─── Obsidian Knowledge Canvas Container ─── */}
+    <div className="space-y-2.5">
+      {/* ─── Editorial Knowledge Map Container ─── */}
       <div
         ref={containerRef}
-        className="relative rounded-3xl border border-white/10 bg-[#0B0D14] overflow-hidden shadow-2xl select-none"
+        className="relative rounded-xl border border-[#E6E2D9] bg-white overflow-hidden shadow-xs select-none"
         style={{ height }}
       >
-        {/* Obsidian subtle Dot Grid Background */}
-        <div className="absolute inset-0 pointer-events-none opacity-20"
+        {/* Subtle Editorial Paper Dot Grid */}
+        <div className="absolute inset-0 pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(circle, rgba(255, 255, 255, 0.25) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(circle, rgba(22, 22, 20, 0.085) 1px, transparent 1px)',
             backgroundSize: '24px 24px',
           }}
         />
 
-        {/* Deep ambient nebula glows */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-[90px]" />
-          <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-purple-500/10 blur-[90px]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-indigo-500/5 blur-[120px]" />
-        </div>
-
         {loading ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-            <div className="w-6 h-6 rounded-full border-2 border-emerald-400/30 border-t-emerald-400 animate-spin" />
-            <span className="text-[11px] font-mono text-slate-400">지식 그래프 렌더링 중...</span>
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#FAF9F6]/60">
+            <div className="w-6 h-6 rounded-full border-2 border-[#E6E2D9] border-t-[#2F483B] animate-spin" />
+            <span className="text-xs text-[#57534E] font-medium">지식 연결망을 불러오는 중...</span>
           </div>
         ) : topNodes.length === 0 ? (
-          <div className="absolute inset-0 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#FAF9F6]/40">
             <div className="text-center px-6">
-              <div className="w-10 h-10 mx-auto mb-2 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-lg">🕸️</div>
-              <p className="text-xs text-slate-300 font-bold">아직 연결된 지식 노드가 없습니다</p>
-              <p className="text-[10px] text-slate-500 mt-1">설교 연구를 시작하면 성경 본문과 신학 주제가 자동으로 연결됩니다</p>
+              <div className="w-10 h-10 mx-auto mb-2.5 rounded-xl bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center text-sm text-[#2F483B] font-editorial font-semibold">
+                §
+              </div>
+              <p className="text-xs text-[#161614] font-semibold">아직 연결된 지식 노드가 없습니다</p>
+              <p className="text-[11px] text-[#57534E] mt-1">설교 연구를 시작하면 성경 본문과 신학 주제가 자동으로 연결됩니다</p>
             </div>
           </div>
         ) : null}
@@ -527,47 +530,41 @@ export default function MinistryConstellation({ onSelectNode, height = 360 }: Mi
         {/* ─── SVG Canvas ─── */}
         <svg ref={svgRef} width={size.w} height={size.h} className="block relative z-10 w-full h-full cursor-grab active:cursor-grabbing">
           <defs>
-            {/* Obsidian Luminescent Aura Glows */}
             {Object.entries(TYPE_COLOR).map(([t, c]) => (
-              <radialGradient key={t} id={`obsidianGlow-${t}`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor={c} stopOpacity="0.8" />
-                <stop offset="45%" stopColor={c} stopOpacity="0.3" />
+              <radialGradient key={t} id={`editorialHalo-${t}`} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor={c} stopOpacity="0.22" />
+                <stop offset="70%" stopColor={c} stopOpacity="0.06" />
                 <stop offset="100%" stopColor={c} stopOpacity="0" />
               </radialGradient>
             ))}
-
-            {/* Neon Filter for active edges */}
-            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="1.5" result="blur" />
-              <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
           </defs>
 
-          {/* ─── Obsidian Filament Edges ─── */}
+          {/* ─── Editorial Filament Edges ─── */}
           <g className="edges-layer">
             {edgesRef.current.map((e, i) => {
-              const s = nodeMapRef.current.get(e.source)
-              const t = nodeMapRef.current.get(e.target)
+              const sourceId = typeof e.source === 'string' ? e.source : (e.source as unknown as SimNode).id
+              const targetId = typeof e.target === 'string' ? e.target : (e.target as unknown as SimNode).id
+              const s = typeof e.source === 'object' ? (e.source as unknown as SimNode) : nodeMapRef.current.get(sourceId)
+              const t = typeof e.target === 'object' ? (e.target as unknown as SimNode) : nodeMapRef.current.get(targetId)
               if (!s || !t) return null
 
-              const isConnectedToHover = hoveredId && (e.source === hoveredId || e.target === hoveredId)
-              const isConnectedToSelected = selectedId && (e.source === selectedId || e.target === selectedId)
+              const isConnectedToHover = hoveredId && (sourceId === hoveredId || targetId === hoveredId)
+              const isConnectedToSelected = selectedId && (sourceId === selectedId || targetId === selectedId)
               const isHighlight = isConnectedToHover || isConnectedToSelected
 
-              const sourceColor = TYPE_COLOR[s.type] || '#A5B4FC'
+              const sourceColor = TYPE_COLOR[s.type] || '#2F483B'
               const timeOpacity = (getNodeOpacity(s) + getNodeOpacity(t)) / 2
 
-              // Dim non-connected edges deeply when hovering
-              let edgeOpacity = timeOpacity * 0.45
-              let strokeColor = 'rgba(255, 255, 255, 0.12)'
-              let strokeWidth = 0.75
+              let edgeOpacity = timeOpacity * 0.72
+              let strokeColor = '#CFC9BD'
+              let strokeWidth = 1.1
 
               if (isHighlight) {
-                edgeOpacity = 0.95
+                edgeOpacity = 0.9
                 strokeColor = sourceColor
-                strokeWidth = 1.6
+                strokeWidth = 1.75
               } else if (hoveredId || selectedId) {
-                edgeOpacity = 0.04
+                edgeOpacity = 0.08
               }
 
               return (
@@ -580,25 +577,23 @@ export default function MinistryConstellation({ onSelectNode, height = 360 }: Mi
                   stroke={strokeColor}
                   strokeWidth={strokeWidth}
                   opacity={edgeOpacity}
-                  filter={isHighlight ? 'url(#neonGlow)' : undefined}
                   style={{ transition: 'opacity 180ms ease, stroke 180ms ease, stroke-width 180ms ease' }}
                 />
               )
             })}
           </g>
 
-          {/* ─── Obsidian Luminescent Nodes & Typography ─── */}
+          {/* ─── Editorial Cartography Nodes & Typography ─── */}
           <g className="nodes-layer">
             {nodesRef.current.map((n) => {
               const baseOpacity = getNodeOpacity(n)
-              const color = TYPE_COLOR[n.type] || '#9CA3AF'
+              const color = TYPE_COLOR[n.type] || '#57534E'
               const isHover = hoveredId === n.id
               const isSelected = selectedId === n.id
               const isConnected = activeNeighbors ? activeNeighbors.has(n.id) : true
 
-              // Obsidian Deep Dimming on non-connected nodes
-              const nodeOpacity = baseOpacity * (isConnected ? 1 : 0.12)
-              const labelOpacity = isHover || isSelected ? 1 : (isConnected ? 0.75 : 0.08)
+              const nodeOpacity = baseOpacity * (isConnected ? 1 : 0.16)
+              const labelOpacity = isHover || isSelected ? 1 : (isConnected ? 0.88 : 0.14)
 
               return (
                 <g
@@ -608,48 +603,47 @@ export default function MinistryConstellation({ onSelectNode, height = 360 }: Mi
                   style={{ cursor: 'pointer', transition: 'opacity 180ms ease' }}
                   opacity={nodeOpacity}
                 >
-                  {/* Subtle Luminescent Aura Glow */}
+                  {/* Soft Tint Halo */}
                   <circle
-                    r={n.r * 2.4}
-                    fill={`url(#obsidianGlow-${n.type})`}
-                    opacity={isHover || isSelected ? 0.9 : 0.35}
+                    r={n.r * 2.2}
+                    fill={`url(#editorialHalo-${n.type})`}
+                    opacity={isHover || isSelected ? 1 : 0.5}
                     style={{ transition: 'opacity 180ms ease' }}
                   />
 
-                  {/* Selected / Hover Ring Animation */}
+                  {/* Selected / Hover Focus Ring */}
                   {(isHover || isSelected) && (
                     <circle
-                      r={n.r + 3.5}
+                      r={n.r + 4}
                       fill="none"
                       stroke={color}
                       strokeWidth={1.5}
                       strokeDasharray={isSelected ? '3 3' : undefined}
-                      opacity={0.9}
+                      opacity={0.85}
                     />
                   )}
 
-                  {/* Obsidian Core Dot */}
+                  {/* Core Pip Dot */}
                   <circle
                     r={n.r}
                     fill={color}
                     fillOpacity={1}
                     stroke="#FFFFFF"
-                    strokeWidth={isHover || isSelected ? 1.8 : 0.9}
-                    strokeOpacity={isHover || isSelected ? 1 : 0.4}
+                    strokeWidth={isHover || isSelected ? 2 : 1.5}
                     style={{ transition: 'transform 180ms ease, stroke-width 180ms ease' }}
                   />
 
-                  {/* Obsidian Inline Label with dark outline */}
+                  {/* Crisp Ink Label with White Paper Halo */}
                   <text
-                    x={n.r + 6}
+                    x={n.r + 7}
                     y={3.5}
-                    fill={isHover || isSelected ? '#FFFFFF' : '#CBD5E1'}
-                    fontSize={10}
-                    fontWeight={isHover || isSelected ? 700 : 600}
-                    letterSpacing="-0.02em"
+                    fill={isHover || isSelected ? '#161614' : '#3F3D38'}
+                    fontSize={10.5}
+                    fontWeight={isHover || isSelected ? 700 : 500}
+                    letterSpacing="-0.015em"
                     paintOrder="stroke"
-                    stroke="#0B0D14"
-                    strokeWidth={3.5}
+                    stroke="#FFFFFF"
+                    strokeWidth={4}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     opacity={labelOpacity}
@@ -660,7 +654,7 @@ export default function MinistryConstellation({ onSelectNode, height = 360 }: Mi
                       transition: 'opacity 180ms ease, fill 180ms ease',
                     }}
                   >
-                    {n.label.length > 13 ? n.label.slice(0, 13) + '…' : n.label}
+                    {n.label.length > 14 ? n.label.slice(0, 14) + '…' : n.label}
                   </text>
                 </g>
               )
@@ -668,81 +662,80 @@ export default function MinistryConstellation({ onSelectNode, height = 360 }: Mi
           </g>
         </svg>
 
-        {/* ─── Obsidian Floating Tooltip ─── */}
+        {/* ─── Editorial Floating Tooltip ─── */}
         {tooltip && (
           <div
-            className="absolute pointer-events-none z-30 bg-[#0E121E]/95 backdrop-blur-xl border border-white/15 rounded-xl px-3 py-2 shadow-2xl animate-in fade-in zoom-in-95 duration-100"
+            className="absolute pointer-events-none z-30 bg-white/95 backdrop-blur-md border border-[#E6E2D9] rounded-lg px-3.5 py-2.5 shadow-lg"
             style={{
-              left: Math.min(tooltip.x + 14, size.w - 220),
-              top: Math.min(tooltip.y + 14, size.h - 90),
-              maxWidth: 220,
+              left: Math.min(tooltip.x + 14, size.w - 230),
+              top: Math.min(tooltip.y + 14, size.h - 96),
+              maxWidth: 230,
             }}
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.8 h-1.8 rounded-full" style={{ backgroundColor: TYPE_COLOR[tooltip.node.type] }} />
-                <span className="text-[9.5px] text-slate-400 font-extrabold uppercase tracking-wider">{TYPE_LABEL[tooltip.node.type] || tooltip.node.type}</span>
+                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: TYPE_COLOR[tooltip.node.type] }} />
+                <span className="text-[10px] text-[#57534E] font-semibold uppercase tracking-wider">{TYPE_LABEL[tooltip.node.type] || tooltip.node.type}</span>
               </div>
-              <span className="text-[8.5px] font-mono text-slate-500 font-semibold">{tooltip.node.conns}개 연결</span>
+              <span className="text-[10px] font-mono text-[#8C877E]">{tooltip.node.conns}개 연결</span>
             </div>
-            <p className="text-[11.5px] text-white font-bold leading-tight mt-1 truncate">{tooltip.node.label}</p>
+            <p className="text-xs text-[#161614] font-semibold leading-snug mt-1 truncate">{tooltip.node.label}</p>
             {tooltip.node.subtitle && (
-              <p className="text-[10px] text-slate-400 mt-0.5 truncate">{tooltip.node.subtitle}</p>
+              <p className="text-[11px] text-[#57534E] mt-0.5 truncate">{tooltip.node.subtitle}</p>
             )}
-            <div className="flex items-center gap-1 mt-1.5 pt-1.5 border-t border-white/5 text-[9px] text-emerald-400 font-bold">
-              <span>클릭하여 관련 말씀 필터링</span>
+            <div className="flex items-center gap-1 mt-2 pt-1.5 border-t border-[#E6E2D9] text-[10px] text-[#2F483B] font-semibold">
+              <span>클릭하여 관련 설교 필터링</span>
               <span>→</span>
             </div>
           </div>
         )}
 
-        {/* ─── Obsidian Minimal Top-Right Control Bar ─── */}
+        {/* ─── Top-Right Minimal Control Bar ─── */}
         <div className="absolute top-3 right-3 flex items-center gap-1.5 z-20">
-          <div className="flex items-center gap-2 text-[10px] text-slate-400 font-bold bg-[#0E121E]/80 px-2.5 py-1 rounded-xl border border-white/10 backdrop-blur-md shadow-sm">
+          <div className="flex items-center gap-2 text-[11px] text-[#57534E] font-medium bg-[#FAF9F6]/95 px-3 py-1 rounded-lg border border-[#E6E2D9] backdrop-blur-xs">
             <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2F483B]" />
               <span>{topNodes.length}개 노드</span>
             </span>
-            <span className="text-white/20">·</span>
+            <span className="text-[#D5CFC4]">·</span>
             <span>{edgesRef.current.length}개 연결</span>
           </div>
 
           <button
             onClick={handleReheat}
-            className="flex items-center justify-center w-7 h-7 rounded-xl bg-[#0E121E]/80 hover:bg-[#1A2035] text-slate-300 hover:text-white border border-white/10 backdrop-blur-md shadow-sm transition-all hover:scale-105 active:scale-95"
-            title="물리 시뮬레이션 재배치 (Reheat)"
+            className="flex items-center justify-center px-2.5 h-7 rounded-lg bg-[#FAF9F6]/95 hover:bg-[#F4F1EA] text-[#57534E] hover:text-[#161614] border border-[#E6E2D9] backdrop-blur-xs text-[11px] font-medium transition-colors"
+            title="노드 배치 새로고침"
           >
-            <span className="text-xs">⚡</span>
+            재배치
           </button>
         </div>
 
-        {/* ─── Obsidian Minimal Bottom-Left Category Legend ─── */}
-        <div className="absolute bottom-3 left-3 flex items-center gap-2 flex-wrap text-[9.5px] text-slate-400 font-bold bg-[#0E121E]/80 px-3 py-1.5 rounded-xl border border-white/10 backdrop-blur-md shadow-sm z-20">
+        {/* ─── Bottom-Left Category Legend ─── */}
+        <div className="absolute bottom-3 left-3 flex items-center gap-3 flex-wrap text-[11px] text-[#57534E] font-medium bg-[#FAF9F6]/95 px-3.5 py-1.5 rounded-lg border border-[#E6E2D9] backdrop-blur-xs z-20">
           {Object.entries(TYPE_COLOR).map(([t, c]) => (
-            <span key={t} className="flex items-center gap-1.2 hover:text-white transition-colors cursor-default">
-              <span className="w-1.8 h-1.8 rounded-full shadow-xs" style={{ backgroundColor: c }} />
+            <span key={t} className="flex items-center gap-1.5 cursor-default">
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: c }} />
               <span>{TYPE_LABEL[t]}</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* ─── Obsidian Time Scrubber (시간 흐름 탐색) ─── */}
+      {/* ─── Editorial Time Scrubber (연대기 탐색) ─── */}
       {dateRange && (
-        <div className="rounded-2xl border border-white/10 bg-[#0B0D14]/80 px-4 py-2 backdrop-blur-md shadow-sm">
+        <div className="rounded-xl border border-[#E6E2D9] bg-white px-4 py-2.5 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 text-[10.5px] font-extrabold text-slate-400 shrink-0">
-              <span className="text-xs">⏱</span>
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#57534E] shrink-0">
               <span>연대기 탐색</span>
             </div>
-            <div className="flex-1 flex items-center gap-2">
-              <span className="text-[10px] text-slate-400 font-mono font-medium shrink-0 tabular-nums">
+            <div className="flex-1 flex items-center gap-2.5">
+              <span className="text-[11px] text-[#8C877E] font-mono shrink-0 tabular-nums">
                 {new Date(dateRange.min + (dateRange.max - dateRange.min) * (timePos / 100)).toLocaleDateString('ko-KR', { year: 'numeric', month: 'short' })}
               </span>
               <div className="flex-1 relative h-1.5 group">
-                <div className="absolute inset-0 rounded-full bg-white/10" />
+                <div className="absolute inset-0 rounded-full bg-[#F4F1EA]" />
                 <div
-                  className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-emerald-500/50 via-purple-500/50 to-indigo-500/50"
+                  className="absolute inset-y-0 left-0 rounded-full bg-[#2F483B]"
                   style={{ width: `${timePos}%` }}
                 />
                 <input
@@ -754,27 +747,27 @@ export default function MinistryConstellation({ onSelectNode, height = 360 }: Mi
                   className="absolute inset-0 w-full opacity-0 cursor-pointer"
                 />
                 <div
-                  className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-white border-2 border-indigo-500 shadow-md pointer-events-none transition-transform group-hover:scale-125"
-                  style={{ left: `calc(${timePos}% - 6px)` }}
+                  className="absolute top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-[#2F483B] shadow-xs pointer-events-none transition-transform group-hover:scale-110"
+                  style={{ left: `calc(${timePos}% - 7px)` }}
                 />
               </div>
-              <span className="text-[10px] text-emerald-400 font-bold shrink-0 tabular-nums">오늘</span>
+              <span className="text-[11px] text-[#2F483B] font-semibold shrink-0 tabular-nums">오늘</span>
             </div>
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               {timePos < 100 && (
                 <button
                   onClick={() => setTimePos(100)}
-                  className="text-[10px] text-emerald-400 hover:text-emerald-300 font-bold px-2 py-0.5 rounded-lg hover:bg-emerald-500/10 transition-colors"
+                  className="text-[11px] text-[#2F483B] hover:underline font-medium px-2 py-0.5 rounded hover:bg-[#F4F1EA] transition-colors"
                 >
-                  ↻ 오늘로 리셋
+                  오늘로 리셋
                 </button>
               )}
               {selectedId && (
                 <button
                   onClick={() => { setSelectedId(null); onSelectNode?.('') }}
-                  className="text-[10px] text-slate-400 hover:text-slate-200 font-bold px-2 py-0.5 rounded-lg hover:bg-white/5 transition-colors"
+                  className="text-[11px] text-[#57534E] hover:text-[#161614] font-medium px-2 py-0.5 rounded hover:bg-[#F4F1EA] transition-colors"
                 >
-                  ✕ 선택 해제
+                  선택 해제
                 </button>
               )}
             </div>

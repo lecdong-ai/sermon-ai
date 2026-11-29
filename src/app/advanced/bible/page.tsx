@@ -662,67 +662,70 @@ export default function BiblePage() {
         quickRefError={quickRefError}
       />
 
-      <div className="flex-1 flex flex-col min-w-0" key={passageKey}>
-        <div className="flex-1 overflow-y-auto p-6 scrollbar-thin">
-          <div className="max-w-[900px] mx-auto space-y-6">
-            <div className="flex items-center justify-between">
+      <div className="flex-1 flex flex-col min-w-0 bg-[#FAF9F6]" key={passageKey}>
+        <div className="flex-1 overflow-y-auto p-6 sm:p-8 scrollbar-thin">
+          <div className="max-w-[920px] mx-auto space-y-6">
+            <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E6E2D9]">
               <div>
-                <div className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">성경 연구</span>
-                </div>
-                <h2 className="text-xl font-extrabold text-white mt-1">성경 연구</h2>
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#8C877E]">
+                  SCRIPTURE STUDY · 성경 본문 연구
+                </p>
+                <h2 className="font-editorial text-[1.6rem] sm:text-[2rem] font-medium tracking-[-0.02em] text-[#161614] mt-1">
+                  {book} {chapter}장 {verseStart}–{verseEnd}절
+                </h2>
                 <p
-                  className="text-xs text-slate-500 font-bold mt-0.5 cursor-pointer select-none transition-colors hover:text-slate-300"
+                  className="text-[13px] text-[#57534E] font-medium mt-1 cursor-pointer select-none transition-colors hover:text-[#2F483B]"
                   onClick={cycleTranslation}
                   title="번역 순환: 한글 → 원문 → NIV → ESV"
                 >
-                  {book} {chapter}장 {verseStart}절~{verseEnd}절
-                  {!showTranslations.greek ? '' : !showTranslations.niv ? ' · +원문' : !showTranslations.esv ? ' · +NIV' : ' · +ESV'}
+                  번역 보기: 개역개정
+                  {showTranslations.greek ? ' · 원문' : ''}
+                  {showTranslations.niv ? ' · NIV' : ''}
+                  {showTranslations.esv ? ' · ESV' : ''}
+                  <span className="text-[#8C877E] ml-1.5">(클릭하여 전환)</span>
                 </p>
               </div>
               {data && (
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-slate-500 font-bold bg-white/5 border border-white/5 px-3 py-1.5 rounded-xl">
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-[12px] text-[#57534E] font-medium bg-[#F4F1EA] border border-[#E6E2D9] px-3 py-1.5 rounded-md tabular-nums">
                     원어 {Object.keys(data.words).length}개 · 주석 {data.commentaries.length}건
                   </span>
                 </div>
               )}
-            </div>
+            </header>
 
             {isLoading && !data && (
-              <div className="flex flex-col items-center justify-center py-20 space-y-6">
-                <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                  <Loader2 className="w-8 h-8 text-indigo-400 animate-spin" />
+              <div className="flex flex-col items-center justify-center py-20 space-y-5 bg-white border border-[#E6E2D9] rounded-md p-8">
+                <div className="w-12 h-12 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center">
+                  <Loader2 className="w-6 h-6 text-[#2F483B] animate-spin" />
                 </div>
                 <div className="text-center">
-                  <h3 className="text-lg font-bold text-white">AI가 본문을 분석하고 있습니다</h3>
-                  <p className="text-sm text-slate-400 mt-1">{book} {chapter}:{verseStart}{verseEnd > verseStart ? `-${verseEnd}` : ''}</p>
-                  <p className="text-sm text-slate-400">원문 분석, 주석 등을 생성하는 중입니다 (3-5초 소요)</p>
+                  <h3 className="font-editorial text-lg font-medium text-[#161614]">본문과 주석을 불러오고 있습니다</h3>
+                  <p className="text-[13.5px] text-[#57534E] mt-1">{book} {chapter}:{verseStart}{verseEnd > verseStart ? `–${verseEnd}` : ''}</p>
+                  <p className="text-[12.5px] text-[#8C877E] mt-0.5">원문 단어, 문맥, 주석 자료를 정리하는 중입니다 (약 3~5초)</p>
                 </div>
-                <div className="w-full max-w-lg space-y-3 animate-pulse">
-                  <div className="h-4 bg-white/5 rounded-xl w-3/4" />
-                  <div className="h-4 bg-white/5 rounded-xl w-full" />
-                  <div className="h-4 bg-white/5 rounded-xl w-5/6" />
-                  <div className="h-20 bg-white/5 rounded-xl w-full" />
+                <div className="w-full max-w-md space-y-2.5 animate-pulse pt-2">
+                  <div className="h-3.5 bg-[#F4F1EA] rounded w-3/4 mx-auto" />
+                  <div className="h-3.5 bg-[#F4F1EA] rounded w-full" />
+                  <div className="h-3.5 bg-[#F4F1EA] rounded w-5/6 mx-auto" />
                 </div>
               </div>
             )}
 
             {error && !data && (
-              <div className="flex flex-col items-center justify-center py-20 space-y-6">
-                <div className="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                  <svg className="w-8 h-8 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="flex flex-col items-center justify-center py-16 space-y-5 bg-white border border-[#E6E2D9] rounded-md p-8">
+                <div className="w-12 h-12 rounded-md bg-[#FCF5F4] border border-[#F2D2CD] flex items-center justify-center">
+                  <svg className="w-6 h-6 text-[#B44332]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
                   </svg>
                 </div>
                 <div className="text-center">
-                  <h3 className="text-lg font-bold text-white">분석 중 오류 발생</h3>
-                  <p className="text-sm text-red-400/80 mt-2">{error}</p>
+                  <h3 className="font-editorial text-lg font-medium text-[#161614]">본문을 불러오지 못했습니다</h3>
+                  <p className="text-[13px] text-[#B44332] mt-1.5">{error}</p>
                 </div>
                 <button
                   onClick={handleLoad}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition-colors"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13px] font-medium transition-colors"
                 >
                   <Loader2 className="w-4 h-4" />
                   다시 시도
@@ -731,15 +734,15 @@ export default function BiblePage() {
             )}
 
             {!data && !isLoading && !error && (
-              <div className="flex flex-col items-center justify-center py-20 space-y-6">
-                <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
-                  <svg className="w-8 h-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                  </svg>
+              <div className="flex flex-col items-center justify-center py-20 space-y-4 bg-white border border-[#E6E2D9] rounded-md p-8">
+                <div className="w-12 h-12 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] flex items-center justify-center">
+                  <BookOpen className="w-6 h-6 text-[#2F483B]" />
                 </div>
                 <div className="text-center">
-                  <h3 className="text-lg font-bold text-white">본문을 선택하세요</h3>
-                  <p className="text-sm text-slate-400 mt-1">왼쪽에서 책, 장, 절을 선택한 후<br />&quot;본문 불러오기&quot;를 클릭하면 AI가 분석합니다</p>
+                  <h3 className="font-editorial text-lg font-medium text-[#161614]">연구할 성경 본문을 선택하세요</h3>
+                  <p className="text-[13.5px] text-[#57534E] mt-1.5 leading-relaxed">
+                    왼쪽 서재 목록에서 책, 장, 절을 선택한 뒤<br />&ldquo;본문 불러오기&rdquo;를 누르시면 원문과 주석을 한눈에 볼 수 있습니다.
+                  </p>
                 </div>
               </div>
             )}
@@ -747,69 +750,59 @@ export default function BiblePage() {
             {data && (
               <>
                 {isAILoading ? (
-                  <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5">
+                  <div className="rounded-md border border-[#E6E2D9] bg-white p-5">
                     <div className="animate-pulse space-y-3">
-                      <div className="flex gap-4">
-                        <div className="flex-1 space-y-2">
-                          <div className="h-2.5 bg-white/5 rounded-xl w-1/4" />
-                          <div className="h-3 bg-white/5 rounded-xl w-full" />
-                          <div className="h-3 bg-white/5 rounded-xl w-5/6" />
-                        </div>
-                        <div className="w-px bg-white/5" />
-                        <div className="flex-1 space-y-2">
-                          <div className="h-2.5 bg-white/5 rounded-xl w-1/4" />
-                          <div className="h-3 bg-white/5 rounded-xl w-full" />
-                          <div className="h-3 bg-white/5 rounded-xl w-5/6" />
-                        </div>
-                      </div>
+                      <div className="h-3 bg-[#F4F1EA] rounded w-1/4" />
+                      <div className="h-3.5 bg-[#F4F1EA] rounded w-full" />
+                      <div className="h-3.5 bg-[#F4F1EA] rounded w-5/6" />
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 overflow-hidden">
-                    <div className="px-5 py-3 border-b border-white/5 bg-white/[0.02]">
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">문맥</span>
+                  <section className="rounded-md border border-[#E6E2D9] bg-white overflow-hidden">
+                    <div className="px-5 py-3 border-b border-[#E6E2D9] bg-[#FAF9F6]">
+                      <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">본문 전후 문맥</h3>
                     </div>
-                    <div className="p-5 space-y-4 text-[13px] leading-relaxed text-slate-300">
+                    <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-5 text-[13.5px] leading-relaxed text-[#161614]">
                       <div>
-                        <p className="text-[11px] font-bold text-slate-500 mb-1">직전 문맥</p>
-                        <p>{data.contextInfo.before}</p>
+                        <p className="text-[11.5px] font-semibold text-[#8C877E] mb-1.5">직전 문맥</p>
+                        <p className="text-[#57534E]">{data.contextInfo.before}</p>
                       </div>
-                      <div>
-                        <p className="text-[11px] font-bold text-slate-500 mb-1">이후 문맥</p>
-                        <p>{data.contextInfo.after}</p>
+                      <div className="md:border-l md:border-[#EFECE5] md:pl-5">
+                        <p className="text-[11.5px] font-semibold text-[#8C877E] mb-1.5">이후 문맥</p>
+                        <p className="text-[#57534E]">{data.contextInfo.after}</p>
                       </div>
                     </div>
-                  </div>
+                  </section>
                 )}
 
-                <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 overflow-hidden">
-                  <div className="px-5 py-3 border-b border-white/5 bg-white/[0.02] flex items-center justify-between">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">본문 연구</span>
+                <section className="rounded-md border border-[#E6E2D9] bg-white overflow-hidden">
+                  <div className="px-5 py-3 border-b border-[#E6E2D9] bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">본문 대조 및 원어 연구</h3>
                     <div className="flex items-center gap-1.5">
                       {(['greek', 'krv', 'niv', 'esv', 'translit'] as const).map(key => (
                         <button
                           key={key}
                           onClick={() => setShowTranslations(prev => ({ ...prev, [key]: !prev[key] }))}
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-lg transition-all border ${
+                          className={`text-[11.5px] font-medium px-2.5 py-1 rounded-md transition-colors border ${
                             showTranslations[key]
-                              ? 'bg-indigo-500/15 border-indigo-500/30 text-indigo-300'
-                              : 'bg-white/5 border-white/5 text-slate-500 hover:text-slate-300'
+                              ? 'bg-[#2F483B] border-[#2F483B] text-white'
+                              : 'bg-white border-[#E6E2D9] text-[#57534E] hover:text-[#161614] hover:border-[#CFC9BD]'
                           }`}
                         >
                           {{ greek: '원문', krv: '개역', niv: 'NIV', esv: 'ESV', translit: '음역' }[key]}
                         </button>
                       ))}
-                      <div className="w-px h-4 bg-white/5 mx-1" />
+                      <div className="w-px h-4 bg-[#E6E2D9] mx-1" />
                       <button
                         onClick={reAnalyze}
-                        className="text-[10px] font-bold px-2 py-0.5 rounded-lg transition-all border border-white/5 text-slate-500 hover:text-indigo-300 hover:border-indigo-500/30"
-                        title="재분석"
+                        className="text-[11.5px] font-medium px-2.5 py-1 rounded-md transition-colors border border-[#E6E2D9] bg-white text-[#57534E] hover:text-[#161614] hover:border-[#CFC9BD]"
+                        title="본문 다시 정리하기"
                       >
-                        ↻ 재분석
+                        ↻ 다시 정리
                       </button>
                     </div>
                   </div>
-                  <div className="divide-y divide-white/5">
+                  <div className="divide-y divide-[#EFECE5]">
                     {filteredVerses.map(v => (
                       <VerseCard
                         key={v.verse}
@@ -824,43 +817,22 @@ export default function BiblePage() {
                       />
                     ))}
                   </div>
-                </div>
+                </section>
 
                 {isAILoading ? (
-                  <div className="space-y-6">
-                    <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5">
-                      <div className="animate-pulse space-y-2">
-                        <div className="h-2.5 bg-white/5 rounded-xl w-1/5" />
-                        <div className="h-3 bg-white/5 rounded-xl w-3/4" />
-                        <div className="h-3 bg-white/5 rounded-xl w-full" />
-                        <div className="h-3 bg-white/5 rounded-xl w-2/3" />
+                  <div className="space-y-4">
+                    <div className="rounded-md border border-[#E6E2D9] bg-white p-5">
+                      <div className="animate-pulse space-y-2.5">
+                        <div className="h-3 bg-[#F4F1EA] rounded w-1/5" />
+                        <div className="h-3.5 bg-[#F4F1EA] rounded w-3/4" />
+                        <div className="h-3.5 bg-[#F4F1EA] rounded w-full" />
                       </div>
                     </div>
-                    <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5">
-                      <div className="animate-pulse space-y-2">
-                        <div className="h-2.5 bg-white/5 rounded-xl w-1/6" />
-                        <div className="h-3 bg-white/5 rounded-xl w-5/6" />
-                        <div className="h-3 bg-white/5 rounded-xl w-3/4" />
-                        <div className="h-3 bg-white/5 rounded-xl w-full" />
-                        <div className="h-3 bg-white/5 rounded-xl w-1/2" />
-                      </div>
-                    </div>
-                    <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5">
-                      <div className="animate-pulse space-y-2">
-                        <div className="h-2.5 bg-white/5 rounded-xl w-1/5" />
-                        <div className="h-3 bg-white/5 rounded-xl w-full" />
-                        <div className="h-3 bg-white/5 rounded-xl w-4/5" />
-                        <div className="h-3 bg-white/5 rounded-xl w-3/5" />
-                      </div>
-                    </div>
-                    <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5">
-                      <div className="animate-pulse space-y-2">
-                        <div className="h-2.5 bg-white/5 rounded-xl w-[12%]" />
-                        <div className="flex gap-2">
-                          <div className="h-6 bg-white/5 rounded-full w-16" />
-                          <div className="h-6 bg-white/5 rounded-full w-20" />
-                          <div className="h-6 bg-white/5 rounded-full w-14" />
-                        </div>
+                    <div className="rounded-md border border-[#E6E2D9] bg-white p-5">
+                      <div className="animate-pulse space-y-2.5">
+                        <div className="h-3 bg-[#F4F1EA] rounded w-1/6" />
+                        <div className="h-3.5 bg-[#F4F1EA] rounded w-5/6" />
+                        <div className="h-3.5 bg-[#F4F1EA] rounded w-2/3" />
                       </div>
                     </div>
                   </div>
@@ -879,24 +851,24 @@ export default function BiblePage() {
 
                 <StudyMemoSection value={memoText} onChange={setMemoText} />
 
-                <div className="flex items-center gap-3 pb-8">
+                <div className="flex flex-wrap items-center gap-2.5 pb-8">
                   <button
                     onClick={handleSaveMemo}
                     disabled={savingMemo}
-                    className="text-[13px] font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl transition-colors shadow-lg shadow-indigo-600/15 disabled:opacity-50"
+                    className="text-[13.5px] font-medium bg-[#161614] hover:bg-[#2C2C28] text-white px-5 py-2.5 rounded-md transition-colors disabled:opacity-50"
                   >
                     {savingMemo ? '저장 중...' : '연구 노트 저장'}
                   </button>
                   <button
                     onClick={() => setShowNotes(true)}
-                    className="text-[13px] font-bold border border-white/5 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white px-5 py-2.5 rounded-xl transition-colors flex items-center gap-1.5"
+                    className="text-[13.5px] font-medium border border-[#E6E2D9] bg-white hover:bg-[#F4F1EA] text-[#161614] px-5 py-2.5 rounded-md transition-colors flex items-center gap-1.5"
                   >
-                    <BookOpen className="w-3.5 h-3.5" />
+                    <BookOpen className="w-4 h-4 text-[#2F483B]" />
                     내 연구 노트
                   </button>
                   <button
                     onClick={handleStartProject}
-                    className="text-[13px] font-bold border border-white/5 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white px-5 py-2.5 rounded-xl transition-colors"
+                    className="text-[13.5px] font-medium border border-[#E6E2D9] bg-white hover:bg-[#F4F1EA] text-[#161614] px-5 py-2.5 rounded-md transition-colors"
                   >
                     새 설교 프로젝트로 시작 →
                   </button>
@@ -995,9 +967,9 @@ function BibleSidebar({
   quickRefError: string | null
 }) {
   return (
-    <aside className="w-56 shrink-0 border-r border-white/5 bg-[#04060f]/70 backdrop-blur-md flex flex-col overflow-hidden">
-      <div className="p-3 border-b border-white/5">
-        <div className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-2">빠른 입력</div>
+    <aside className="w-56 shrink-0 border-r border-[#E6E2D9] bg-white flex flex-col overflow-hidden">
+      <div className="p-3 border-b border-[#E6E2D9]">
+        <div className="text-[10.5px] font-semibold text-[#8C877E] uppercase tracking-[0.1em] mb-2">빠른 이동</div>
         <div className="flex gap-1.5">
           <input
             type="text"
@@ -1007,37 +979,37 @@ function BibleSidebar({
               if (e.key === 'Enter') onQuickRef()
             }}
             placeholder="요 3:16"
-            className="flex-1 min-w-0 text-xs bg-[#0c1020] border border-white/5 rounded-xl px-2.5 py-1.5 outline-none focus:border-indigo-500/50 placeholder:text-slate-600 text-slate-200 font-medium"
+            className="flex-1 min-w-0 text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-md px-2.5 py-1.5 outline-none focus:border-[#161614] placeholder:text-[#8C877E] text-[#161614] font-medium"
           />
           <button
             onClick={onQuickRef}
-            className="text-[11px] font-bold bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/25 px-3 rounded-xl transition-colors"
+            className="text-[11.5px] font-medium bg-[#F4F1EA] border border-[#E6E2D9] text-[#161614] hover:bg-[#EAE5DA] px-3 rounded-md transition-colors"
           >
             이동
           </button>
         </div>
         {quickRefError ? (
-          <p className="text-[10px] text-red-400 mt-1.5">{quickRefError}</p>
+          <p className="text-[11px] text-[#B44332] mt-1.5">{quickRefError}</p>
         ) : (
-          <p className="text-[9px] text-slate-600 mt-1.5">예: 요 3:16, 롬 8:1-11, 창 1:1</p>
+          <p className="text-[10.5px] text-[#8C877E] mt-1.5">예: 요 3:16, 롬 8:1-11, 창 1:1</p>
         )}
       </div>
 
-      <div className="p-3 border-b border-white/5">
-        <div className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-2">본문 선택</div>
-        <div className="flex rounded-xl overflow-hidden border border-white/5 mb-2 bg-[#090d20] p-0.5 gap-0.5">
+      <div className="p-3 border-b border-[#E6E2D9]">
+        <div className="text-[10.5px] font-semibold text-[#8C877E] uppercase tracking-[0.1em] mb-2">성경 선택</div>
+        <div className="flex rounded-md overflow-hidden border border-[#E6E2D9] mb-2 bg-[#FAF9F6] p-0.5 gap-0.5">
           <button
             onClick={() => onTestamentChange('OT')}
-            className={`flex-1 text-[11px] py-1.5 font-bold transition-all rounded-lg ${
-              testament === 'OT' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-300'
+            className={`flex-1 text-[11.5px] py-1.5 font-medium transition-colors rounded ${
+              testament === 'OT' ? 'bg-[#161614] text-white' : 'text-[#57534E] hover:text-[#161614]'
             }`}
           >
             구약
           </button>
           <button
             onClick={() => onTestamentChange('NT')}
-            className={`flex-1 text-[11px] py-1.5 font-bold transition-all rounded-lg ${
-              testament === 'NT' ? 'bg-indigo-600 text-white shadow' : 'text-slate-500 hover:text-slate-300'
+            className={`flex-1 text-[11.5px] py-1.5 font-medium transition-colors rounded ${
+              testament === 'NT' ? 'bg-[#161614] text-white' : 'text-[#57534E] hover:text-[#161614]'
             }`}
           >
             신약
@@ -1048,7 +1020,7 @@ function BibleSidebar({
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
           placeholder="책 이름 검색..."
-          className="w-full text-xs bg-[#0c1020] border border-white/5 rounded-xl px-2.5 py-1.5 outline-none focus:border-indigo-500/50 placeholder:text-slate-600 text-slate-200 font-medium"
+          className="w-full text-xs bg-[#FAF9F6] border border-[#E6E2D9] rounded-md px-2.5 py-1.5 outline-none focus:border-[#161614] placeholder:text-[#8C877E] text-[#161614] font-medium"
         />
       </div>
 
@@ -1057,25 +1029,25 @@ function BibleSidebar({
           <button
             key={b.name}
             onClick={() => onBookSelect(b.name)}
-            className={`w-full text-left px-4 py-2 text-[12px] font-bold transition-all flex items-center justify-between border-l-2 ${
+            className={`w-full text-left px-4 py-2 text-[12.5px] transition-colors flex items-center justify-between border-l-2 ${
               selectedBook === b.name
-                ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500'
-                : 'text-slate-500 hover:bg-white/[0.02] hover:text-slate-300 border-transparent'
+                ? 'bg-[#F2F6F4] text-[#2F483B] font-semibold border-[#2F483B]'
+                : 'text-[#57534E] font-medium hover:bg-[#FAF9F6] hover:text-[#161614] border-transparent'
             }`}
           >
             <span>{b.name}</span>
-            <span className="text-[9px] text-slate-600 font-bold">{b.chapters}장</span>
+            <span className="text-[10.5px] text-[#8C877E] tabular-nums">{b.chapters}장</span>
           </button>
         ))}
       </div>
 
-      <div className="border-t border-white/5 p-3 space-y-2 bg-[#04060f]/80">
+      <div className="border-t border-[#E6E2D9] p-3 space-y-2.5 bg-[#FAF9F6]">
         <div>
-          <label className="text-[10px] text-slate-500 font-bold block mb-1">장</label>
+          <label className="text-[11px] text-[#8C877E] font-semibold block mb-1">장</label>
           <select
             value={selectedChapter}
             onChange={e => onChapterSelect(Number(e.target.value))}
-            className="w-full text-[12px] font-bold border border-white/5 rounded-xl px-2 py-1.5 outline-none focus:border-indigo-500/50 bg-[#0c1020] text-slate-300"
+            className="w-full text-[12.5px] font-medium border border-[#E6E2D9] rounded-md px-2 py-1.5 outline-none focus:border-[#161614] bg-white text-[#161614]"
           >
             {chapterOptions.map(ch => (
               <option key={ch} value={ch}>{ch}장</option>
@@ -1084,11 +1056,11 @@ function BibleSidebar({
         </div>
         <div className="flex gap-2">
           <div className="flex-1">
-            <label className="text-[10px] text-slate-500 font-bold block mb-1">시작</label>
+            <label className="text-[11px] text-[#8C877E] font-semibold block mb-1">시작</label>
             <select
               value={verseStart}
               onChange={e => onVerseStartChange(Number(e.target.value))}
-              className="w-full text-[12px] font-bold border border-white/5 rounded-xl px-2 py-1.5 outline-none focus:border-indigo-500/50 bg-[#0c1020] text-slate-300"
+              className="w-full text-[12.5px] font-medium border border-[#E6E2D9] rounded-md px-2 py-1.5 outline-none focus:border-[#161614] bg-white text-[#161614]"
             >
               {Array.from({ length: maxVerses }, (_, i) => i + 1).map(v => (
                 <option key={v} value={v}>{v}절</option>
@@ -1096,11 +1068,11 @@ function BibleSidebar({
             </select>
           </div>
           <div className="flex-1">
-            <label className="text-[10px] text-slate-500 font-bold block mb-1">끝</label>
+            <label className="text-[11px] text-[#8C877E] font-semibold block mb-1">끝</label>
             <select
               value={verseEnd}
               onChange={e => onVerseEndChange(Number(e.target.value))}
-              className="w-full text-[12px] font-bold border border-white/5 rounded-xl px-2 py-1.5 outline-none focus:border-indigo-500/50 bg-[#0c1020] text-slate-300"
+              className="w-full text-[12.5px] font-medium border border-[#E6E2D9] rounded-md px-2 py-1.5 outline-none focus:border-[#161614] bg-white text-[#161614]"
             >
               {Array.from({ length: maxVerses }, (_, i) => i + 1).filter(v => v >= verseStart).map(v => (
                 <option key={v} value={v}>{v}절</option>
@@ -1110,7 +1082,7 @@ function BibleSidebar({
         </div>
         <button
           onClick={onLoad}
-          className="w-full text-[12px] font-bold bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-xl transition-colors shadow-lg shadow-indigo-600/15"
+          className="w-full text-[12.5px] font-medium bg-[#161614] hover:bg-[#2C2C28] text-white py-2 rounded-md transition-colors"
         >
           본문 불러오기
         </button>
@@ -1160,7 +1132,7 @@ function VerseCard({
                 word,
                 verse: verse.verse,
                 version: '개역개정',
-                basicMeaning: `${clean} (클릭 시 AI 단어 분석)`,
+                basicMeaning: `${clean} (클릭 시 단어 풀이)`,
                 x: e.clientX,
                 y: e.clientY,
               })
@@ -1170,7 +1142,7 @@ function VerseCard({
                 word,
                 verse: verse.verse,
                 version: '개역개정',
-                basicMeaning: `${clean} (클릭 시 AI 단어 분석)`,
+                basicMeaning: `${clean} (클릭 시 단어 풀이)`,
                 x: e.clientX,
                 y: e.clientY,
               })
@@ -1178,8 +1150,8 @@ function VerseCard({
             onMouseLeave={() => onWordHover?.(null)}
             className={`transition-colors cursor-pointer rounded px-0.5 ${
               isSel
-                ? 'text-indigo-300 bg-indigo-500/20 underline decoration-indigo-400'
-                : 'hover:text-indigo-300 hover:bg-white/5'
+                ? 'text-[#2F483B] bg-[#F2F6F4] underline decoration-[#2F483B]'
+                : 'hover:text-[#2F483B] hover:bg-[#F4F1EA]'
             }`}
           >
             {word}
@@ -1226,7 +1198,7 @@ function VerseCard({
             }}
             onMouseLeave={() => onWordHover?.(null)}
             className={`transition-colors cursor-pointer ${
-              isSel ? 'text-indigo-400 bg-indigo-500/10 rounded px-0.5' : 'hover:text-white/70'
+              isSel ? 'text-[#2F483B] bg-[#F2F6F4] rounded px-0.5' : 'hover:text-[#161614]'
             }`}
             title={`${version}: ${clean}`}
           >
@@ -1239,23 +1211,23 @@ function VerseCard({
   }
 
   return (
-    <div className={`px-5 py-4 transition-colors ${isSelected ? 'bg-indigo-500/10' : 'hover:bg-white/[0.02]'}`}>
+    <div className={`px-5 py-4 transition-colors ${isSelected ? 'bg-[#F2F6F4]/70' : 'hover:bg-[#FAF9F6]'}`}>
       <div className="flex gap-4">
         <button
           onClick={() => onVerseClick(verse.verse)}
-          className={`w-8 h-8 rounded-full text-xs font-extrabold shrink-0 transition-all ${
+          className={`w-8 h-8 rounded-md text-xs font-semibold shrink-0 transition-colors ${
             isSelected
-              ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-              : 'bg-white/5 border border-white/5 text-slate-500 hover:border-indigo-500/30 hover:text-indigo-400'
+              ? 'bg-[#2F483B] text-white'
+              : 'bg-[#F4F1EA] border border-[#E6E2D9] text-[#57534E] hover:border-[#2F483B] hover:text-[#2F483B]'
           }`}
         >
           {verse.verse}
         </button>
-        <div className="flex-1 min-w-0 space-y-2">
+        <div className="flex-1 min-w-0 space-y-2.5">
           {showTranslations.greek && (
-            <div className="flex items-start gap-2">
-              <span className="text-[9px] font-extrabold text-indigo-400 w-8 shrink-0 mt-1 uppercase tracking-wider">원문</span>
-              <p className="text-sm text-slate-200 leading-relaxed font-greek flex-1">
+            <div className="flex items-start gap-2.5">
+              <span className="text-[10px] font-semibold text-[#2F483B] w-8 shrink-0 mt-1 uppercase tracking-wider">원문</span>
+              <p className="text-[15px] text-[#161614] leading-relaxed font-greek flex-1">
                 {verse.greek.split(' ').map((word, i) => {
                   const clean = word.replace(/[.,;:'"!?()\[\]{}…·]/g, '')
                   const normalized = normalizeGreek(clean)
@@ -1307,8 +1279,8 @@ function VerseCard({
                           onMouseLeave={() => onWordHover?.(null)}
                           className={`transition-colors cursor-pointer border-b border-dotted ${
                             isSel
-                              ? 'text-indigo-300 border-indigo-400 bg-indigo-500/10 rounded px-0.5'
-                              : 'border-slate-600 hover:border-indigo-400 hover:text-indigo-300'
+                              ? 'text-[#2F483B] border-[#2F483B] bg-[#F2F6F4] rounded px-0.5'
+                              : 'border-[#CFC9BD] hover:border-[#2F483B] hover:text-[#2F483B]'
                           }`}
                           title={matchedEntry[1].basicMeaning}
                         >
@@ -1325,7 +1297,7 @@ function VerseCard({
                       <button
                         onClick={() => onWordClick(wordId, verse.verse, { word, clean, verse: verse.verse })}
                         className={`transition-colors cursor-pointer ${
-                          isSel ? 'text-indigo-400 bg-indigo-500/10 rounded px-0.5' : 'hover:text-white/70'
+                          isSel ? 'text-[#2F483B] bg-[#F2F6F4] rounded px-0.5' : 'hover:text-[#2F483B]'
                         }`}
                         title={clean}
                       >
@@ -1339,24 +1311,24 @@ function VerseCard({
             </div>
           )}
           {showTranslations.translit && (
-            <p className="text-xs text-slate-500 italic pl-10">{verse.translit}</p>
+            <p className="text-[12.5px] text-[#8C877E] italic pl-10">{verse.translit}</p>
           )}
           {showTranslations.krv && (
-            <div className="flex items-start gap-2">
-              <span className="text-[9px] font-extrabold text-slate-500 w-8 shrink-0 mt-0.5">KRV</span>
-              <span className="text-sm text-slate-300 leading-relaxed font-medium">{renderKoreanText(verse.korean)}</span>
+            <div className="flex items-start gap-2.5">
+              <span className="text-[10px] font-semibold text-[#8C877E] w-8 shrink-0 mt-1">KRV</span>
+              <span className="text-[15px] text-[#161614] leading-[1.75] font-medium">{renderKoreanText(verse.korean)}</span>
             </div>
           )}
           {showTranslations.niv && (
-            <div className="flex items-start gap-2">
-              <span className="text-[9px] font-extrabold text-sky-500 w-8 shrink-0 mt-0.5">NIV</span>
-              <span className="text-xs text-slate-400 leading-relaxed">{renderAlignedText(verse.niv, 'NIV')}</span>
+            <div className="flex items-start gap-2.5">
+              <span className="text-[10px] font-semibold text-[#24407A] w-8 shrink-0 mt-0.5">NIV</span>
+              <span className="text-[13px] text-[#57534E] leading-relaxed">{renderAlignedText(verse.niv, 'NIV')}</span>
             </div>
           )}
           {showTranslations.esv && (
-            <div className="flex items-start gap-2">
-              <span className="text-[9px] font-extrabold text-amber-500 w-8 shrink-0 mt-0.5">ESV</span>
-              <span className="text-xs text-slate-400 leading-relaxed">{renderAlignedText(verse.esv, 'ESV')}</span>
+            <div className="flex items-start gap-2.5">
+              <span className="text-[10px] font-semibold text-[#625680] w-8 shrink-0 mt-0.5">ESV</span>
+              <span className="text-[13px] text-[#57534E] leading-relaxed">{renderAlignedText(verse.esv, 'ESV')}</span>
             </div>
           )}
         </div>
@@ -1369,29 +1341,29 @@ function VerseCard({
 
 function TranslationNotesSection({ notes }: { notes: BibleStudyData['translationNotes'] }) {
   return (
-    <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5 space-y-4">
-      <div className="flex items-center justify-between">
-        <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">번역 비교 노트</span>
-        <span className="text-[10px] text-slate-600 font-bold">{notes.length}건</span>
+    <section className="rounded-md border border-[#E6E2D9] bg-white p-5 sm:p-6 space-y-4">
+      <div className="flex items-center justify-between pb-2.5 border-b border-[#E6E2D9]">
+        <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">번역 비교 노트</h3>
+        <span className="text-[12px] text-[#8C877E] font-medium tabular-nums">{notes.length}건</span>
       </div>
       <div className="space-y-3">
         {notes.map((n, i) => (
-          <div key={i} className="bg-sky-500/10 border border-sky-500/20 rounded-xl p-4">
+          <div key={i} className="bg-[#FAF9F6] border border-[#E6E2D9] rounded-md p-4">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-[11px] font-extrabold text-sky-300">{n.verse}절</span>
+              <span className="text-[12px] font-semibold text-[#161614]">{n.verse}절</span>
               <div className="flex gap-1">
                 {n.versions.map(v => (
-                  <span key={v} className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-sky-300">
+                  <span key={v} className="text-[10.5px] font-medium px-2 py-0.5 rounded bg-white border border-[#E6E2D9] text-[#57534E]">
                     {v}
                   </span>
                 ))}
               </div>
             </div>
-            <p className="text-[12px] text-slate-400 leading-relaxed font-medium">{n.note}</p>
+            <p className="text-[13.5px] text-[#57534E] leading-relaxed">{n.note}</p>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -1418,48 +1390,48 @@ function CommentarySection({
   }
 
   const typeColor: Record<string, string> = {
-    exegetical: 'bg-teal-500/10 text-teal-300 border-teal-500/20',
-    theological: 'bg-purple-500/10 text-purple-300 border-purple-500/20',
-    historical: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
-    pastoral: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
+    exegetical: 'bg-[#F2F6F4] text-[#2F483B] border-[#CFE0D6]',
+    theological: 'bg-[#F6F4FA] text-[#625680] border-[#DFDAEB]',
+    historical: 'bg-[#F4F1EA] text-[#57534E] border-[#E6E2D9]',
+    pastoral: 'bg-[#FCF5F4] text-[#B44332] border-[#F2D2CD]',
   }
 
   return (
-    <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5 space-y-4">
-      <div className="flex items-center justify-between">
-        <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">원문 주석</span>
-        <span className="text-[10px] text-slate-600 font-bold">{commentaries.length}건</span>
+    <section className="rounded-md border border-[#E6E2D9] bg-white p-5 sm:p-6 space-y-4">
+      <div className="flex items-center justify-between pb-2.5 border-b border-[#E6E2D9]">
+        <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">원문 주석</h3>
+        <span className="text-[12px] text-[#8C877E] font-medium tabular-nums">{commentaries.length}건</span>
       </div>
-      <div className="space-y-4">
+      <div className="space-y-5">
         {Object.entries(grouped).map(([verse, comms]) => (
           <div key={verse}>
             <button
               onClick={() => onVerseClick(parseInt(verse))}
-              className={`inline-flex items-center gap-2 text-xs font-extrabold mb-2 transition-colors ${
-                selectedVerse === parseInt(verse) ? 'text-indigo-400' : 'text-slate-500 hover:text-indigo-400'
+              className={`inline-flex items-center gap-2 text-[13px] font-semibold mb-2.5 transition-colors ${
+                selectedVerse === parseInt(verse) ? 'text-[#2F483B]' : 'text-[#161614] hover:text-[#2F483B]'
               }`}
             >
-              <span className="w-5 h-5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-[9px] flex items-center justify-center font-extrabold text-indigo-300">{verse}</span>
+              <span className="w-6 h-6 rounded-md bg-[#F4F1EA] border border-[#E6E2D9] text-[11px] flex items-center justify-center font-semibold text-[#161614]">{verse}</span>
               절 주석 ({comms.length}건)
             </button>
-            <div className="space-y-2">
+            <div className="space-y-3">
               {comms.map((c, i) => (
-                <div key={i} className="text-[12px] text-slate-400 leading-relaxed pl-4 border-l-2 border-indigo-500/30">
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <span className="font-extrabold text-slate-300">{c.author}</span>
-                    <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md border ${typeColor[c.type] || 'bg-white/5 border-white/5 text-slate-500'}`}>
+                <div key={i} className="text-[13.5px] text-[#57534E] leading-relaxed pl-4 border-l-2 border-[#E6E2D9]">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="font-semibold text-[#161614]">{c.author}</span>
+                    <span className={`text-[10.5px] font-medium px-2 py-0.5 rounded border ${typeColor[c.type] || 'bg-[#FAF9F6] border-[#E6E2D9] text-[#57534E]'}`}>
                       {typeLabel[c.type] || c.type}
                     </span>
                   </div>
                   {c.text.length > 150 ? c.text.slice(0, 150) + '...' : c.text}
-                  <p className="text-[10px] text-slate-600 mt-1 italic">— {c.source}</p>
+                  <p className="text-[11.5px] text-[#8C877E] mt-1 italic">— {c.source}</p>
                 </div>
               ))}
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -1474,23 +1446,25 @@ function ParallelPassagesSection({ passages, router }: { passages: BibleStudyDat
   }
 
   return (
-    <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5 space-y-4">
-      <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">평행본문 / 관련 본문</span>
+    <section className="rounded-md border border-[#E6E2D9] bg-white p-5 sm:p-6 space-y-4">
+      <div className="pb-2.5 border-b border-[#E6E2D9]">
+        <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">평행본문 / 관련 본문</h3>
+      </div>
       <div className="space-y-3">
         {passages.map((p, i) => (
-          <div key={i} className="flex gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-indigo-500/20 transition-all cursor-pointer">
-            <span className="text-[9px] font-extrabold px-2 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 h-fit shrink-0">
+          <div key={i} className="flex gap-3 p-4 rounded-md bg-[#FAF9F6] border border-[#E6E2D9] hover:border-[#CFC9BD] transition-colors">
+            <span className="text-[10.5px] font-medium px-2.5 py-1 rounded bg-[#F2F6F4] border border-[#CFE0D6] text-[#2F483B] h-fit shrink-0">
               {relationLabel[p.relation] || p.relation}
             </span>
             <div>
-              <span className="text-[12px] font-extrabold text-indigo-300">{p.ref}</span>
-              <p className="text-[12px] text-slate-400 leading-relaxed mt-0.5 font-medium">{p.text}</p>
-              <p className="text-[10px] text-slate-600 mt-1 italic">{p.description}</p>
+              <span className="text-[13px] font-semibold text-[#161614]">{p.ref}</span>
+              <p className="text-[13px] text-[#57534E] leading-relaxed mt-0.5">{p.text}</p>
+              <p className="text-[11.5px] text-[#8C877E] mt-1 italic">{p.description}</p>
             </div>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -1502,25 +1476,27 @@ function ThemeSection({ themes, onThemeClick, selectedTheme }: {
   selectedTheme: string | null
 }) {
   return (
-    <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5 space-y-4">
-      <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">주제 사전 연결</span>
+    <section className="rounded-md border border-[#E6E2D9] bg-white p-5 sm:p-6 space-y-4">
+      <div className="pb-2.5 border-b border-[#E6E2D9]">
+        <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">주제 사전 연결</h3>
+      </div>
       <div className="flex flex-wrap gap-2">
         {themes.map(t => (
           <button
             key={t.name}
             onClick={() => onThemeClick(t.name)}
-            className={`text-[11px] font-bold px-3.5 py-1.5 rounded-full border transition-all ${
+            className={`text-[12px] font-medium px-3.5 py-1.5 rounded-md border transition-colors ${
               selectedTheme === t.name
-                ? 'bg-purple-500/15 border-purple-500/40 text-purple-300 shadow-sm'
-                : 'bg-white/5 border-white/5 text-slate-400 hover:border-purple-500/30 hover:text-purple-300'
+                ? 'bg-[#2F483B] border-[#2F483B] text-white'
+                : 'bg-[#FAF9F6] border-[#E6E2D9] text-[#161614] hover:border-[#2F483B] hover:text-[#2F483B]'
             }`}
           >
             {t.name}
-            <span className="ml-1.5 text-[10px] opacity-50">{t.connectedSermons}</span>
+            <span className="ml-1.5 text-[11px] opacity-65 tabular-nums">{t.connectedSermons}</span>
           </button>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -1528,23 +1504,25 @@ function ThemeSection({ themes, onThemeClick, selectedTheme }: {
 
 function StudyMemoSection({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
-    <div className="rounded-2xl border border-white/5 bg-[#04060f]/60 p-5 space-y-4">
-      <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500">연구 메모</span>
+    <section className="rounded-md border border-[#E6E2D9] bg-white p-5 sm:p-6 space-y-4">
+      <div className="pb-2.5 border-b border-[#E6E2D9]">
+        <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#57534E]">연구 메모</h3>
+      </div>
       <textarea
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder="본문을 연구하면서 떠오른 통찰, 질문, 적용 아이디어를 기록하세요..."
-        className="w-full min-h-[120px] text-[13px] text-slate-300 bg-[#0c1020] rounded-xl p-4 border border-white/5 outline-none resize-y focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 transition-all leading-relaxed placeholder:text-slate-600 font-medium"
+        className="w-full min-h-[120px] text-[13.5px] text-[#161614] bg-[#FAF9F6] rounded-md p-4 border border-[#E6E2D9] outline-none resize-y focus:border-[#161614] transition-colors leading-relaxed placeholder:text-[#8C877E]"
       />
-      <div className="flex justify-between">
+      <div className="flex justify-between items-center">
         <div className="flex gap-1.5">
-          <span className="text-[10px] font-bold text-slate-500 bg-white/5 border border-white/5 px-2 py-1 rounded-lg">통찰</span>
-          <span className="text-[10px] font-bold text-slate-500 bg-white/5 border border-white/5 px-2 py-1 rounded-lg">질문</span>
-          <span className="text-[10px] font-bold text-slate-500 bg-white/5 border border-white/5 px-2 py-1 rounded-lg">적용</span>
+          <span className="text-[11px] font-medium text-[#57534E] bg-[#F4F1EA] border border-[#E6E2D9] px-2.5 py-1 rounded">통찰</span>
+          <span className="text-[11px] font-medium text-[#57534E] bg-[#F4F1EA] border border-[#E6E2D9] px-2.5 py-1 rounded">질문</span>
+          <span className="text-[11px] font-medium text-[#57534E] bg-[#F4F1EA] border border-[#E6E2D9] px-2.5 py-1 rounded">적용</span>
         </div>
-        <span className="text-[10px] text-slate-600 font-bold">{value.length}자</span>
+        <span className="text-[11.5px] text-[#8C877E] tabular-nums">{value.length}자</span>
       </div>
-    </div>
+    </section>
   )
 }
 
@@ -1570,31 +1548,31 @@ function DetailPanel({
 }) {
   if (selectedFallbackWord) {
     return (
-      <aside className="w-[380px] shrink-0 border-l border-white/5 bg-[#04060f]/85 backdrop-blur-md overflow-y-auto scrollbar-thin">
+      <aside className="w-[380px] shrink-0 border-l border-[#E6E2D9] bg-white overflow-y-auto scrollbar-thin">
         <div className="p-5">
-          <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
-            <h3 className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E6E2D9]">
+            <h3 className="text-[11px] font-semibold text-[#8C877E] uppercase tracking-[0.1em]">
               원어 단어 ({selectedFallbackWord.verse}절)
             </h3>
-            <button onClick={onClose} className="text-slate-500 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+            <button onClick={onClose} className="text-[#8C877E] hover:text-[#161614] p-1.5 rounded-md hover:bg-[#FAF9F6] transition-colors">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           </div>
           <div className="space-y-4">
-            <div className="text-center py-6 bg-white/5 rounded-2xl">
-              <p className="text-2xl font-greek text-white">{selectedFallbackWord.word}</p>
-              <p className="text-sm text-slate-400 mt-1">{selectedFallbackWord.clean}</p>
+            <div className="text-center py-6 bg-[#FAF9F6] border border-[#E6E2D9] rounded-md">
+              <p className="text-2xl font-greek text-[#161614]">{selectedFallbackWord.word}</p>
+              <p className="text-sm text-[#57534E] mt-1">{selectedFallbackWord.clean}</p>
             </div>
             {lookupLoading ? (
               <div className="flex flex-col items-center py-6 space-y-3">
-                <Loader2 className="w-8 h-8 text-indigo-400 animate-spin" />
-                <p className="text-xs text-slate-400">AI가 이 단어를 분석하고 있습니다...</p>
+                <Loader2 className="w-7 h-7 text-[#2F483B] animate-spin" />
+                <p className="text-xs text-[#57534E]">단어 풀이를 불러오는 중입니다...</p>
               </div>
             ) : (
-              <div className="bg-indigo-500/10 rounded-xl p-4 border border-indigo-500/20">
-                <p className="text-xs text-indigo-200 text-center">이 단어를 클릭하면 AI가 분석합니다</p>
+              <div className="bg-[#FAF9F6] rounded-md p-4 border border-[#E6E2D9]">
+                <p className="text-xs text-[#57534E] text-center">단어를 클릭하면 원어와 문맥 의미를 볼 수 있습니다.</p>
               </div>
             )}
           </div>
@@ -1608,21 +1586,21 @@ function DetailPanel({
     const wordData = englishLookup[cacheKey]
     if (englishLookupLoading && !wordData) {
       return (
-        <aside className="w-[380px] shrink-0 border-l border-white/5 bg-[#04060f]/85 backdrop-blur-md overflow-y-auto scrollbar-thin">
+        <aside className="w-[380px] shrink-0 border-l border-[#E6E2D9] bg-white overflow-y-auto scrollbar-thin">
           <div className="p-5">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
-              <h3 className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E6E2D9]">
+              <h3 className="text-[11px] font-semibold text-[#8C877E] uppercase tracking-[0.1em]">
                 영어 단어 ({selectedEnglishWord.verse}절, {selectedEnglishWord.version})
               </h3>
-              <button onClick={onClose} className="text-slate-500 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+              <button onClick={onClose} className="text-[#8C877E] hover:text-[#161614] p-1.5 rounded-md hover:bg-[#FAF9F6] transition-colors">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
             <div className="flex flex-col items-center py-10 space-y-3">
-              <Loader2 className="w-8 h-8 text-indigo-400 animate-spin" />
-              <p className="text-xs text-slate-400">AI가 이 단어를 분석하고 있습니다...</p>
+              <Loader2 className="w-7 h-7 text-[#2F483B] animate-spin" />
+              <p className="text-xs text-[#57534E]">단어 풀이를 불러오는 중입니다...</p>
             </div>
           </div>
         </aside>
@@ -1630,38 +1608,38 @@ function DetailPanel({
     }
     if (wordData) {
       return (
-        <aside className="w-[380px] shrink-0 border-l border-white/5 bg-[#04060f]/85 backdrop-blur-md overflow-y-auto scrollbar-thin">
+        <aside className="w-[380px] shrink-0 border-l border-[#E6E2D9] bg-white overflow-y-auto scrollbar-thin">
           <div className="p-5">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/5">
-              <h3 className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E6E2D9]">
+              <h3 className="text-[11px] font-semibold text-[#8C877E] uppercase tracking-[0.1em]">
                 영어 단어 ({selectedEnglishWord.verse}절, {selectedEnglishWord.version})
               </h3>
-              <button onClick={onClose} className="text-slate-500 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+              <button onClick={onClose} className="text-[#8C877E] hover:text-[#161614] p-1.5 rounded-md hover:bg-[#FAF9F6] transition-colors">
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
             <div className="space-y-4">
-              <div className="text-center py-4 bg-white/5 rounded-2xl">
-                <p className="text-2xl font-bold text-white font-serif">{wordData.word}</p>
-                <p className="text-sm text-slate-400 mt-1">{wordData.pronunciation}</p>
+              <div className="text-center py-4 bg-[#FAF9F6] border border-[#E6E2D9] rounded-md">
+                <p className="text-2xl font-bold text-[#161614] font-serif">{wordData.word}</p>
+                <p className="text-sm text-[#57534E] mt-1">{wordData.pronunciation}</p>
               </div>
               <div className="grid grid-cols-1 gap-2 text-xs">
                 <InfoBox label="품사" value={wordData.partOfSpeech} />
               </div>
-              <SectionBox title="기본 의미" className="bg-white/5">
+              <SectionBox title="기본 의미" className="bg-[#FAF9F6] border border-[#E6E2D9]">
                 {wordData.basicMeaning}
               </SectionBox>
-              <SectionBox title="문맥상 의미" className="bg-indigo-500/10 border border-indigo-500/20">
+              <SectionBox title="문맥상 의미" className="bg-[#F2F6F4] border border-[#CFE0D6]">
                 {wordData.contextualMeaning}
               </SectionBox>
-              <div className="bg-amber-500/10 rounded-xl p-4 border border-amber-500/20">
-                <h4 className="text-[10px] font-extrabold text-amber-400 uppercase tracking-widest mb-1.5">쉽게 설명하면</h4>
-                <p className="text-xs text-amber-200 leading-relaxed">{wordData.simpleExplanation}</p>
+              <div className="bg-[#F4F1EA] rounded-md p-4 border border-[#E6E2D9]">
+                <h4 className="text-[10.5px] font-semibold text-[#57534E] uppercase tracking-[0.1em] mb-1.5">쉽게 설명하면</h4>
+                <p className="text-[13px] text-[#161614] leading-relaxed">{wordData.simpleExplanation}</p>
               </div>
               {wordData.sermonNote && (
-                <SectionBox title="설교적 의미" className="bg-white/5 border-l-2 border-indigo-500">
+                <SectionBox title="설교적 의미" className="bg-[#FAF9F6] border border-[#E6E2D9] border-l-2 border-l-[#2F483B]">
                   {wordData.sermonNote}
                 </SectionBox>
               )}
@@ -1673,7 +1651,7 @@ function DetailPanel({
   }
 
   return (
-    <aside className="w-[380px] shrink-0 border-l border-white/5 bg-[#04060f]/85 backdrop-blur-md overflow-y-auto scrollbar-thin">
+    <aside className="w-[380px] shrink-0 border-l border-[#E6E2D9] bg-white overflow-y-auto scrollbar-thin">
       {detailView === 'word' && selectedWordId && wordLookup[selectedWordId] && (
         <WordDetailView word={wordLookup[selectedWordId]} onClose={onClose} />
       )}
@@ -1700,9 +1678,9 @@ function DetailPanel({
 
 function DetailHeader({ title, onClose }: { title: string; onClose: () => void }) {
   return (
-    <div className="flex items-center justify-between px-5 py-4 border-b border-white/5">
-      <h3 className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest">{title}</h3>
-      <button onClick={onClose} className="text-slate-500 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+    <div className="flex items-center justify-between px-5 py-4 border-b border-[#E6E2D9]">
+      <h3 className="text-[11px] font-semibold text-[#8C877E] uppercase tracking-[0.1em]">{title}</h3>
+      <button onClick={onClose} className="text-[#8C877E] hover:text-[#161614] p-1.5 rounded-md hover:bg-[#FAF9F6] transition-colors">
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
         </svg>
@@ -1714,11 +1692,11 @@ function DetailHeader({ title, onClose }: { title: string; onClose: () => void }
 function WordDetailView({ word, onClose }: { word: WordDetail; onClose: () => void }) {
   return (
     <div>
-      <DetailHeader title="원어 단어 분석" onClose={onClose} />
+      <DetailHeader title="원어 단어 풀이" onClose={onClose} />
       <div className="p-5 space-y-4">
-        <div className="text-center py-6 bg-indigo-500/10 border border-indigo-500/20 rounded-2xl">
-          <p className="text-3xl font-greek text-indigo-200">{word.lemmaGreek}</p>
-          <p className="text-xs text-slate-500 font-bold mt-1.5">{word.transliteration || word.pronunciation}</p>
+        <div className="text-center py-6 bg-[#FAF9F6] border border-[#E6E2D9] rounded-md">
+          <p className="text-3xl font-greek text-[#161614]">{word.lemmaGreek}</p>
+          <p className="text-xs text-[#57534E] font-medium mt-1.5">{word.transliteration || word.pronunciation}</p>
         </div>
         <div className="grid grid-cols-2 gap-2 text-xs">
           <InfoBox label="Strong 번호" value={word.strong} />
@@ -1726,23 +1704,23 @@ function WordDetailView({ word, onClose }: { word: WordDetail; onClose: () => vo
           <InfoBox label="발음" value={word.pronunciation} />
           <InfoBox label="형태" value={word.morphology} />
         </div>
-        <SectionBox title="기본 의미" className="bg-white/5">
+        <SectionBox title="기본 의미" className="bg-[#FAF9F6] border border-[#E6E2D9]">
           {word.basicMeaning}
         </SectionBox>
-        <SectionBox title="문맥상 의미" className="bg-indigo-500/10 border border-indigo-500/20">
+        <SectionBox title="문맥상 의미" className="bg-[#F2F6F4] border border-[#CFE0D6]">
           {word.contextualMeaning}
         </SectionBox>
-        <div className="bg-amber-500/10 rounded-xl p-4 border border-amber-500/20">
-          <h4 className="text-[10px] font-extrabold text-amber-400 uppercase tracking-widest mb-1.5">쉽게 설명하면</h4>
-          <p className="text-[13px] text-amber-200 leading-relaxed font-medium">{word.simpleExplanation}</p>
+        <div className="bg-[#F4F1EA] rounded-md p-4 border border-[#E6E2D9]">
+          <h4 className="text-[10.5px] font-semibold text-[#57534E] uppercase tracking-[0.1em] mb-1.5">쉽게 설명하면</h4>
+          <p className="text-[13px] text-[#161614] leading-relaxed">{word.simpleExplanation}</p>
         </div>
         {word.usage.length > 0 && (
           <div>
-            <h4 className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5">성경 용례</h4>
+            <h4 className="text-[10.5px] font-semibold text-[#8C877E] uppercase tracking-[0.1em] mb-1.5">성경 용례</h4>
             <div className="space-y-1.5">
               {word.usage.map((u, i) => (
-                <div key={i} className="text-xs text-slate-400 bg-[#0c1020] rounded-xl p-3 border border-white/5">
-                  <span className="font-bold text-slate-300">{u.ref}: </span>
+                <div key={i} className="text-xs text-[#57534E] bg-[#FAF9F6] rounded-md p-3 border border-[#E6E2D9]">
+                  <span className="font-semibold text-[#161614]">{u.ref}: </span>
                   {u.text}
                 </div>
               ))}
@@ -1750,16 +1728,16 @@ function WordDetailView({ word, onClose }: { word: WordDetail; onClose: () => vo
           </div>
         )}
         {word.sermonNote && (
-          <SectionBox title="설교 적용 노트" className="bg-emerald-500/10 border border-emerald-500/20">
+          <SectionBox title="설교 적용 노트" className="bg-[#F2F6F4] border border-[#CFE0D6]">
             {word.sermonNote}
           </SectionBox>
         )}
         {word.relatedWords.length > 0 && (
           <div>
-            <h4 className="text-[10px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5">관련 원어</h4>
+            <h4 className="text-[10.5px] font-semibold text-[#8C877E] uppercase tracking-[0.1em] mb-1.5">관련 원어</h4>
             <div className="flex flex-wrap gap-1.5">
               {word.relatedWords.map(r => (
-                <span key={r} className="text-[11px] px-2 py-0.5 rounded-lg bg-white/5 border border-white/5 text-slate-400 font-mono">{r}</span>
+                <span key={r} className="text-[11px] px-2 py-0.5 rounded bg-[#FAF9F6] border border-[#E6E2D9] text-[#57534E] font-mono">{r}</span>
               ))}
             </div>
           </div>
@@ -1782,36 +1760,36 @@ function CommentaryDetailView({ verse, text, commentaries, onClose }: {
     pastoral: '목회',
   }
   const typeColor: Record<string, string> = {
-    exegetical: 'bg-teal-500/10 text-teal-300 border-teal-500/20',
-    theological: 'bg-purple-500/10 text-purple-300 border-purple-500/20',
-    historical: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
-    pastoral: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
+    exegetical: 'bg-[#F2F6F4] text-[#2F483B] border-[#CFE0D6]',
+    theological: 'bg-[#F6F4FA] text-[#625680] border-[#DFDAEB]',
+    historical: 'bg-[#F4F1EA] text-[#57534E] border-[#E6E2D9]',
+    pastoral: 'bg-[#FCF5F4] text-[#B44332] border-[#F2D2CD]',
   }
 
   return (
     <div>
       <DetailHeader title={`${verse}절 주석`} onClose={onClose} />
       <div className="p-5 space-y-4">
-        <div className="bg-[#0c1020] border border-white/5 rounded-xl p-4">
-          <p className="text-sm text-slate-300 leading-relaxed font-medium">{text}</p>
+        <div className="bg-[#FAF9F6] border border-[#E6E2D9] rounded-md p-4">
+          <p className="text-sm text-[#161614] leading-relaxed font-medium">{text}</p>
         </div>
         {commentaries.length > 0 ? (
           <div className="space-y-3">
             {commentaries.map((c, i) => (
-              <div key={i} className="bg-[#04060f]/60 border border-white/5 rounded-xl p-4">
+              <div key={i} className="bg-white border border-[#E6E2D9] rounded-md p-4">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="text-xs font-extrabold text-slate-300">{c.author}</span>
-                  <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${typeColor[c.type] || 'bg-white/5 border-white/5 text-slate-500'}`}>
+                  <span className="text-xs font-semibold text-[#161614]">{c.author}</span>
+                  <span className={`text-[10px] font-medium px-2 py-0.5 rounded border ${typeColor[c.type] || 'bg-[#FAF9F6] border-[#E6E2D9] text-[#57534E]'}`}>
                     {typeLabel[c.type] || c.type}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">{c.text}</p>
-                <p className="text-[10px] text-slate-600 mt-1.5 italic">— {c.source}</p>
+                <p className="text-[13px] text-[#57534E] leading-relaxed">{c.text}</p>
+                <p className="text-[11px] text-[#8C877E] mt-1.5 italic">— {c.source}</p>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-xs text-slate-500 text-center py-8">
+          <div className="text-xs text-[#8C877E] text-center py-8">
             이 절에 대한 주석이 없습니다.
           </div>
         )}
@@ -1831,18 +1809,18 @@ function ThemeDetailView({ theme, onClose }: {
       <DetailHeader title="주제 연결" onClose={onClose} />
       <div className="p-5 space-y-4">
         <div className="text-center py-4">
-          <span className="inline-block px-5 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-sm font-extrabold">
+          <span className="inline-block px-5 py-1.5 rounded-md bg-[#F2F6F4] border border-[#CFE0D6] text-[#2F483B] text-sm font-semibold">
             {theme.name}
           </span>
         </div>
-        <p className="text-sm text-slate-300 leading-relaxed font-medium">{theme.description}</p>
-        <div className="flex items-center justify-between text-xs text-slate-500 bg-[#0c1020] border border-white/5 rounded-xl p-3">
-          <span className="font-bold">연결된 설교</span>
-          <span className="font-extrabold text-slate-300">{theme.connectedSermons}편</span>
+        <p className="text-sm text-[#57534E] leading-relaxed">{theme.description}</p>
+        <div className="flex items-center justify-between text-xs text-[#57534E] bg-[#FAF9F6] border border-[#E6E2D9] rounded-md p-3">
+          <span className="font-medium">연결된 설교</span>
+          <span className="font-semibold text-[#161614] tabular-nums">{theme.connectedSermons}편</span>
         </div>
         <button
           onClick={() => router.push(`/advanced/projects?search=${encodeURIComponent(theme.name)}`)}
-          className="w-full text-xs font-bold text-indigo-400 border border-indigo-500/30 rounded-xl py-2.5 hover:bg-indigo-500/10 transition-colors"
+          className="w-full text-xs font-medium text-[#161614] border border-[#E6E2D9] bg-[#FAF9F6] rounded-md py-2.5 hover:bg-[#F4F1EA] transition-colors"
         >
           이 주제로 설교 검색 →
         </button>
@@ -1853,18 +1831,18 @@ function ThemeDetailView({ theme, onClose }: {
 
 function InfoBox({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-white/5 border border-white/[0.04] rounded-xl p-3">
-      <div className="text-[9px] font-extrabold text-slate-600 uppercase tracking-wider">{label}</div>
-      <div className="text-[12px] font-bold text-slate-300 mt-0.5">{value}</div>
+    <div className="bg-[#FAF9F6] border border-[#E6E2D9] rounded-md p-3">
+      <div className="text-[10px] font-semibold text-[#8C877E] uppercase tracking-wider">{label}</div>
+      <div className="text-[12.5px] font-medium text-[#161614] mt-0.5">{value}</div>
     </div>
   )
 }
 
 function SectionBox({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
-    <div className={`rounded-xl p-4 ${className || 'bg-white/5'}`}>
-      <h4 className="text-[9px] font-extrabold text-slate-500 uppercase tracking-widest mb-1.5">{title}</h4>
-      <p className="text-[13px] text-slate-300 leading-relaxed font-medium">{children}</p>
+    <div className={`rounded-md p-4 ${className || 'bg-[#FAF9F6] border border-[#E6E2D9]'}`}>
+      <h4 className="text-[10.5px] font-semibold text-[#8C877E] uppercase tracking-[0.1em] mb-1.5">{title}</h4>
+      <p className="text-[13px] text-[#161614] leading-relaxed">{children}</p>
     </div>
   )
 }

@@ -97,11 +97,12 @@ function ProjectContent() {
   if (error || !project) {
     return (
       <div className="flex items-center justify-center h-full">
+      <div className="flex items-center justify-center h-full bg-[#FAF9F6]">
         <div className="text-center max-w-sm">
-          <p className="text-sm text-red-400 font-bold mb-2">{error || '프로젝트를 찾을 수 없습니다'}</p>
+          <p className="text-sm text-rose-700 font-semibold mb-3">{error || '프로젝트를 찾을 수 없습니다'}</p>
           <button
             onClick={() => router.push('/advanced/projects')}
-            className="text-xs px-4 py-2 rounded-xl bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors">
+            className="text-xs px-4 py-2 rounded-lg bg-[#2F483B] text-white hover:bg-[#23382D] transition-colors font-medium">
             프로젝트 목록으로 돌아가기
           </button>
         </div>
@@ -110,16 +111,16 @@ function ProjectContent() {
   }
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full bg-[#FAF9F6] text-[#161614]">
       <ProjectHeader project={project} />
 
       <div className="flex flex-1 min-h-0">
         {/* Main Content */}
         <div className="flex-1 overflow-y-auto scrollbar-thin">
           {/* Tab Bar */}
-          <div className="sticky top-0 z-10 bg-[#04060f]/80 backdrop-blur-md border-b border-white/5">
+          <div className="sticky top-0 z-10 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E6E2D9]">
             <div className="max-w-[1440px] mx-auto px-6 py-3">
-              <div className="flex items-center gap-1 p-1 rounded-2xl bg-white/5 border border-white/5 w-fit">
+              <div className="flex items-center gap-1 p-1 rounded-xl bg-[#F4F1EA] border border-[#E6E2D9] w-fit">
                 {TABS.map(tab => {
                   const Icon = tab.icon
                   const isActive = currentTab === tab.key
@@ -128,14 +129,14 @@ function ProjectContent() {
                       key={tab.key}
                       onClick={() => handleTabChange(tab.key)}
                       className={`
-                        flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all duration-200
+                        flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all duration-200
                         ${isActive
-                          ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/25'
-                          : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                          ? 'bg-white text-[#161614] border border-[#E6E2D9] shadow-xs'
+                          : 'text-[#57534E] hover:text-[#161614] hover:bg-white/60'
                         }
                       `}
                     >
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-500'}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#2F483B]' : 'text-[#8C877E]'}`} />
                       {tab.label}
                     </button>
                   )

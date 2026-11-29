@@ -137,42 +137,38 @@ function TeamsPageInner() {
 
   if (!mounted || loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[#050814]">
-        <Loader2 className="w-6 h-6 text-indigo-400 animate-spin" />
+      <div className="flex h-[calc(100vh-3.5rem)] items-center justify-center bg-[#FAF9F6]">
+        <Loader2 className="w-6 h-6 text-[#2F483B] animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] bg-[#050814] text-slate-200 overflow-hidden -mt-16 pt-16">
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-indigo-500/5 blur-[120px]" />
-      </div>
-
-      <div className="relative z-10 flex w-full h-full">
-        <div className="w-72 flex-shrink-0 border-r border-white/5 bg-[#070b18] flex flex-col h-full">
+    <div className="flex min-h-[calc(100vh-3.5rem)] md:h-[calc(100vh-3.5rem)] bg-[#FAF9F6] text-[#161614] md:overflow-hidden">
+      <div className="relative z-10 flex flex-col md:flex-row w-full md:h-full">
+        <div className="w-full md:w-72 flex-shrink-0 border-b md:border-b-0 md:border-r border-[#E6E2D9] bg-white flex flex-col max-h-60 md:max-h-none md:h-full">
           {/* 팀 헤더 */}
-          <div className="px-4 pt-4 pb-3 border-b border-white/5">
-            <div className="flex items-center justify-between mb-3">
+          <div className="px-4 pt-4 pb-3 border-b border-[#E6E2D9]">
+            <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-amber-300" />
-                <h2 className="text-[16px] font-bold text-white">팀 관리</h2>
+                <Users className="w-4 h-4 text-[#2F483B]" />
+                <h2 className="font-editorial text-base font-semibold text-[#161614]">팀 관리</h2>
               </div>
               <button
                 onClick={() => setShowNewTeam(true)}
-                className="flex items-center gap-1 px-2 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-[12px] font-bold border border-amber-500/30 transition-colors"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#F2F6F4] hover:bg-[#E4ECE8] text-[#2F483B] text-xs font-semibold border border-[#CFE0D6] transition-colors"
               >
                 <Plus className="w-3 h-3" />
                 새 팀
               </button>
             </div>
-            <p className="text-[12px] text-slate-500 font-medium">팀원 관리 + 콘티별 역할 배정</p>
+            <p className="text-xs text-[#57534E]">팀원 관리 + 콘티별 역할 배정</p>
           </div>
 
           {/* 팀 목록 */}
           <div className="flex-1 overflow-y-auto scrollbar-thin">
             {teams.length === 0 ? (
-              <div className="text-center py-12 px-4 text-[13px] text-slate-500 font-medium">
+              <div className="text-center py-8 md:py-12 px-4 text-xs text-[#8C877E]">
                 아직 팀이 없습니다.<br />&quot;새 팀&quot; 버튼으로 시작하세요.
               </div>
             ) : (
@@ -186,15 +182,15 @@ function TeamsPageInner() {
                         onClick={() => setSelectedTeamId(team.id)}
                         className={`w-full text-left px-4 py-3 border-l-2 transition-all ${
                           isSelected
-                            ? 'bg-amber-500/10 border-amber-400'
-                            : 'border-transparent hover:bg-white/[0.03]'
+                            ? 'bg-[#F2F6F4] border-[#2F483B]'
+                            : 'border-transparent hover:bg-[#FAF9F6]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <p className={`text-[14px] font-bold truncate ${isSelected ? 'text-white' : 'text-slate-200'}`}>
+                          <p className={`text-sm font-semibold truncate ${isSelected ? 'text-[#2F483B]' : 'text-[#161614]'}`}>
                             {team.name}
                           </p>
-                          <span className="text-[12px] text-slate-500 font-bold">{teamCount}명</span>
+                          <span className="text-xs text-[#8C877E] font-medium">{teamCount}명</span>
                         </div>
                       </button>
                     </li>
@@ -206,22 +202,22 @@ function TeamsPageInner() {
         </div>
 
         {/* 메인: 팀 상세 */}
-        <div className="flex-1 flex flex-col min-w-0 bg-[#080d22]/30 overflow-hidden">
+        <div className="flex-1 flex flex-col min-w-0 bg-[#FAF9F6] md:overflow-hidden pb-20 md:pb-0">
           {selectedTeam ? (
             <>
               {/* 팀 헤더 */}
-              <div className="px-6 py-4 border-b border-white/5 bg-[#0a0f1f]/60 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
+              <div className="px-6 py-5 border-b border-[#E6E2D9] bg-white">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <Link
                         href="/conti"
-                        className="text-[13px] text-slate-500 hover:text-white transition-colors"
+                        className="text-xs text-[#57534E] hover:text-[#161614] transition-colors"
                       >
                         ← 콘티로
                       </Link>
                     </div>
-                    <h1 className="text-[22px] font-extrabold text-white tracking-tight">
+                    <h1 className="font-editorial text-2xl font-semibold text-[#161614] tracking-tight">
                       {selectedTeam.name}
                     </h1>
                     {selectedTeam.memo && (

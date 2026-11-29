@@ -115,21 +115,8 @@ export default function DashboardHeader({ onOpenMobileMenu }: DashboardHeaderPro
           className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-[#161614] hover:bg-[#2C2C28] text-white text-[13px] font-medium transition-colors"
         >
           <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>새 설교</span>
+          <span>새 설교 쓰기</span>
         </Link>
-
-        {user && plan && (
-          <span
-            className={`hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11.5px] font-medium border ${
-              isMemberSupporter
-                ? 'bg-[#2F483B]/10 text-[#2F483B] border-[#2F483B]/20'
-                : 'bg-[#F4F1EA] text-[#57534E] border-[#E6E2D9]'
-            }`}
-          >
-            {isMemberSupporter && <Crown className="w-3 h-3" aria-hidden="true" />}
-            {isMemberSupporter ? '사역 동참자' : '무료 이용 중'}
-          </span>
-        )}
 
         {user ? (
           <div className="relative">

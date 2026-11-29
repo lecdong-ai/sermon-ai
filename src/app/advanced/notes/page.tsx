@@ -43,6 +43,7 @@ export default function NotesPage() {
   const [view, setView] = useState<ViewMode>('atelier')
   const [actionTarget, setActionTarget] = useState<NoteEntry | null>(null)
   const [passagePanelOpen, setPassagePanelOpen] = useState(true)
+  const [assistantOpen, setAssistantOpen] = useState(false)
 
   const [draftText, setDraftText] = useState('')
   const [draftType, setDraftType] = useState<NoteType>('insight')
@@ -304,7 +305,7 @@ export default function NotesPage() {
   }, [selectedNote])
 
   return (
-    <div className="flex h-full relative">
+    <div className="flex h-full min-h-0 relative bg-[#FAF9F6] text-[#161614] qt-editorial-scope">
       <NotesSidebar
         notes={notes}
         filterTypes={filterTypes}
@@ -326,7 +327,7 @@ export default function NotesPage() {
         totalCount={notes.length}
       />
 
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         <InspirationStrip
           totalNotes={summary.totalNotes}
           weeklyCount={weeklyCount}
@@ -335,22 +336,22 @@ export default function NotesPage() {
         />
 
         {loadState === 'loading' && (
-          <div className="flex-1 flex items-center justify-center">
+          <div className="flex-1 flex items-center justify-center bg-[#FAF9F6]">
             <div className="text-center">
-              <div className="w-8 h-8 mx-auto mb-3 rounded-full border-2 border-indigo-500/30 border-t-indigo-400 animate-spin" />
-              <p className="text-xs text-slate-500 font-medium">통찰을 불러오는 중...</p>
+              <div className="w-7 h-7 mx-auto mb-3 rounded-full border-2 border-[#E6E2D9] border-t-[#2F483B] animate-spin" />
+              <p className="text-[13px] text-[#57534E] font-medium">연구 노트를 불러오는 중...</p>
             </div>
           </div>
         )}
 
         {loadState === 'error' && (
-          <div className="flex-1 flex items-center justify-center px-8">
-            <div className="text-center max-w-sm">
-              <p className="text-sm text-slate-300 font-bold mb-1">통찰을 불러올 수 없습니다</p>
-              <p className="text-xs text-slate-500 mb-3">{loadError}</p>
+          <div className="flex-1 flex items-center justify-center px-8 bg-[#FAF9F6]">
+            <div className="text-center max-w-sm bg-white border border-[#E6E2D9] rounded-md p-6">
+              <p className="text-sm text-[#161614] font-semibold mb-1">노트를 불러올 수 없습니다</p>
+              <p className="text-xs text-[#57534E] mb-4">{loadError}</p>
               <button
                 onClick={() => window.location.reload()}
-                className="text-[11px] font-bold text-indigo-300 border border-indigo-500/30 rounded-lg px-3 py-1.5 hover:bg-indigo-500/10"
+                className="text-[12px] font-medium text-[#161614] border border-[#E6E2D9] bg-[#FAF9F6] rounded-md px-4 py-2 hover:bg-[#F4F1EA]"
               >
                 다시 시도
               </button>
@@ -359,8 +360,8 @@ export default function NotesPage() {
         )}
 
         {loadState === 'ready' && view === 'atelier' && (
-          <div className="flex-1 flex min-h-0">
-            <div className="flex-1 min-w-0">
+          <div className="flex-1 flex min-h-0 relative">
+            <div className="flex-1 min-w-0 min-h-0 flex flex-col">
               <CaptureStudio
                 notes={notes}
                 onSave={handleSave}
@@ -370,18 +371,40 @@ export default function NotesPage() {
                 }}
               />
             </div>
-            <AIAssistantPanel
-              draftText={draftText}
-              currentNoteId={selectedNote?.id || null}
-              existingNotes={notes}
-              onApplyType={(t) => setDraftType(t)}
-              onApplyTags={(tags) => setDraftTags((prev) => Array.from(new Set([...prev, ...tags])))}
-              onApplyScripture={(refs) => setDraftScripture((prev) => Array.from(new Set([...prev, ...refs])))}
-              onOpenNote={(id) => {
-                const n = notes.find((x) => x.id === id)
-                if (n) setSelectedNote(n)
-              }}
-            />
+            {assistantOpen ? (
+              <div className="relative flex">
+                <button
+                  type="button"
+                  onClick={() => setAssistantOpen(false)}
+                  className="absolute -left-7 top-3 z-20 px-1.5 py-2 rounded-l-md bg-white border border-r-0 border-[#E6E2D9] text-[10px] font-medium text-[#57534E] hover:text-[#161614] shadow-sm"
+                  title="보조 패널 닫기"
+                >
+                  ›
+                </button>
+                <AIAssistantPanel
+                  draftText={draftText}
+                  currentNoteId={selectedNote?.id || null}
+                  existingNotes={notes}
+                  onApplyType={(t) => setDraftType(t)}
+                  onApplyTags={(tags) => setDraftTags((prev) => Array.from(new Set([...prev, ...tags])))}
+                  onApplyScripture={(refs) => setDraftScripture((prev) => Array.from(new Set([...prev, ...refs])))}
+                  onOpenNote={(id) => {
+                    const n = notes.find((x) => x.id === id)
+                    if (n) setSelectedNote(n)
+                  }}
+                />
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setAssistantOpen(true)}
+                className="hidden xl:flex items-center gap-1 px-2 py-3 border-l border-[#E6E2D9] bg-white hover:bg-[#FAF9F6] text-[11px] font-medium text-[#57534E] hover:text-[#161614] transition-colors shrink-0"
+                style={{ writingMode: 'vertical-rl' }}
+                title="노트 도우미 패널 열기"
+              >
+                노트 도우미
+              </button>
+            )}
           </div>
         )}
 
@@ -461,7 +484,7 @@ export default function NotesPage() {
       {selectedNote && !passagePanelOpen && (selectedNote.connections || []).some((c) => c.type === 'passage') && (
         <button
           onClick={() => setPassagePanelOpen(true)}
-          className="fixed right-[20.5rem] top-1/2 -translate-y-1/2 z-30 w-8 h-12 rounded-l-xl bg-teal-500/15 hover:bg-teal-500/25 border border-r-0 border-teal-500/30 text-teal-300 hover:text-teal-200 flex items-center justify-center transition-colors"
+          className="fixed right-[20.5rem] top-1/2 -translate-y-1/2 z-30 w-8 h-12 rounded-l-xl bg-white hover:bg-[#F4F1EA] border border-r-0 border-[#E6E2D9] text-[#2F483B] hover:text-[#161614] shadow-sm flex items-center justify-center transition-colors"
           title="본문 패널 열기"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -492,18 +515,17 @@ export default function NotesPage() {
       />
 
       {toast && (
-        <div className={`fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl border backdrop-blur-md text-xs font-bold transition-all ${
+        <div className={`fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-md border shadow-md text-xs font-medium transition-all ${
           toast.kind === 'success'
-            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-            : 'bg-red-500/10 border-red-500/30 text-red-300'
+            ? 'bg-[#F2F6F4] border-[#CFE0D6] text-[#2F483B]'
+            : 'bg-[#FCF5F4] border-[#F2D2CD] text-[#B44332]'
         }`}>
           {toast.text}
         </div>
       )}
 
       {saving && (
-        <div className="fixed top-4 right-4 z-50 px-3 py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-[10px] text-indigo-300 font-bold flex items-center gap-1.5 backdrop-blur-md">
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
+        <div className="fixed top-4 right-4 z-50 px-3 py-1.5 rounded-md bg-white border border-[#E6E2D9] shadow-sm text-[11px] text-[#2F483B] font-medium flex items-center gap-1.5">
           저장 중...
         </div>
       )}

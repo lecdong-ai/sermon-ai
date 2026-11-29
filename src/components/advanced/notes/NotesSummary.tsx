@@ -89,20 +89,25 @@ export default function NotesSummary({ notes, onSelectNote }: NotesSummaryProps)
           </div>
         </div>
 
-        <div className="bg-[#0c1020]/60 rounded-2xl border border-white/5 p-5">
+        <div className="bg-white rounded-xl border border-[#E6E2D9] p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">최근 12주 기록 지도</h3>
-            <span className="text-[10px] text-slate-500 font-medium">GitHub 잔디 스타일 · 어두울수록 기록 없음</span>
+            <h3 className="text-[11px] font-semibold text-[#57534E] uppercase tracking-widest">최근 12주 기록 지도</h3>
+            <span className="text-[11px] text-[#8C877E] font-medium">최근 12주 기록 빈도 · 진할수록 활발함</span>
           </div>
           <div className="mt-3 overflow-x-auto scrollbar-thin">
-            <div className="flex gap-0.5 min-w-fit">
+            <div className="flex gap-1 min-w-fit">
               {heatmap.map((week, wi) => (
-                <div key={wi} className="flex flex-col gap-0.5">
+                <div key={wi} className="flex flex-col gap-1">
                   {week.map((day, di) => (
                     <div
                       key={di}
-                      className="w-2.5 h-2.5 rounded-sm"
-                      style={{ backgroundColor: day > 0 ? `rgba(99, 102, 241, ${Math.min(0.9, 0.2 + day * 0.18)})` : 'rgba(255, 255, 255, 0.04)' }}
+                      className="w-3 h-3 rounded-[3px] border"
+                      style={{
+                        backgroundColor: day > 0
+                          ? `rgba(47, 72, 59, ${Math.min(0.95, 0.28 + day * 0.2)})`
+                          : '#F4F1EA',
+                        borderColor: day > 0 ? 'rgba(47, 72, 59, 0.25)' : '#E6E2D9',
+                      }}
                       title={`${day}개`}
                     />
                   ))}

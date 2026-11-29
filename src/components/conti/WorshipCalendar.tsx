@@ -169,32 +169,32 @@ export default function WorshipCalendar({ contis, onSelect }: Props) {
           return (
             <div
               key={key}
-              className={`min-h-[88px] rounded-lg border p-1.5 transition-colors ${
+              className={`min-h-[76px] sm:min-h-[88px] rounded-lg border p-1.5 transition-colors ${
                 isCurrentMonth
                   ? isToday
-                    ? 'bg-indigo-500/[0.08] border-indigo-500/30'
-                    : 'bg-white/[0.02] border-white/5'
-                  : 'bg-transparent border-transparent'
+                    ? 'bg-[#F2F6F4] border-[#2F483B]/45'
+                    : 'bg-white border-[#E6E2D9]'
+                  : 'bg-[#FAF9F6] border-[#E6E2D9]/60'
               }`}
             >
-              <div className="flex items-center justify-between mb-1">
+              <div className="flex items-center justify-between gap-1 mb-1">
                 <span
                   className={`text-[12px] font-bold ${
                     isCurrentMonth
                       ? isToday
-                        ? 'text-indigo-300'
+                        ? 'text-[#2F483B]'
                         : dayOfWeek === 0
-                        ? 'text-rose-300'
+                        ? 'text-rose-700'
                         : dayOfWeek === 6
-                        ? 'text-sky-300'
-                        : 'text-slate-300'
-                      : 'text-slate-600'
+                        ? 'text-sky-700'
+                        : 'text-[#161614]'
+                      : 'text-[#B8B2A6]'
                   }`}
                 >
                   {d.getDate()}
                 </span>
                 {isToday && (
-                  <span className="text-[10px] font-extrabold text-indigo-300">TODAY</span>
+                  <span className="hidden sm:inline-block text-[9px] px-1 py-0.5 rounded bg-[#2F483B] text-white font-bold leading-none">오늘</span>
                 )}
               </div>
 
