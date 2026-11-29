@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X, CalendarDays } from 'lucide-react'
 import type { ContiSet, WorshipType } from '@/types/conti'
 
 interface Props {
@@ -11,11 +11,11 @@ interface Props {
 }
 
 const DOT_COLORS: Record<WorshipType, string> = {
-  sunday_am:  'bg-amber-400',
-  sunday_pm:  'bg-orange-400',
-  wednesday:  'bg-emerald-400',
-  dawn:       'bg-indigo-400',
-  special:    'bg-rose-400',
+  sunday_am: 'bg-[#F5B942]',
+  sunday_pm: 'bg-orange-400',
+  wednesday: 'bg-emerald-400',
+  dawn: 'bg-indigo-400',
+  special: 'bg-rose-400',
 }
 
 const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토']
@@ -27,10 +27,20 @@ function addMonths(d: Date, n: number) {
   return new Date(d.getFullYear(), d.getMonth() + n, 1)
 }
 function isSameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  )
 }
 function formatKey(d: Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+function formatKoreanDateShort(iso: string) {
+  const parts = iso.split('-')
+  if (parts.length !== 3) return iso
+  const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
+  return `${Number(parts[1])}월 ${Number(parts[2])}일 (${DAY_NAMES[d.getDay()]})`
 }
 
 export default function MiniCalendar({ contis, selectedDate, onDateSelect }: Props) {
@@ -61,42 +71,60 @@ export default function MiniCalendar({ contis, selectedDate, onDateSelect }: Pro
   }, [contis])
 
   const today = new Date()
-  const thisMonthContis = contis.filter((c) => {
-    if (!c.date) return false
-    const d = new Date(c.date)
-    return d.getFullYear() === cursor.getFullYear() && d.getMonth() === cursor.getMonth()
-  })
+  const thisMonthContis = useMemo(() => {
+    return contis.filter((c) => {
+      if (!c.date) return false
+      const [y, m] = c.date.split('-').map(Number)
+      return y === cursor.getFullYear() && m - 1 === cursor.getMonth()
+    })
+  }, [contis, cursor])
 
   const selectedContiCount = selectedDate ? (contisByDate[selectedDate]?.length ?? 0) : 0
 
   return (
     <div>
-      {/* 월 네비게이션 */}
-      <div className="flex items-center justify-between mb-3">
-        <button
-          onClick={() => setCursor(addMonths(cursor, -1))}
-          className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
-        >
-          <ChevronLeft className="w-3.5 h-3.5" />
-        </button>
-        <span className="text-[13px] font-extrabold text-white">
-          {cursor.getFullYear()}년 {cursor.getMonth() + 1}월
-        </span>
-        <button
-          onClick={() => setCursor(addMonths(cursor, 1))}
-          className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
-        >
-          <ChevronRight className="w-3.5 h-3.5" />
-        </button>
+      {/* 헤더 + 월 네비게이션 */}
+      <div className="flex items-center justify-between mb-3.5">
+        <div className="flex items-center gap-2">
+          <CalendarDays className="w-4 h-4 text-[#F5B942]" />
+          <span className="text-[14px] font-bold text-[#F8F6F1] tracking-tight tabular-nums">
+            {cursor.getFullYear()}년 {cursor.getMonth() + 1}월
+          </span>
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setCursor(startOfMonth(new Date()))}
+            className="px-2 py-1 rounded-lg text-[11px] font-semibold text-[#A3ADC2] hover:text-[#F5B942] hover:bg-white/[0.05] transition-colors"
+          >
+            오늘
+          </button>
+          <button
+            type="button"
+            onClick={() => setCursor(addMonths(cursor, -1))}
+            aria-label="이전 달"
+            className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-white/[0.06] text-[#A3ADC2] hover:text-[#F8F6F1] transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setCursor(addMonths(cursor, 1))}
+            aria-label="다음 달"
+            className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-white/[0.06] text-[#A3ADC2] hover:text-[#F8F6F1] transition-colors"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       {/* 요일 헤더 */}
-      <div className="grid grid-cols-7 gap-0 text-center mb-1">
+      <div className="grid grid-cols-7 gap-0.5 text-center mb-1">
         {DAY_NAMES.map((d, i) => (
           <span
             key={d}
-            className={`text-[10px] font-extrabold py-1 ${
-              i === 0 ? 'text-rose-400' : i === 6 ? 'text-sky-400' : 'text-slate-500'
+            className={`text-[10.5px] font-semibold py-1 ${
+              i === 0 ? 'text-rose-400/90' : i === 6 ? 'text-sky-400/90' : 'text-[#6C768D]'
             }`}
           >
             {d}
@@ -105,7 +133,7 @@ export default function MiniCalendar({ contis, selectedDate, onDateSelect }: Pro
       </div>
 
       {/* 날짜 그리드 */}
-      <div className="grid grid-cols-7 gap-0">
+      <div className="grid grid-cols-7 gap-0.5">
         {grid.map((d) => {
           const key = formatKey(d)
           const dayContis = contisByDate[key] || []
@@ -117,29 +145,34 @@ export default function MiniCalendar({ contis, selectedDate, onDateSelect }: Pro
           return (
             <button
               key={key}
+              type="button"
               onClick={() => onDateSelect(isSelected ? null : key)}
               disabled={!isCurrentMonth}
-              className={`relative flex flex-col items-center justify-center py-1 rounded-lg text-[12px] font-bold transition-all ${
+              aria-label={`${d.getMonth() + 1}월 ${d.getDate()}일${dayContis.length > 0 ? `, 콘티 ${dayContis.length}개` : ''}`}
+              aria-pressed={isSelected}
+              className={`relative flex flex-col items-center justify-center h-9 rounded-xl text-[12px] font-semibold tabular-nums transition-all ${
                 !isCurrentMonth
-                  ? 'text-slate-700 cursor-default'
+                  ? 'text-[#313B52] cursor-default'
                   : isSelected
-                  ? 'bg-indigo-500/20 text-indigo-200 ring-1 ring-indigo-400/40'
+                  ? 'bg-[#F5B942] text-[#0B1020] font-bold shadow-[0_2px_10px_rgba(245,185,66,0.3)]'
                   : isToday
-                  ? 'bg-indigo-500/10 text-indigo-200'
+                  ? 'bg-[#F5B942]/10 text-[#F5B942] ring-1 ring-[#F5B942]/45'
                   : dayOfWeek === 0
-                  ? 'text-rose-300 hover:bg-white/5'
+                  ? 'text-rose-300/90 hover:bg-white/[0.06]'
                   : dayOfWeek === 6
-                  ? 'text-sky-300 hover:bg-white/5'
-                  : 'text-slate-300 hover:bg-white/5'
+                  ? 'text-sky-300/90 hover:bg-white/[0.06]'
+                  : 'text-[#D6DCE8] hover:bg-white/[0.06]'
               }`}
             >
-              <span>{d.getDate()}</span>
+              <span className="leading-none">{d.getDate()}</span>
               {isCurrentMonth && dayContis.length > 0 && (
-                <div className="flex items-center gap-0.5 mt-0.5">
+                <div className="flex items-center gap-0.5 mt-1">
                   {dayContis.slice(0, 3).map((c) => (
                     <span
                       key={c.id}
-                      className={`w-1 h-1 rounded-full ${DOT_COLORS[c.worship_type]}`}
+                      className={`w-1 h-1 rounded-full ${
+                        isSelected ? 'bg-[#0B1020]/75' : DOT_COLORS[c.worship_type]
+                      }`}
                     />
                   ))}
                 </div>
@@ -149,19 +182,31 @@ export default function MiniCalendar({ contis, selectedDate, onDateSelect }: Pro
         })}
       </div>
 
-      {/* 하단 정보 */}
-      <div className="mt-3 flex items-center justify-between text-[11px]">
-        <button
-          onClick={() => setCursor(startOfMonth(new Date()))}
-          className="font-bold text-indigo-300 hover:text-indigo-200 transition-colors"
-        >
-          오늘
-        </button>
-        <span className="text-slate-500 font-medium">
-          {selectedDate
-            ? `${selectedContiCount}개`
-            : `이번 달 ${thisMonthContis.length}개`}
-        </span>
+      {/* 하단 선택 칩 또는 월 요약 */}
+      <div className="mt-3.5 pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[11.5px]">
+        {selectedDate ? (
+          <>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5B942]/[0.12] border border-[#F5B942]/25 text-[#F5B942] font-semibold truncate">
+              <span>{formatKoreanDateShort(selectedDate)}</span>
+              <span className="text-[#F8F6F1]/80 tabular-nums">· {selectedContiCount}개</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => onDateSelect(null)}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[#A3ADC2] hover:text-[#F8F6F1] hover:bg-white/[0.06] font-semibold transition-colors shrink-0"
+            >
+              <X className="w-3 h-3" />
+              해제
+            </button>
+          </>
+        ) : (
+          <>
+            <span className="text-[#6C768D] font-medium">날짜를 눌러 필터링</span>
+            <span className="text-[#A3ADC2] font-semibold tabular-nums">
+              이달 {thisMonthContis.length}개
+            </span>
+          </>
+        )}
       </div>
     </div>
   )

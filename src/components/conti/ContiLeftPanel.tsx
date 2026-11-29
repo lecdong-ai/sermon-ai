@@ -16,7 +16,7 @@ interface Props {
 }
 
 const DOT_COLORS: Record<WorshipType, string> = {
-  sunday_am: 'bg-amber-400',
+  sunday_am: 'bg-[#F5B942]',
   sunday_pm: 'bg-orange-400',
   wednesday: 'bg-emerald-400',
   dawn: 'bg-indigo-400',
@@ -24,11 +24,11 @@ const DOT_COLORS: Record<WorshipType, string> = {
 }
 
 const BADGE_COLORS: Record<WorshipType, string> = {
-  sunday_am: 'text-amber-300 bg-amber-500/15 border-amber-500/30',
-  sunday_pm: 'text-orange-300 bg-orange-500/15 border-orange-500/30',
-  wednesday: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30',
-  dawn: 'text-indigo-300 bg-indigo-500/15 border-indigo-500/30',
-  special: 'text-rose-300 bg-rose-500/15 border-rose-500/30',
+  sunday_am: 'text-[#F5B942] bg-[#F5B942]/[0.12] border-[#F5B942]/25',
+  sunday_pm: 'text-orange-300 bg-orange-400/[0.12] border-orange-400/25',
+  wednesday: 'text-emerald-300 bg-emerald-400/[0.12] border-emerald-400/25',
+  dawn: 'text-indigo-300 bg-indigo-400/[0.12] border-indigo-400/25',
+  special: 'text-rose-300 bg-rose-400/[0.12] border-rose-400/25',
 }
 
 const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토']
@@ -103,45 +103,41 @@ export default function ContiLeftPanel({
       : '전체 보기'
 
   return (
-    <div className="w-full lg:w-60 flex-shrink-0 bg-[#0F1629] border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col lg:sticky lg:top-0 lg:max-h-screen overflow-y-auto scrollbar-thin">
-      {/* Mobile collapsible summary bar */}
+    <div className="w-full lg:w-60 flex-shrink-0 bg-[#101626] border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] overflow-y-auto">
       <button
         type="button"
         onClick={() => setMobileExpanded((v) => !v)}
-        className="lg:hidden flex items-center justify-between px-4 py-3 text-left border-b border-white/10 bg-[#151D33]/60"
+        className="lg:hidden flex items-center justify-between px-4 py-3 text-left border-b border-white/[0.08] bg-[#131B2E]"
       >
         <div className="flex items-center gap-2 min-w-0">
           <Filter className="w-4 h-4 text-[#F5B942] shrink-0" />
           <span className="text-[13px] font-semibold text-[#F8F6F1] truncate break-keep">
             이번 주 일정 · 예배 필터
           </span>
-          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-300 shrink-0">
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white/[0.06] text-[#A3ADC2] shrink-0">
             {activeFilterSummary}
           </span>
         </div>
         <ChevronDown
-          className={`w-4 h-4 text-slate-400 transition-transform shrink-0 ${
+          className={`w-4 h-4 text-[#A3ADC2] transition-transform shrink-0 ${
             mobileExpanded ? 'rotate-180' : ''
           }`}
         />
       </button>
 
-      {/* Desktop panel header */}
-      <div className="hidden lg:flex items-center gap-2.5 px-4 py-4 border-b border-white/10">
-        <div className="w-7 h-7 rounded-lg bg-[#151D33] border border-[#F5B942]/30 flex items-center justify-center">
+      <div className="hidden lg:flex items-center gap-2.5 px-4 py-4 border-b border-white/[0.08]">
+        <div className="w-7 h-7 rounded-lg bg-[#131B2E] border border-[#F5B942]/30 flex items-center justify-center">
           <Music2 className="w-3.5 h-3.5 text-[#F5B942]" />
         </div>
         <div>
           <h2 className="text-[14px] font-bold text-[#F8F6F1] leading-tight">예배 일정 · 필터</h2>
-          <p className="text-[11px] text-slate-400 font-medium">주간 콘티 탐색</p>
+          <p className="text-[11px] text-[#6C768D] font-medium">주간 콘티 탐색</p>
         </div>
       </div>
 
-      {/* Collapsible body on mobile, always visible on lg */}
       <div className={`${mobileExpanded ? 'flex' : 'hidden'} lg:flex flex-col flex-1`}>
-        {/* 이번 주 스트립 */}
-        <div className="px-3 pt-3.5 pb-3 border-b border-white/10">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2 px-1">
+        <div className="px-3 pt-3.5 pb-3 border-b border-white/[0.08]">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[#6C768D] mb-2 px-1">
             이번 주
           </h3>
           <div className="space-y-0.5">
@@ -158,22 +154,22 @@ export default function ContiLeftPanel({
                   onClick={() => onDateSelect(isSelected ? null : key)}
                   className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-left transition-all ${
                     isSelected
-                      ? 'bg-[#151D33] ring-1 ring-[#F5B942]/40'
+                      ? 'bg-[#18223A] ring-1 ring-[#F5B942]/40'
                       : today
-                      ? 'bg-indigo-500/10'
+                      ? 'bg-[#F5B942]/[0.08]'
                       : 'hover:bg-white/[0.04]'
                   } ${isPast && !isSelected && !today ? 'opacity-45' : ''}`}
                 >
                   <div className="flex flex-col items-center w-8 flex-shrink-0">
                     <span
                       className={`text-[10.5px] font-bold leading-none ${
-                        i === 0 ? 'text-rose-400' : i === 6 ? 'text-sky-400' : 'text-slate-400'
+                        i === 0 ? 'text-rose-400' : i === 6 ? 'text-sky-400' : 'text-[#6C768D]'
                       }`}
                     >
                       {DAY_NAMES[i]}
                     </span>
                     <span
-                      className={`text-[13px] font-bold leading-tight mt-0.5 ${
+                      className={`text-[13px] font-bold leading-tight mt-0.5 tabular-nums ${
                         today ? 'text-[#F5B942]' : 'text-[#F8F6F1]'
                       }`}
                     >
@@ -199,7 +195,7 @@ export default function ContiLeftPanel({
                         </span>
                       ))
                     ) : (
-                      <span className="text-[11px] text-slate-600 font-medium">—</span>
+                      <span className="text-[11px] text-[#6C768D] font-medium">—</span>
                     )}
                   </div>
                 </button>
@@ -208,9 +204,8 @@ export default function ContiLeftPanel({
           </div>
         </div>
 
-        {/* 네비게이션 */}
-        <div className="py-3 px-3 border-b border-white/10 space-y-0.5">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5 px-1">
+        <div className="py-3 px-3 border-b border-white/[0.08] space-y-0.5">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[#6C768D] mb-1.5 px-1">
             콘티 메뉴
           </h3>
           {NAV_ITEMS.map((item) => {
@@ -223,23 +218,22 @@ export default function ContiLeftPanel({
                 onClick={() => router.push(item.path)}
                 className={`relative w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-all break-keep ${
                   isActive
-                    ? 'bg-[#151D33] text-[#F8F6F1] font-semibold ring-1 ring-white/10'
-                    : 'text-slate-300/80 hover:text-[#F8F6F1] hover:bg-white/[0.04]'
+                    ? 'bg-[#18223A] text-[#F8F6F1] font-semibold ring-1 ring-white/[0.08]'
+                    : 'text-[#A3ADC2] hover:text-[#F8F6F1] hover:bg-white/[0.04]'
                 }`}
               >
                 {isActive && (
                   <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-[#F5B942]" />
                 )}
-                <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#F5B942]' : 'text-slate-400'}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#F5B942]' : 'text-[#6C768D]'}`} />
                 <span className="flex-1 text-left">{item.label}</span>
               </button>
             )
           })}
         </div>
 
-        {/* 예배유형 필터 */}
         <div className="py-3 px-3 flex-1">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2 px-1">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[#6C768D] mb-2 px-1">
             예배 유형
           </h3>
           <div className="space-y-0.5">
@@ -256,28 +250,27 @@ export default function ContiLeftPanel({
                   onClick={() => onFilterTypeChange(isActive && t !== 'all' ? 'all' : t)}
                   className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] font-medium transition-all break-keep ${
                     isActive
-                      ? 'bg-[#151D33] text-[#F8F6F1] font-semibold ring-1 ring-white/10'
-                      : 'text-slate-300/80 hover:text-[#F8F6F1] hover:bg-white/[0.04]'
+                      ? 'bg-[#18223A] text-[#F8F6F1] font-semibold ring-1 ring-white/[0.08]'
+                      : 'text-[#A3ADC2] hover:text-[#F8F6F1] hover:bg-white/[0.04]'
                   }`}
                 >
                   {t === 'all' ? (
-                    <span className="w-2 h-2 rounded-full bg-slate-300" />
+                    <span className="w-2 h-2 rounded-full bg-[#A3ADC2]" />
                   ) : (
                     <span className={`w-2 h-2 rounded-full ${DOT_COLORS[t]}`} />
                   )}
                   <span className="flex-1 text-left">{meta ? meta.label : '전체 예배'}</span>
-                  <span className="text-[11px] text-slate-400 tabular-nums">{count}</span>
+                  <span className="text-[11px] text-[#6C768D] tabular-nums">{count}</span>
                 </button>
               )
             })}
           </div>
         </div>
 
-        {/* 하단 Bunker 홈 이동 */}
-        <div className="p-3 border-t border-white/10 mt-auto">
+        <div className="p-3 border-t border-white/[0.08] mt-auto">
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 hover:text-[#F8F6F1] border border-white/10 text-[12.5px] font-semibold transition-colors"
+            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#131B2E] hover:bg-[#18223A] text-[#A3ADC2] hover:text-[#F8F6F1] border border-white/[0.08] text-[12.5px] font-semibold transition-colors"
             title="Bunker 목양 홈으로 이동"
           >
             <Home className="w-4 h-4 text-[#F5B942]" />

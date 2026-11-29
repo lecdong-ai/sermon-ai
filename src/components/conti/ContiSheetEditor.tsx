@@ -3,12 +3,13 @@
 import { useState, useRef, useEffect } from 'react'
 import type { SheetProject, SheetOrientation, SheetPage, UploadedImage, CanvasElementData, ContiSet, ContiItem } from '@/types/conti'
 import { loadMockSheetProject, saveMockSheetProject } from '@/lib/conti/mockStorage'
-import { saveImageBlob, loadImageBlob, deleteImageBlob, deleteImageBlobs } from '@/lib/conti/imageStorage'
+import { saveImageBlob, loadImageBlob, deleteImageBlob } from '@/lib/conti/imageStorage'
 import A4Canvas, { SCALE_FACTOR } from './A4Canvas'
+import WorshipTypeBadge from './WorshipTypeBadge'
 import {
-  X, Download, RotateCcw, ZoomIn, ZoomOut,
+  ArrowLeft, Download, RotateCcw, ZoomIn, ZoomOut,
   FolderOpen, Plus, Trash2, Scissors,
-  LayoutGrid, Type, Music,
+  LayoutGrid, Type, Music, FileText,
 } from 'lucide-react'
 import NotionCopyButton from '@/components/NotionCopyButton'
 import { formatContiForNotion } from '@/lib/notionClipboard'
@@ -453,12 +454,12 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
       const sized = imgEls.map(getBestFit(colW, availableH))
       const nonImages = currentPage.elements.filter((el) => el.type !== 'image')
 
-      function placePair(items: Array<CanvasElementData & { calcW: number; calcH: number }>) {
-        const rowH = Math.max(...items.map((e) => e.calcH), 0)
+      const placePair = (pairItems: Array<CanvasElementData & { calcW: number; calcH: number }>) => {
+        const rowH = Math.max(...pairItems.map((e) => e.calcH), 0)
         const scale = rowH > availableH ? availableH / rowH : 1
-        const totalW = items.reduce((sum, item, i) => sum + (i > 0 ? gap * scale : 0) + item.calcW * scale, 0)
+        const totalW = pairItems.reduce((sum, item, i) => sum + (i > 0 ? gap * scale : 0) + item.calcW * scale, 0)
         let x = (canvasW - totalW) / 2
-        return items.map((item) => {
+        return pairItems.map((item) => {
           const w = item.calcW * scale
           const h = item.calcH * scale
           const result: CanvasElementData = {
@@ -550,24 +551,42 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
 
   if (!project) return null
 
+  const lyricSongs = items.filter((item) => item.song?.lyrics)
+
   return (
-    <div className="flex flex-col w-full h-full bg-[#03050c] relative">
-      {/* ─── 툴바 ─── */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-white/10 bg-[#0a0f1f] flex-shrink-0">
-        <div className="flex items-center gap-3">
-          <button onClick={onClose} className="p-1.5 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
-            <X className="w-4 h-4" />
+    <div className="flex flex-col w-full h-full bg-[#090D18] text-[#F8F6F1] relative">
+      {/* ─── 상단 편집 툴바 ─── */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-white/[0.08] bg-[#101626] flex-shrink-0">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-xl bg-[#131B2E] hover:bg-[#18223A] border border-white/[0.08] text-[#A3ADC2] hover:text-[#F8F6F1] text-[12.5px] font-semibold transition-colors shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">목록</span>
           </button>
-          <h1 className="text-[15px] font-bold text-white">콘티 제작</h1>
-          <span className="text-[11px] text-slate-500">{conti.title}</span>
+
+          <div className="flex items-center gap-2 min-w-0">
+            <WorshipTypeBadge type={conti.worship_type} size="xs" className="hidden sm:inline-flex" />
+            <h1 className="text-[14.5px] font-bold text-[#F8F6F1] truncate max-w-[160px] sm:max-w-xs md:max-w-md break-keep">
+              {conti.title}
+            </h1>
+            {conti.date && (
+              <span className="hidden lg:inline text-[11.5px] text-[#6C768D] font-medium tabular-nums shrink-0">
+                {conti.date}
+              </span>
+            )}
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           {/* 자르기 모드 토글 (이미지 요소 선택 시 활성화) */}
           {selectedElement?.type === 'image' && !cropMode && (
             <button
+              type="button"
               onClick={() => setCropMode(true)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 text-[11px] font-bold transition-colors border border-amber-500/30"
+              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-[#F5B942]/15 hover:bg-[#F5B942]/25 text-[#F5B942] text-[12px] font-semibold transition-colors border border-[#F5B942]/30"
             >
               <Scissors className="w-3.5 h-3.5" />
               자르기
@@ -575,35 +594,53 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
           )}
           {cropMode && (
             <button
+              type="button"
               onClick={exitCropMode}
-              className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-bold transition-colors border border-white/10"
+              className="px-3 py-1.5 min-h-[36px] rounded-xl bg-[#131B2E] hover:bg-[#18223A] text-[#F8F6F1] text-[12px] font-semibold transition-colors border border-white/[0.12]"
             >
-              취소
+              자르기 취소
             </button>
           )}
 
           {!cropMode && (
             <button
+              type="button"
               onClick={handleAutoArrange}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-[11px] font-bold transition-colors border border-white/10"
+              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-[#131B2E] hover:bg-[#18223A] text-[#A3ADC2] hover:text-[#F8F6F1] text-[12px] font-semibold transition-colors border border-white/[0.08]"
             >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              자동 배열
+              <LayoutGrid className="w-3.5 h-3.5 text-[#F5B942]" />
+              <span className="hidden sm:inline">자동 배열</span>
             </button>
           )}
 
-
-
-          {/* 줌 */}
-          <div className="flex items-center gap-1 bg-white/5 rounded-lg px-1.5 py-1 border border-white/10">
-            <button onClick={() => setZoom((z) => Math.max(30, z - 10))} className="p-1 rounded hover:bg-white/10 text-slate-400">
+          {/* 줌 컨트롤 */}
+          <div className="flex items-center gap-0.5 bg-[#131B2E] rounded-xl px-1.5 py-1 border border-white/[0.08]">
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(30, z - 10))}
+              aria-label="축소"
+              className="p-1 rounded-lg hover:bg-white/[0.08] text-[#A3ADC2] hover:text-[#F8F6F1] transition-colors"
+            >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[11px] font-bold text-slate-300 w-10 text-center">{zoom}%</span>
-            <button onClick={() => setZoom((z) => Math.min(200, z + 10))} className="p-1 rounded hover:bg-white/10 text-slate-400">
+            <span className="text-[11.5px] font-semibold text-[#F8F6F1] w-10 text-center tabular-nums">
+              {zoom}%
+            </span>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(200, z + 10))}
+              aria-label="확대"
+              className="p-1 rounded-lg hover:bg-white/[0.08] text-[#A3ADC2] hover:text-[#F8F6F1] transition-colors"
+            >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
-            <button onClick={() => setZoom(80)} className="p-1 rounded hover:bg-white/10 text-slate-500" title="원래대로">
+            <button
+              type="button"
+              onClick={() => setZoom(80)}
+              aria-label="기본 배율"
+              className="p-1 rounded-lg hover:bg-white/[0.08] text-[#6C768D] hover:text-[#F8F6F1] transition-colors"
+              title="원래대로 (80%)"
+            >
               <RotateCcw className="w-3 h-3" />
             </button>
           </div>
@@ -612,62 +649,98 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
           <NotionCopyButton
             data={() => formatContiForNotion(conti, items)}
             variant="compact"
-            className="bg-white/10 hover:bg-white/15 text-white border-white/20 text-[11px] py-1.5 px-3"
+            className="bg-[#131B2E] hover:bg-[#18223A] text-[#D6DCE8] hover:text-[#F8F6F1] border-white/[0.1] hover:border-white/[0.18] text-[12px] py-1.5 px-3 rounded-xl [&_span]:text-current"
           />
 
-          {/* PDF */}
+          {/* PDF 내보내기 */}
           <button
+            type="button"
             onClick={exportPdf}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-[11px] font-extrabold transition-colors shadow-md shadow-indigo-600/30"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-xl bg-[#F5B942] hover:bg-[#F7C65E] text-[#0B1020] text-[12px] font-bold transition-colors shadow-[0_2px_12px_rgba(245,185,66,0.28)]"
           >
             <Download className="w-3.5 h-3.5" />
-            PDF 내보내기
+            <span>PDF 내보내기</span>
           </button>
         </div>
       </div>
 
       {/* ─── 본문 ─── */}
-      <div className="flex-1 flex min-h-0">
-        {/* 왼쪽: 이미지 불러오기 */}
-        <div className="w-56 flex-shrink-0 border-r border-white/10 bg-[#080d1a] flex flex-col">
-          <div className="p-3 border-b border-white/5">
-            <label className="flex items-center justify-center gap-1.5 px-3 py-3 rounded-lg border-2 border-dashed border-white/20 hover:border-indigo-400/50 cursor-pointer transition-colors text-slate-400 hover:text-indigo-300">
+      <div className="flex-1 flex min-h-0 overflow-hidden">
+        {/* 왼쪽: 악보 이미지 & 텍스트 도구 */}
+        <div className="w-56 lg:w-60 flex-shrink-0 border-r border-white/[0.08] bg-[#101626] flex flex-col">
+          <div className="p-3 border-b border-white/[0.08] space-y-2">
+            <label className="flex items-center justify-center gap-2 px-3 py-3 rounded-xl border border-dashed border-white/[0.18] bg-[#131B2E]/60 hover:bg-[#18223A] hover:border-[#F5B942]/50 cursor-pointer transition-all text-[#A3ADC2] hover:text-[#F5B942]">
               <FolderOpen className="w-4 h-4" />
-              <span className="text-[11px] font-bold">악보 불러오기</span>
+              <span className="text-[12px] font-semibold">악보 이미지 불러오기</span>
               <input type="file" accept="image/*" multiple onChange={handleImport} className="hidden" />
             </label>
-          </div>
 
-          <div className="p-2 border-b border-white/5">
             <button
+              type="button"
               onClick={handleAddText}
-              className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border-2 border-dashed border-white/20 hover:border-indigo-400/50 cursor-pointer transition-colors text-slate-400 hover:text-indigo-300 w-full"
+              className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#131B2E] hover:bg-[#18223A] border border-white/[0.08] hover:border-[#F5B942]/40 cursor-pointer transition-all text-[#A3ADC2] hover:text-[#F8F6F1] w-full"
             >
-              <Type className="w-4 h-4" />
-              <span className="text-[11px] font-bold">텍스트 추가</span>
+              <Type className="w-4 h-4 text-[#F5B942]" />
+              <span className="text-[12px] font-semibold">텍스트 박스 추가</span>
             </button>
           </div>
-          <div className="flex-1 overflow-y-auto p-2 space-y-2">
+
+          {lyricSongs.length > 0 && (
+            <div className="px-3 py-2.5 border-b border-white/[0.08] space-y-1.5">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#6C768D]">
+                <Music className="w-3 h-3 text-[#F5B942]" />
+                <span>코드 악보 생성</span>
+              </div>
+              <div className="space-y-1 max-h-32 overflow-y-auto">
+                {lyricSongs.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleGenerateChordChart(item)}
+                    className="w-full flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-white/[0.06] text-left text-[11.5px] text-[#D6DCE8] hover:text-[#F5B942] transition-colors truncate"
+                  >
+                    <FileText className="w-3 h-3 shrink-0 text-[#6C768D]" />
+                    <span className="truncate">{item.song?.title}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
             {uploadedImages.length === 0 ? (
-              <p className="text-[10px] text-slate-600 text-center py-6">
-                불러온 악보가 없습니다.<br />
-                이미지를 드래그하거나<br />
-                위 버튼으로 선택하세요.
-              </p>
+              <div className="text-center py-8 px-3 rounded-xl bg-[#0D1322]/60 border border-white/[0.05]">
+                <FolderOpen className="w-6 h-6 text-[#6C768D] mx-auto mb-2" />
+                <p className="text-[11.5px] text-[#6C768D] leading-relaxed break-keep">
+                  불러온 악보가 없습니다.<br />
+                  위 버튼으로 악보 이미지를<br />
+                  추가해 캔버스에 배치하세요.
+                </p>
+              </div>
             ) : (
               uploadedImages.map((img) => (
-                <div key={img.id} className="group relative rounded-lg overflow-hidden border border-white/10 bg-white/5">
+                <div
+                  key={img.id}
+                  className="group relative rounded-xl overflow-hidden border border-white/[0.08] hover:border-[#F5B942]/40 bg-[#131B2E] transition-colors"
+                >
                   <button
+                    type="button"
                     onClick={() => addImageToCanvas(img.id)}
-                    className="w-full aspect-[3/4] overflow-hidden"
+                    className="w-full aspect-[3/4] overflow-hidden block bg-white/5"
                   >
-                    <img src={img.dataUrl} alt={img.name} className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                    <img
+                      src={img.dataUrl}
+                      alt={img.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                    />
                   </button>
-                  <div className="p-1.5 flex items-center justify-between">
-                    <span className="text-[9px] text-slate-500 truncate flex-1">{img.name}</span>
+                  <div className="px-2 py-1.5 flex items-center justify-between gap-1 bg-[#0D1322]/80">
+                    <span className="text-[10.5px] text-[#A3ADC2] truncate flex-1">{img.name}</span>
                     <button
+                      type="button"
                       onClick={() => deleteUploadedImage(img.id)}
-                      className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:bg-white/10 text-slate-500 hover:text-red-400 transition-all"
+                      aria-label="이미지 삭제"
+                      className="opacity-0 group-hover:opacity-100 p-1 rounded-md hover:bg-white/[0.08] text-[#6C768D] hover:text-rose-400 transition-all"
                     >
                       <Trash2 className="w-3 h-3" />
                     </button>
@@ -678,8 +751,14 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
           </div>
         </div>
 
-        {/* 중앙: A4 캔버스 */}
-        <div className="flex-1 overflow-auto bg-[#050814] p-6">
+        {/* 중앙: A4 캔버스 스테이지 */}
+        <div
+          className="flex-1 overflow-auto bg-[#090D18] p-6 sm:p-8"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1px)',
+            backgroundSize: '20px 20px',
+          }}
+        >
           <div className="min-h-full flex items-start justify-center">
             {currentPage && (
               <A4Canvas
@@ -700,83 +779,109 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
         </div>
 
         {/* 오른쪽: 페이지 네비게이터 */}
-        <div className="w-48 flex-shrink-0 border-l border-white/10 bg-[#080d1a] flex flex-col">
-          <div className="flex items-center justify-between px-3 py-2 border-b border-white/5">
+        <div className="w-48 lg:w-52 flex-shrink-0 border-l border-white/[0.08] bg-[#101626] flex flex-col">
+          <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/[0.08]">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-300">페이지</span>
-              <div className="flex items-center gap-0.5 bg-white/5 rounded-md p-0.5 border border-white/10">
+              <span className="text-[11.5px] font-bold text-[#F8F6F1]">페이지</span>
+              <div className="flex items-center gap-0.5 bg-[#0D1322] rounded-lg p-0.5 border border-white/[0.08]">
                 <button
+                  type="button"
                   onClick={() => handleOrientationChange('portrait')}
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold transition-colors ${
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition-colors ${
                     currentPage && pageOrientation(currentPage) === 'portrait'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#F5B942] text-[#0B1020] shadow-sm'
+                      : 'text-[#A3ADC2] hover:text-[#F8F6F1]'
                   }`}
-                >세로</button>
+                >
+                  세로
+                </button>
                 <button
+                  type="button"
                   onClick={() => handleOrientationChange('landscape')}
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold transition-colors ${
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold transition-colors ${
                     currentPage && pageOrientation(currentPage) === 'landscape'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#F5B942] text-[#0B1020] shadow-sm'
+                      : 'text-[#A3ADC2] hover:text-[#F8F6F1]'
                   }`}
-                >가로</button>
+                >
+                  가로
+                </button>
               </div>
             </div>
             <button
+              type="button"
               onClick={addPage}
-              className="flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 text-[10px] font-bold transition-colors"
+              className="flex items-center gap-0.5 px-2 py-1 rounded-lg bg-[#F5B942]/[0.12] hover:bg-[#F5B942]/20 border border-[#F5B942]/25 text-[#F5B942] text-[10.5px] font-bold transition-colors"
             >
               <Plus className="w-2.5 h-2.5" /> 추가
             </button>
           </div>
-          <div className="flex items-center justify-between px-3 py-1.5 border-b border-white/5">
-            <span className="text-[10px] text-slate-400">여백</span>
+
+          <div className="flex items-center justify-between px-3 py-2 border-b border-white/[0.08]">
+            <span className="text-[11px] font-medium text-[#A3ADC2]">여백</span>
             <div className="flex items-center gap-1">
               <button
+                type="button"
                 onClick={() => handleMarginChange(-1)}
-                className="w-5 h-5 rounded flex items-center justify-center text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors border border-white/10"
-              >−</button>
-              <span className="text-[11px] font-bold text-slate-300 w-8 text-center">{project.marginMm ?? 3}mm</span>
+                className="w-6 h-6 rounded-lg flex items-center justify-center text-[12px] font-bold bg-[#131B2E] hover:bg-[#18223A] text-[#A3ADC2] hover:text-[#F8F6F1] transition-colors border border-white/[0.08]"
+              >
+                −
+              </button>
+              <span className="text-[11.5px] font-semibold text-[#F8F6F1] w-9 text-center tabular-nums">
+                {project.marginMm ?? 3}mm
+              </span>
               <button
+                type="button"
                 onClick={() => handleMarginChange(1)}
-                className="w-5 h-5 rounded flex items-center justify-center text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors border border-white/10"
-              >+</button>
+                className="w-6 h-6 rounded-lg flex items-center justify-center text-[12px] font-bold bg-[#131B2E] hover:bg-[#18223A] text-[#A3ADC2] hover:text-[#F8F6F1] transition-colors border border-white/[0.08]"
+              >
+                +
+              </button>
             </div>
           </div>
+
           {selectedElement?.type === 'text' && (
-            <div className="flex items-center justify-between px-3 py-1.5 border-b border-white/5">
-              <span className="text-[10px] text-slate-400">글자 크기</span>
+            <div className="flex items-center justify-between px-3 py-2 border-b border-white/[0.08]">
+              <span className="text-[11px] font-medium text-[#A3ADC2]">글자 크기</span>
               <div className="flex items-center gap-1">
                 <button
+                  type="button"
                   onClick={() => {
                     const fs = Math.max(8, (selectedElement.fontSize || 16) - 2)
                     updateElement(selectedElement.id, { fontSize: fs })
                   }}
-                  className="w-5 h-5 rounded flex items-center justify-center text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors border border-white/10"
-                >−</button>
-                <span className="text-[11px] font-bold text-slate-300 w-8 text-center">{selectedElement.fontSize || 16}</span>
+                  className="w-6 h-6 rounded-lg flex items-center justify-center text-[12px] font-bold bg-[#131B2E] hover:bg-[#18223A] text-[#A3ADC2] hover:text-[#F8F6F1] transition-colors border border-white/[0.08]"
+                >
+                  −
+                </button>
+                <span className="text-[11.5px] font-semibold text-[#F8F6F1] w-9 text-center tabular-nums">
+                  {selectedElement.fontSize || 16}
+                </span>
                 <button
+                  type="button"
                   onClick={() => {
                     const fs = Math.min(72, (selectedElement.fontSize || 16) + 2)
                     updateElement(selectedElement.id, { fontSize: fs })
                   }}
-                  className="w-5 h-5 rounded flex items-center justify-center text-[11px] font-bold bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors border border-white/10"
-                >+</button>
+                  className="w-6 h-6 rounded-lg flex items-center justify-center text-[12px] font-bold bg-[#131B2E] hover:bg-[#18223A] text-[#A3ADC2] hover:text-[#F8F6F1] transition-colors border border-white/[0.08]"
+                >
+                  +
+                </button>
               </div>
             </div>
           )}
-          <div className="flex-1 overflow-y-auto p-2 space-y-2">
+
+          <div className="flex-1 overflow-y-auto p-2.5 space-y-2.5">
             {project.pages.map((page, idx) => {
               const isActive = idx === currentPageIdx
               return (
                 <div
                   key={page.id}
                   onClick={() => setCurrentPageIdx(idx)}
-                  className={`cursor-pointer rounded-lg border overflow-hidden transition-all group ${
+                  className={`cursor-pointer rounded-xl border overflow-hidden transition-all group ${
                     isActive
-                      ? 'border-indigo-400/60 ring-1 ring-indigo-400/30'
-                      : 'border-white/10 hover:border-white/30'
+                      ? 'border-[#F5B942]/70 ring-1 ring-[#F5B942]/30 shadow-[0_4px_14px_rgba(245,185,66,0.12)]'
+                      : 'border-white/[0.08] hover:border-white/[0.22]'
                   }`}
                 >
                   <div className={`${pageOrientation(page) === 'portrait' ? 'aspect-[210/297]' : 'aspect-[297/210]'} bg-white relative overflow-hidden`}>
@@ -785,7 +890,11 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
                       const ch = (pageOrientation(page) === 'portrait' ? 297 : 210) * SCALE_FACTOR
                       const images = page.elements.filter(el => el.type === 'image')
                       if (images.length === 0) {
-                        return <div className="absolute inset-0 flex items-center justify-center"><span className="text-[8px] text-slate-300">빈 페이지</span></div>
+                        return (
+                          <div className="absolute inset-0 flex items-center justify-center">
+                            <span className="text-[9px] text-slate-400 font-medium">빈 페이지</span>
+                          </div>
+                        )
                       }
                       return (
                         <svg viewBox={`0 0 ${cw} ${ch}`} preserveAspectRatio="xMidYMid meet" className="w-full h-full">
@@ -798,26 +907,27 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
                       )
                     })()}
                   </div>
-                  <div className="flex items-center justify-between px-1.5 py-1 bg-white/5">
-                    <span className={`text-[9px] font-medium truncate ${isActive ? 'text-indigo-300' : 'text-slate-500'}`}>
+                  <div className="flex items-center justify-between px-2 py-1.5 bg-[#131B2E]">
+                    <span className={`text-[10px] font-semibold truncate ${isActive ? 'text-[#F5B942]' : 'text-[#A3ADC2]'}`}>
                       {(() => {
                         const songEl = page.elements.find(el => el.songId)
                         const songItem = songEl ? items.find(i => i.song?.id === songEl.songId) : undefined
                         if (songItem?.song) return `${items.indexOf(songItem) + 1}. ${songItem.song.title}`
-                        return page.id
+                        return `${idx + 1}페이지`
                       })()}
                     </span>
                     <button
+                      type="button"
                       onClick={(e) => { e.stopPropagation(); deletePage(idx) }}
                       className={`flex items-center gap-0.5 p-0.5 rounded transition-all ${
                         project.pages.length <= 1
-                          ? 'opacity-0'
-                          : 'opacity-0 group-hover:opacity-100 text-red-400/70 hover:text-red-300'
+                          ? 'opacity-0 pointer-events-none'
+                          : 'opacity-0 group-hover:opacity-100 text-rose-400/80 hover:text-rose-300'
                       }`}
                       disabled={project.pages.length <= 1}
                     >
                       <Trash2 className="w-3 h-3" />
-                      <span className="text-[8px]">삭제</span>
+                      <span className="text-[9px]">삭제</span>
                     </button>
                   </div>
                 </div>
@@ -829,7 +939,7 @@ export default function ContiSheetEditor({ conti, items, onClose }: Props) {
 
       {/* 분할 모드 안내 */}
       {cropMode && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-amber-600/30 border border-amber-500/40 text-amber-200 text-[11px] font-medium backdrop-blur-md shadow-lg">
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[#131B2E]/95 border border-[#F5B942]/45 text-[#F5B942] text-[12px] font-semibold backdrop-blur-md shadow-2xl">
           원하는 위치에 마우스를 올리고 클릭하면 그 자리에서 분할됩니다
         </div>
       )}
